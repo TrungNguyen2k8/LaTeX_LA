@@ -1,0 +1,140 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper]{report}
+\usepackage{tocloft}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{csquotes}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[backend=biber, style=ieee]{biblatex}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{newtxtext, newtxmath}
+\usepackage[raggedright]{titlesec}
+\usepackage{caption}
+
+\setstretch{1.15}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usetikzlibrary{calc}
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+\definecolor{borderblue}{HTML}{030391}
+\newlist{tabitem}{itemize}{1}
+\setlist[tabitem]{label=--, nosep, leftmargin=*, before=\vspace{-0.6\baselineskip}, after=\vspace{0\baselineskip}}
+\setlength{\headheight}{28pt}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+\renewcommand{\cftsecfont}{\bfseries}
+\setlength{\cftbeforesecskip}{4pt}
+\renewcommand{\cftdotsep}{4}
+\DeclareCaptionFont{size105}{\fontsize{10.5}{12}\selectfont}
+\captionsetup{font=size105}
+
+\fancypagestyle{mainstyle}{
+    \fancyhf{}
+    
+    \fancyhead[L]{\includegraphics[height=0.8cm]{figures/HCMUT_logo.png}}
+    \fancyhead[R]{\small\textit{\leftmark}}
+    
+    \fancyfoot[L]{\small EE1025 | 261 | CC03 | Team 1}
+    \fancyfoot[R]{\small \thepage}
+    
+    % Đường kẻ ngang mảnh ngăn cách Header và Footer
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\addbibresource{references/references.bib}
+
+\begin{document}
+
+% --- First Page ---
+\begin{titlepage}
+    \input{chapters/00-cover}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% --- Table of Contents ---
+\tableofcontents
+\newpage
+
+% --- Task Allocation ---
+\chapter*{Task Allocation}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{
+        c
+        c
+        >{\hsize=0.65\hsize\linewidth=\hsize\raggedright\arraybackslash}X
+        l
+        >{\hsize=1.35\hsize\linewidth=\hsize\raggedright\arraybackslash}X
+    }
+        \toprule
+        \textbf{No.} & \textbf{Student ID} & \textbf{Full Name} & \textbf{Role} & \textbf{Assigned Tasks} \\
+        \midrule
+        1 & 2650132 & Vo Ngoc Trung Nguyen & Leader & 
+            \begin{tabitem}[label=--]
+                \item Write Introduction \& Conclusion
+                \item Compile content \& ensure overall consistency
+                \item Format and debug LaTeX report
+            \end{tabitem} \\
+        \addlinespace
+        2 & 2650072 & Tran Thi Thanh Huyen & Member &
+            \begin{tabitem}[label=--]
+                \item Write Chapter 2
+                \item Review and proofread content
+            \end{tabitem} \\
+        \addlinespace
+        3 & 2650036 & Luu Trach Dong & Member & 
+            \begin{tabitem}[label=--]
+                \item Write Chapter 3
+                \item Review and proofread content
+            \end{tabitem} \\
+        \addlinespace
+        4 & 2650134 & Duong Ngoc Nhan & Member & 
+            \begin{tabitem}[label=--]
+                \item Write Chapter 4
+                \item Review and provide feedback
+            \end{tabitem}\\
+        \addlinespace
+        5 & 2650114 & Nguyen Duc Minh & Member & 
+            \begin{tabitem}[label=--]
+                \item Write Chapter 5
+                \item Review and provide feedback
+            \end{tabitem} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\newpage
+
+% --- Main part ---
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{mainstyle}
+\input{chapters/01-intro}
+\input{chapters/02-materials}
+\input{chapters/03-methodology}
+\input{chapters/04-results}
+\input{chapters/05-discussion}
+\input{chapters/06-conclusion}
+
+% --- References ---
+\newpage
+\begingroup
+\raggedright\printbibliography[heading=bibintoc, title={REFERENCES}]
+\endgroup
+
+\end{document}
