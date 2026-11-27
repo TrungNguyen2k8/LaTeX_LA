@@ -3,7 +3,7 @@
 \usepackage{tocloft}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[fontsize=13pt]{fontsize}
+\usepackage[fontsize=11pt]{fontsize}
 \usepackage[english]{babel}
 \usepackage{geometry}
 \usepackage{csquotes}
@@ -29,7 +29,7 @@
 \setstretch{1.15}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \usetikzlibrary{calc}
-\geometry{left=1in, right=1in, top=1in, bottom=1in}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
 \definecolor{borderblue}{HTML}{030391}
 \newlist{tabitem}{itemize}{1}
 \setlist[tabitem]{label=--, nosep, leftmargin=*, before=\vspace{-0.6\baselineskip}, after=\vspace{0\baselineskip}}
@@ -67,28 +67,41 @@
 \pagenumbering{roman}
 \setcounter{page}{1}
 
+% --- Abstract ---
+\input{chapters/00.2-Abstract}
+\newpage
+
 % --- Table of Contents ---
 \tableofcontents
 \newpage
 
 % --- Task Allocation ---
-\input{chapters/00.1-Task Allocation}
+% \input{chapters/00.1-Task Allocation}
 
 % --- Main part ---
 \pagenumbering{arabic}
 \setcounter{page}{1}
 \pagestyle{mainstyle}
 \input{chapters/01-intro}
-\input{chapters/02-materials}
-\input{chapters/03-methodology}
-\input{chapters/04-results}
-\input{chapters/05-discussion}
-\input{chapters/06-conclusion}
+\input{chapters/02-theory-bg}
+\input{chapters/03-sol-to-exc}
+\input{chapters/04-case-std-n-ets}
+\input{chapters/05-concl}
 
 % --- References ---
 \newpage
 \begingroup
-% \raggedright\printbibliography[heading=bibintoc, title={REFERENCES}]
+\raggedright\printbibliography[heading=bibintoc, title={REFERENCES}]
 \endgroup
+
+% --- Appendices ---
+\newpage
+\chapter*{APPENDICES}
+\addcontentsline{toc}{chapter}{APPENDICES}
+\setcounter{section}{0}
+\renewcommand{\thesection}{\Alph{section}}
+
+\section{something here}
+sth here
 
 \end{document}
