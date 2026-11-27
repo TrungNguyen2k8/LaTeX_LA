@@ -72,53 +72,7 @@
 \newpage
 
 % --- Task Allocation ---
-\chapter*{Task Allocation}
-\begin{table}[H]
-    \centering
-    \begin{tabularx}{\textwidth}{
-        c
-        c
-        >{\hsize=0.65\hsize\linewidth=\hsize\raggedright\arraybackslash}X
-        l
-        >{\hsize=1.35\hsize\linewidth=\hsize\raggedright\arraybackslash}X
-    }
-        \toprule
-        \textbf{No.} & \textbf{Student ID} & \textbf{Full Name} & \textbf{Role} & \textbf{Assigned Tasks} \\
-        \midrule
-        1 & 2650132 & Vo Ngoc Trung Nguyen & Leader & 
-            \begin{tabitem}[label=--]
-                \item Write Introduction \& Conclusion
-                \item Compile content \& ensure overall consistency
-                \item Format and debug LaTeX report
-            \end{tabitem} \\
-        \addlinespace
-        2 & 2650072 & Tran Thi Thanh Huyen & Member &
-            \begin{tabitem}[label=--]
-                \item Write Chapter 2
-                \item Review and proofread content
-            \end{tabitem} \\
-        \addlinespace
-        3 & 2650036 & Luu Trach Dong & Member & 
-            \begin{tabitem}[label=--]
-                \item Write Chapter 3
-                \item Review and proofread content
-            \end{tabitem} \\
-        \addlinespace
-        4 & 2650134 & Duong Ngoc Nhan & Member & 
-            \begin{tabitem}[label=--]
-                \item Write Chapter 4
-                \item Review and provide feedback
-            \end{tabitem}\\
-        \addlinespace
-        5 & 2650114 & Nguyen Duc Minh & Member & 
-            \begin{tabitem}[label=--]
-                \item Write Chapter 5
-                \item Review and provide feedback
-            \end{tabitem} \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-\newpage
+\input{chapters/00.1-Task Allocation}
 
 % --- Main part ---
 \pagenumbering{arabic}
@@ -134,7 +88,7 @@
 % --- References ---
 \newpage
 \begingroup
-\raggedright\printbibliography[heading=bibintoc, title={REFERENCES}]
+% \raggedright\printbibliography[heading=bibintoc, title={REFERENCES}]
 \endgroup
 
 \end{document}

@@ -1,2 +1,2 @@
-Author: Team 1
+Author: Group 16
 All rights reserved
