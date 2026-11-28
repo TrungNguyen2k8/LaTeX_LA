@@ -55,11 +55,10 @@ While the previous examples only considered unweighted graphs, edges in a graph 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{figures/fig_2.2.png}
-    \caption{Example of a Weighted Graph and Its Adjacency Matrix (Archaeology Dig Sites)}
-    \label{fig:2.2}
+    \caption{Example of a Weighted Graph and Its Adjacency Matrix (Archaeology Dig Sites)}\label{fig:2.2}
 \end{figure}
 
-\subsection{Representing Win–Loss Records ($A_{SEC}$)} %2.1.2
+\subsection{Representing Win–Loss Records (\texorpdfstring{$A_{SEC}$}{A\_SEC})} %2.1.2
 \begin{example}
     Consider Florida's 29--21 win over Kentucky on September 9, 2019. Although the score margin of 8 can be assigned as a weight to the edge linking the two teams, it is equally important to capture which team won. This can be achieved using a directed graph in Figure~\ref{fig:2.3}.\label{ex:2.2}
 \end{example}
@@ -67,8 +66,7 @@ While the previous examples only considered unweighted graphs, edges in a graph 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{figures/fig_2.3.png}
-    \caption{Directed Graph for SEC-East Football Example}
-    \label{fig:2.3}
+    \caption{Directed Graph for SEC-East Football Example}\label{fig:2.3}
 \end{figure}
 
 In the case of a directed graph, the adjacency matrix may not be symmetric. For example, since Florida defeated Kentucky, Florida is adjacent to Kentucky but Kentucky is not adjacent to Florida.
@@ -86,8 +84,8 @@ In the case of a directed graph, the adjacency matrix may not be symmetric. For 
 \end{pmatrix}
 \]
 
-\subsection{Powers of the Adjacency Matrix and Two-Step Dominance ($A_{SEC}^2$ and $A_{SEC} + A_{SEC}^2$)} %2.1.3
-Following the introduction of graphs and their associated adjacency matrices in Section~\ref{sec:2.1}, we now explore techniques for extracting additional structural conclusions from data using these matrices. Matrix powers reveal multi-step relationships within a network given a positive integer $k$, the $(i,j)^{th}$ entry of $A^k$ equals the number of distinct paths of length $k$ from node $i$ to node $j$. Therefore, the entry $(i,j)^{th}$ of $\sum_{k=0}^{n} A^k$ represents all paths of length $n$ or shorter linking node $i$ and node $j$.
+\subsection{Powers of the Adjacency Matrix and Two-Step Dominance (\texorpdfstring{$A_{SEC}^2$ and $A_{SEC} + A_{SEC}^2$}{A\_SEC2 and A\_SEC + A\_SEC2})} %2.1.3
+Following the introduction of graphs and their associated adjacency matrices in Section~\ref{sec:2.1}, we now explore techniques for extracting additional structural conclusions from data using these matrices. Matrix powers reveal multi-step relationships within a network given a positive integer $k$, the ${(i,j)}^{th}$ entry of $A^k$ equals the number of distinct paths of length $k$ from node $i$ to node $j$. Therefore, the entry ${(i,j)}^{th}$ of $\sum_{k=0}^{n} A^k$ represents all paths of length $n$ or shorter linking node $i$ and node $j$.
 
 In Example~\ref{ex:2.2}, the matrix $A_{SEC}$ captures the seasonal win–loss records of each team; to gain deeper insight, we can extend this model to incorporate indirect connections among the teams.
 
@@ -128,10 +126,10 @@ Summing these matrices into $A_{SEC} + A_{SEC}^2$ therefore yields the combined 
 \textbf{Noted:} Analyzing this combined matrix reveals that even though South Carolina does not rank at the top based solely on $A_{SEC}$, its total number of one- and two-step dominance paths nearly matches those of Florida and Georgia, making it a strong contender for the number-one spot by the season's conclusion.
 
 \section{Eigenvalues, Eigenvectors, and Spectral Radius} %2.2
-\subsection{Definitions and $2 \times 2$ Example} %2.2.1
-If $A$ is a $n×n$ square matrix and
+\subsection{Definitions and \texorpdfstring{$2 \times 2$}{2-by-2} Example} %2.2.1
+If $A$ is a $n \times n$ square matrix and
 \[AX=\lambda X\]
-Then, $\lambda$ is called an eigenvalue of $A$ with corresponding eigenvector $X$, where $X$ is an $n×1$ vector.
+Then, $\lambda$ is called an eigenvalue of $A$ with corresponding eigenvector $X$, where $X$ is an $n \times 1$ vector.
 
 Given a square matrix $A$, one way to find the eigenvalues for $A$ is to find the characteristic equation:
 \[|A-\lambda I|=0 \]
@@ -166,7 +164,7 @@ Each of these eigenvalues has a corresponding eigenvector, which serves as a bas
 \begin{pmatrix} x \\ y \end{pmatrix}
 = \begin{pmatrix} 5x \\ 5y \end{pmatrix}.
 \]
-This yields the system $4x + y = 5x$ and $2x + 3y = 5y$, both of which simplify to $y = x$. Therefore, a basis vector for the eigenspace corresponding to $\lambda = 5$ is $(1, 1)^\top$.
+This yields the system $4x + y = 5x$ and $2x + 3y = 5y$, both of which simplify to $y = x$. Therefore, a basis vector for the eigenspace corresponding to $\lambda = 5$ is ${(1, 1)}^\top$.
 
 Similarly, when $\lambda = 2$,
 \[
@@ -174,18 +172,17 @@ Similarly, when $\lambda = 2$,
 \begin{pmatrix} x \\ y \end{pmatrix}
 = \begin{pmatrix} 2x \\ 2y \end{pmatrix},
 \]
-which gives $4x + y = 2x$ and $2x + 3y = 2y$, simplifying to $y = -2x$. Hence, a basis vector for the eigenspace corresponding to $\lambda = 2$ is $(1, -2)^\top$.
+which gives $4x + y = 2x$ and $2x + 3y = 2y$, simplifying to $y = -2x$. Hence, a basis vector for the eigenspace corresponding to $\lambda = 2$ is ${(1, -2)}^\top$.
 
-\textbf{Geometric Interpretation:} Geometrically, while $A$ rotates most vectors in $\mathbb{R}^2$, any vector lying along the line $y = x$ (spanned by $(1, 1)^\top$) keeps its exact direction and is stretched by a factor of $5$, whereas any vector along the line $y = -2x$ (spanned by $(1, -2)^\top$) keeps its direction and is stretched by a factor of $2$.
+\textbf{Geometric Interpretation:} Geometrically, while $A$ rotates most vectors in $\mathbb{R}^2$, any vector lying along the line $y = x$ (spanned by ${(1, 1)}^\top$) keeps its exact direction and is stretched by a factor of $5$, whereas any vector along the line $y = -2x$ (spanned by ${(1, -2)}^\top$) keeps its direction and is stretched by a factor of $2$.
 
-\subsection{Geometric Meaning of $Ax = \lambda x$} %2.2.2
+\subsection{Geometric Meaning of \texorpdfstring{$Ax = \lambda x$}{Ax = lambda x}} %2.2.2
 Graph theory
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1.0\linewidth]{figures/fig_2.4.pdf}
-    \caption{Geometric Action of Matrix $A$ on Eigenvectors and a Non-Eigenvector}
-    \label{fig:2.4}
+    \caption{Geometric Action of Matrix $A$ on Eigenvectors and a Non-Eigenvector}\label{fig:2.4}
 \end{figure}
 
 Next, consider the action of $A$ on the vectors $v = \{1, 1\}$, $\{2, 2\}$, and $\{2, 1\}$, where
@@ -211,7 +208,7 @@ This shows that an eigenvalue has a whole family of eigenvectors. Any nonzero mu
 
 \section{Net-Score and Generational Ranking} %2.3
 Binary win–loss matrices treat all wins equally without considering point differences or opponent strength. For the incomplete 2019 SEC-East schedule, we combine each team’s average net score $\vec{S}$ with indirect match connections via the symmetric matrix $A_{SEC}^*$.
-\subsection{Average Net-Score Vector ($\vec{S}$) and the Symmetric Adjacency Matrix ($A_{SEC}^*$)} %2.3.1
+\subsection{Average Net-Score Vector (\texorpdfstring{$\vec{S}$}{S}) and the Symmetric Adjacency Matrix (\texorpdfstring{$A_{SEC}^*$}{A\_SEC*})} %2.3.1
 
 \[
 A_{SEC} = \begin{pmatrix}
@@ -229,8 +226,7 @@ VAN & 0 & 0 & 0 & 0 & 1 & 0 & 0
 \begin{figure}
     \centering
     \includegraphics[width=0.8\linewidth]{figures/fig_2.5.png}
-    \caption{Weighted Directed Graph of Point Differences for SEC-East Football Games}
-    \label{fig:2.5}
+    \caption{Weighted Directed Graph of Point Differences for SEC-East Football Games}\label{fig:2.5}
 \end{figure}
 
 Ordering the teams as {FL, TN, KY, GA, MIZ, SC, VAN}, let $n_i$ be the games played by team $i$ and $s_{ij}$ is the point difference in the match between team $i$ and team $j$ (where $s_{ij}$ is negative if team $i$ loses to team $j$). 
@@ -242,8 +238,8 @@ Ordering the teams as {FL, TN, KY, GA, MIZ, SC, VAN}, let $n_i$ be the games pla
 From Figure~\ref{fig:2.5},
 
 \begin{align*}
-\vec{S} &= \left[ \frac{50}{3}, -\frac{40}{3}, -6, \frac{35}{2}, -3, -6, -\frac{17}{2} \right]^\top \\
-&\approx \left[ 16.67, -13.33, -6.00, 17.50, -3.00, -6.00, -8.50 \right]^\top.
+\vec{S} &= {\left[ \frac{50}{3}, -\frac{40}{3}, -6, \frac{35}{2}, -3, -6, -\frac{17}{2} \right]}^\top \\
+&\approx {\left[ 16.67, -13.33, -6.00, 17.50, -3.00, -6.00, -8.50 \right]}^\top.
 \end{align*}
 
 The adjacency matrix
@@ -271,26 +267,26 @@ A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I.
     \end{tabular}
 \end{table}
 
-\subsection{Generational Ranking and $n$-th Generation Games} %2.3.2
+\subsection{Generational Ranking and \texorpdfstring{$n$}{n}-th Generation Games} %2.3.2
 Using $A_{\text{SEC}}^*$ and $\vec{S}$, a ranking that includes the first $k$ generation games is given by:
 \[
-R_k = \sum_{n=0}^{k} (A_{\text{SEC}}^*)^n \vec{S} = \vec{S} + (A_{\text{SEC}}^*)\vec{S} + (A_{\text{SEC}}^*)^2\vec{S} + \dots + (A_{\text{SEC}}^*)^k\vec{S}.
+R_k = \sum_{n=0}^{k} {(A_{\text{SEC}}^*)}^n \vec{S} = \vec{S} + (A_{\text{SEC}}^*)\vec{S} + {(A_{\text{SEC}}^*)}^2\vec{S} + \cdots + {(A_{\text{SEC}}^*)}^k\vec{S}.
 \]
 An ``$n$-th generation game'' shows the number of steps $n$ connecting two teams: 1st generation ($n = 0$) is a direct game, 2nd generation ($n = 1$) connects teams through one shared opponent (such as Georgia and Missouri via Vanderbilt), and 3rd generation ($n = 2$) connects them across two steps.
 
 \subsection{Step-by-Step Calculation and Ranking Results (1st, 2nd, and 3rd Generation)} %2.3.3
 \begin{align*}
-\text{1st Gen } (n = 0): \quad (A_{\text{SEC}}^*)^0 \vec{S} = \vec{S} 
-&= \left[ \frac{50}{3}, -\frac{40}{3}, -6, \frac{35}{2}, -3, -6, -\frac{17}{2} \right]^\top \\
-&\approx \left[ 16.67, -13.33, -6.00, 17.50, -3.00, -6.00, -8.50 \right]^\top \\[6pt]
+\text{1st Gen } (n = 0): \quad {(A_{\text{SEC}}^*)}^0 \vec{S} = \vec{S} 
+&= {\left[ \frac{50}{3}, -\frac{40}{3}, -6, \frac{35}{2}, -3, -6, -\frac{17}{2} \right]}^\top \\
+&\approx {\left[ 16.67, -13.33, -6.00, 17.50, -3.00, -6.00, -8.50 \right]}^\top \\[6pt]
 \text{2nd Gen } (n = 1): \quad (A_{\text{SEC}}^*)\vec{S} 
-&= \left[ -\frac{26}{3}, \frac{89}{6}, \frac{115}{6}, -\frac{49}{3}, -\frac{47}{2}, \frac{35}{6}, 6 \right]^\top \\
-&\approx \left[ -8.67, 14.83, 19.17, -16.33, -23.50, 5.83, 6.00 \right]^\top \\[6pt]
-\text{3rd Gen } (n = 2): \quad (A_{\text{SEC}}^*)^2\vec{S} 
-&= \left[ \frac{187}{6}, -\frac{13}{3}, -\frac{47}{2}, \frac{59}{2}, \frac{15}{2}, -\frac{26}{3}, -\frac{203}{6} \right]^\top \\
-&\approx \left[ 31.17, -4.33, -23.50, 29.50, 7.50, -8.67, -33.83 \right]^\top \\[6pt]
-\text{Total } (k = 2): \quad \vec{S} + (A_{\text{SEC}}^*)\vec{S} + (A_{\text{SEC}}^*)^2\vec{S} 
-&= \left[ \frac{235}{6}, -\frac{17}{6}, -\frac{31}{3}, \frac{92}{3}, -19, -\frac{53}{6}, -\frac{109}{3} \right]^\top \\
+&= {\left[ -\frac{26}{3}, \frac{89}{6}, \frac{115}{6}, -\frac{49}{3}, -\frac{47}{2}, \frac{35}{6}, 6 \right]}^\top \\
+&\approx {\left[ -8.67, 14.83, 19.17, -16.33, -23.50, 5.83, 6.00 \right]}^\top \\[6pt]
+\text{3rd Gen } (n = 2): \quad {(A_{\text{SEC}}^*)}^2\vec{S} 
+&= {\left[ \frac{187}{6}, -\frac{13}{3}, -\frac{47}{2}, \frac{59}{2}, \frac{15}{2}, -\frac{26}{3}, -\frac{203}{6} \right]}^\top \\
+&\approx {\left[ 31.17, -4.33, -23.50, 29.50, 7.50, -8.67, -33.83 \right]}^\top \\[6pt]
+\text{Total } (k = 2): \quad \vec{S} + (A_{\text{SEC}}^*)\vec{S} + {(A_{\text{SEC}}^*)}^2\vec{S} 
+&= {\left[ \frac{235}{6}, -\frac{17}{6}, -\frac{31}{3}, \frac{92}{3}, -19, -\frac{53}{6}, -\frac{109}{3} \right]}^\top \\
 &\approx \left\{ 39.2, -2.8, -10.3, 30.7, -19, -8.8, -36.3 \right\}
 \end{align*}
 
@@ -316,78 +312,58 @@ At $n = 0$ (1st generation), Georgia (\#1) leads Florida (\#2) and Missouri (\#3
 
 However, after including 2nd- and 3rd-generation games, Florida (\#1, $39.2$) ranks above Georgia (\#2, $30.7$) and Tennessee (\#3, $-2.8$) because Florida faced stronger opponents (including South Carolina, which beat Georgia). Since all terms carry equal weight, a large $k$ can overcount distant games, motivating the other ranking models in the next sections.
 
-\section{Eigenvector (Score-Ratio) Ranking and Perron--Frobenius Theorem} %2.4
-Counting wins and losses alone does not capture the intensity or margin of a game. Scoring 35 points against a top-ranked opponent carries far greater significance than doing so against a lower-ranked team. An eigenvector-based model addresses this by linking each team's prestige rating directly to the ratings of the opponents it faces.
+\section{Eigenvector (Score-Ratio) Ranking and Perron-Frobenius Theorem} %2.4
+Counting wins and losses alone doesn't account for the intensity of the game. It is significantly more significant to score 35 points against a top-ranked opponent than to overcome a lowly squad. Our ideal model would have a direct relationship between a team's prestige score and that of its rivals.
 
 \subsection{Score-Ratio Matrix and Eigenvector Formulation} %2.4.1
-For each pair of teams $i$ and $j$, let $W_{ij}$ denote the total points scored by team $i$ against team $j$. The entries of the score-ratio matrix $A \in \mathbb{R}^{n \times n}$ are defined as:
+For each pair of teams ($i$ and $j$), $W_{ij}$ will be the total points by team $i$ against team $j$. The elements of $A \in \mathbb{R}^{n \times n}$ are determined as:
 \[
-A_{ij} = \begin{cases}
-    \dfrac{W_{ij}}{W_{ij} + W_{ji}}, & \text{if } i \neq j \text{ and } W_{ij} + W_{ji} > 0, \\[8pt]
-    0, & \text{otherwise.}
-\end{cases}
+A_{ij} = \frac{W_{ij}}{W_{ij} + W_{ji}} \quad (i \neq j), \quad \text{and } A_{ii} = 0.
 \]
 
-In this formulation, the rating $r_i$ of team $i$ is proportional to the weighted sum of its opponents' ratings, $\lambda r_i = \sum_{j=1}^{n} A_{ij} r_j$. Written in matrix form, this yields the eigenvalue equation:
+The rating $r_i$ of team $i$ is the weighted sum of its opponents' ratings: $\lambda r_i = \sum_j A_{ij} r_j$. It reduces to the matrix eigenvalue equation:
 \[
 A\vec{r} = \lambda \vec{r}.
 \]
 
-\subsection{Role of the Perron--Frobenius Theorem} %2.4.2
-For any non-negative ($A \ge 0$) and irreducible (strongly connected) matrix $A$:
+\subsection{Role of the Perron-Frobenius Theorem} %2.4.2
+\textbf{Statement:} For each non-negative ($A \ge 0$) and irreducible (strongly connected) matrix $A$:
 \begin{enumerate}
-    \item The spectral radius $\rho(A) = \lambda_{\text{PF}}$ is a positive real eigenvalue of algebraic multiplicity $1$, satisfying $\lambda_{\text{PF}} \ge |\lambda_i|$ for all other eigenvalues $\lambda_i$ of $A$.
-    \item There exists a strictly positive eigenvector ($\vec{r} > \vec{0}$) corresponding to $\lambda_{\text{PF}}$, which is unique up to positive scalar multiplication.
+    \item The spectral radius $\rho(A) = \lambda_{\text{PF}}$ is a real eigenvalue of algebraic multiplicity $1$, which can satisfy $\lambda_{\text{PF}} \ge |\lambda_i|$ for all other eigenvalues $\lambda_i$.
+    \item There is a strictly positive eigenvector ($\vec{r} > \vec{0}$) corresponding to $\lambda_{\text{PF}}$.
 \end{enumerate}
 
-\textbf{Significance:} In general, the eigenvalues and eigenvectors of a matrix may contain negative or complex entries. The Perron--Frobenius Theorem guarantees that an irreducible score-ratio matrix always produces a unique (up to scaling), strictly positive, real-valued ranking vector $\vec{r}$ representing global prestige ratings.
+\textbf{Significance:} Generally speaking, matrix eigenvalues can result in negative components or complex numbers. The mathematical assurance that our score-ratio matrix consistently generates a distinct, strictly positive, real-valued ranking vector representing global prestige ratings is provided by the Perron-Frobenius Theorem.
 
 \section{The Colley Method and Proof of Solvability} %2.5
-Score-ratio methods can be vulnerable to manipulation if a team intentionally runs up the score against weak opponents in blowout wins. To eliminate score inflation, Wesley Colley developed a win--loss ranking method based on Laplace's rule of succession.
+If a team purposefully runs up the score against a weak opponent (blowout wins), score-ratio approaches may be vulnerable to gaming. To get rid of score inflation, Wesley Colley developed a strategy based on Laplace's law of succession.
 
 \subsection{The Colley System} %2.5.1
-The Colley method determines the ranking vector $\vec{r}$ by solving the linear system:
-\[
-C\vec{r} = \vec{b},
-\]
-where each entry of the right-hand side vector $\vec{b}$ is given by
-\[
-b_i = 1 + \frac{1}{2}(w_i - l_i),
-\]
-with $w_i$ and $l_i$ denoting the total wins and total losses of team $i$, respectively. The entries of the Colley matrix $C \in \mathbb{R}^{n \times n}$ are defined as:
+Solve the linear system $C\vec{r} = \vec{b}$, where:
 \begin{itemize}[label=--]
-    \item \textbf{Diagonal elements:} $C_{ii} = 2 + N_i$, where $N_i$ is the total number of games played by team $i$.
-    \item \textbf{Off-diagonal elements:} $C_{ij} = -n_{ij}$ ($i \neq j$), where $n_{ij}$ is the number of games played between team $i$ and team $j$.
+    \item \textbf{Right-hand side vector:} $b_i = 1 + \frac{1}{2}(w_i - l_i)$ ($w_i =$ total wins, $l_i =$ total losses of team $i$).
+    \item \textbf{Diagonal elements:} $C_{ii} = 2 + N_i$ ($N_i =$ total games of team $i$).
+    \item \textbf{Off-diagonal elements:} $C_{ij} = -n_{ji}$ ($n_{ji} =$ number of games between two teams).
 \end{itemize}
 
-\subsection{Mathematical Proofs and Uniqueness of the Solution} %2.5.2
-To establish that the Colley system is always uniquely solvable, we verify three fundamental properties of $C$:
+\subsection{Three Mandatory Mathematical Proofs} %2.5.2
 \begin{enumerate}
-    \item \textbf{Laplacian Relation:} The Colley matrix satisfies $C = 2I + L$, where $L$ is the schedule graph Laplacian with entries $L_{ii} = N_i$ and $L_{ij} = -n_{ij}$ ($i \neq j$).
-    \item \textbf{Symmetry:} Since the number of matchups between two teams is mutual ($n_{ij} = n_{ji}$), we have $C_{ij} = C_{ji}$ for all $i, j$, and therefore $C = C^\top$.
-    \item \textbf{Strict Diagonal Dominance:} Because $n_{ij} \ge 0$ and $\sum_{j \neq i} n_{ij} = N_i$, the magnitude of each diagonal entry strictly exceeds the sum of the magnitudes of the off-diagonal entries in the same row:
+    \item \textbf{Laplacian Relation:} The Colley matrix satisfies $C = 2I + L$, where $L$ is the unweighted schedule graph Laplacian ($L_{ii} = N_i$, $L_{ij} = -n_{ij}$).
+    \item \textbf{Symmetry:} Because the matchup counts are mutual ($n_{ij} = n_{ji}$), we have $C_{ij} = C_{ji}$, making $C = C^\top$.
+    \item \textbf{Strict Diagonal Dominance:} For every row $i$, the diagonal magnitude must exceed the sum of off-diagonal magnitudes:
     \[
-    |C_{ii}| = 2 + N_i > N_i = \sum_{j \neq i} |-n_{ij}| = \sum_{j \neq i} |C_{ij}|.
+    |C_{ii}| = 2 + N_i > \sum_{j \neq i} |-n_{ji}| = N_i.
     \]
 \end{enumerate}
 
-\textbf{Conclusion of Uniqueness:} By the Levy--Desplanques Theorem (a corollary of Gershgorin's Circle Theorem), every strictly diagonally dominant matrix is non-singular ($\det(C) \neq 0$). Consequently, $C$ is always invertible, ensuring that the Colley system yields a unique ranking vector:
-\[
-\vec{r} = C^{-1}\vec{b}.
-\]
+\textbf{Conclusion of Uniqueness:} Any strongly diagonally dominating matrix is non-singular according to the Levy-Desplanques Theorem, a corollary of Gershgorin's Circle Theorem ($\det(C) \neq 0$). Another aspect is that $C$ is always invertible, ensuring that the Colley system always yields a unique ranking vector $\vec{r} = C^{-1}\vec{b}$.
 
-\section{Alternative Ranking Method -- The Massey Method} %2.6
-Proposed by Kenneth Massey (1997), the Massey method focuses on actual point differentials rather than binary win--loss records or score ratios. If team $i$ plays team $j$ in game $k$ with point differential $y_k$, the rating difference is modeled as $r_i - r_j \approx y_k$.
+\section{Alternative Ranking Method \textendash{} The Massey Method} %2.6
+Said by Kenneth Massey (1997), this method will focus on actual point differentials rather than win/loss records or score ratios. If team $i$ plays team $j$ with score difference $y_k$, we model $r_i - r_j \approx y_k$.
 
 \subsection{Least-Squares Formulation} %2.6.1
-Applying least-squares minimization across all games produces the normal equations:
-\[
-M\vec{r} = \vec{p},
-\]
-where $M \in \mathbb{R}^{n \times n}$ is the schedule graph Laplacian ($M_{ii} = N_i$ and $M_{ij} = -n_{ij}$ for $i \neq j$), and $p_i$ is the cumulative point differential of team $i$.
+Formulating over all games yields $M\vec{r} = \vec{p}$, where $M$ is the schedule Laplacian matrix ($M_{ii} = N_i$, $M_{ij} = -n_{ij}$) and $p_i$ is team $i$'s cumulative point differential.
 
 \subsection{Resolving Singularity} %2.6.2
-Because every row of the Laplacian matrix $M$ sums to zero ($\sum_{j=1}^{n} M_{ij} = 0$), the matrix $M$ is singular ($\det(M) = 0$). As a result, any solution can be shifted by an arbitrary constant, leading to infinitely many solutions.
-
-To resolve this singularity, Massey imposes the zero-sum constraint $\sum_{i=1}^{n} r_i = 0$ by replacing the last row of $M$ with $[1, 1, \dots, 1]$ and setting the last entry of $\vec{p}$ to $0$. Provided the schedule graph is connected, this modified matrix becomes invertible and yields a unique ranking vector $\vec{r}$.
+Because every row sum of the Laplacian matrix $M$ is zero ($\sum_j M_{ij} = 0$), $M$ is singular ($\det(M) = 0$), producing an unlimited number of solutions that have been shifted by a constant. Massey fixes this by substituting the final row of $M$ with $[1, 1, \dots, 1]$ and applying the zero-sum restriction $\sum r_i = 0$ by assigning the final element of $\vec{p}$ to $0$. A distinct ranking vector is produced when the altered matrix becomes invertible.
 
