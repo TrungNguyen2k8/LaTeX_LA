@@ -9,9 +9,10 @@
 \usepackage{csquotes}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{amsthm}
 \usepackage[backend=biber, style=ieee]{biblatex}
+\usepackage[table]{xcolor}
 \usepackage{tikz}
-\usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage{booktabs}
@@ -20,12 +21,13 @@
 \usepackage{microtype}
 \usepackage{setspace}
 \usepackage{parskip}
-\usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage{newtxtext, newtxmath}
 \usepackage[raggedright]{titlesec}
 \usepackage{caption}
+\usepackage[hidelinks]{hyperref}
 
+\usetikzlibrary{tikzmark}
 \setstretch{1.15}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \usetikzlibrary{calc}
@@ -40,6 +42,8 @@
 \renewcommand{\cftdotsep}{4}
 \DeclareCaptionFont{size105}{\fontsize{10.5}{12}\selectfont}
 \captionsetup{font=size105}
+\theoremstyle{definition}
+\newtheorem{example}{Example}[chapter]
 
 \fancypagestyle{mainstyle}{
     \fancyhf{}
@@ -67,6 +71,10 @@
 \pagenumbering{roman}
 \setcounter{page}{1}
 
+% --- Task Allocation ---
+\input{chapters/00.1-Task Allocation}
+\newpage
+
 % --- Abstract ---
 \input{chapters/00.2-Abstract}
 \newpage
@@ -75,8 +83,6 @@
 \tableofcontents
 \newpage
 
-% --- Task Allocation ---
-% \input{chapters/00.1-Task Allocation}
 
 % --- Main part ---
 \pagenumbering{arabic}
