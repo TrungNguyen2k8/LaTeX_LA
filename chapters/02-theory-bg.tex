@@ -212,7 +212,7 @@ This shows that an eigenvalue has a whole family of eigenvectors. Any nonzero mu
 Binary win\textendash{}loss matrices treat all wins equally without considering point differences or opponent strength. For the incomplete 2019 SEC-East schedule, we combine each team's average net score $\vec{S}$ with indirect match connections via the symmetric matrix $A_{SEC}^*$.
 
 \subsection{Average Net-Score Vector (\texorpdfstring{$\vec{S}$}{S}) and the Symmetric Adjacency Matrix (\texorpdfstring{$A_{SEC}^*$}{A\_SEC*})} %2.3.1
-\[
+\begin{equation}
     A_{SEC} =
     \begin{pmatrix}
             & FL & TN & KY & GA & MIZ & SC & VAN \\
@@ -223,21 +223,15 @@ Binary win\textendash{}loss matrices treat all wins equally without considering 
         MIZ & 0  & 0  & 0  & 0  & 0   & 1  & 0   \\
         SC  & 0  & 0  & 1  & 1  & 0   & 0  & 0   \\
         VAN & 0  & 0  & 0  & 0  & 1   & 0  & 0
-    \end{pmatrix}
-\]
+    \end{pmatrix}\label{eq:1}
+\end{equation}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\linewidth]{figures/fig_2.5.png}
-    \caption{Weighted Directed Graph of Point Differences for SEC-East Football Games}\label{fig:2.5}
-\end{figure}
-
-Ordering the teams as $\lbrace\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN}\rbrace$, let $n_i$ be the games played by team $i$ and $s_{ij}$ be the point difference in the match between team $i$ and team $j$ (where $s_{ij}$ is negative if team $i$ loses to team $j$):
+Ordering the teams as $\lbrace\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN}\rbrace$, let $n_i$ be the games played by team $i$ and $s_{ij}$ be the point difference in the match between team $i$ and team $j$ (where $s_{ij}$ is negative if team $i$ loses to team~$j$):
 \[
     \vec{S}_i = \sum_{j=1}^{n} \frac{s_{ij}}{n_i}.
 \]
 
-From Figure~\ref{fig:2.5},
+From matrix $A_{SEC}$ (see Matrix~\ref{eq:1}),
 \begin{align*}
     \vec{S} &= {\left[ \frac{50}{3}, -\frac{40}{3}, -6, \frac{35}{2}, -3, -6, -\frac{17}{2} \right]}^\top \\
     &\approx {\left[ 16.67, -13.33, -6.00, 17.50, -3.00, -6.00, -8.50 \right]}^\top.

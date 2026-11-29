@@ -3,7 +3,7 @@
 \textbf{Guiding Question:} \textit{Given an incomplete set of match results, which team is genuinely the strongest, and how heavily does the final ranking depend on the mathematical method chosen?}
 
 \section{Methodology Overview}\label{sec:4.1} %4.1
-To evaluate incomplete sports tournament schedules objectively, we implement and compare four matrix-based ranking algorithms in Python (using NumPy and Matplotlib; see Appendix~\ref{app:python-code}), summarized in Table~\ref{tab:4.1}. Each method captures a distinct notion of team strength---ranging from raw point differentials to indirect network dominance and regularized win-loss linear systems.
+To evaluate incomplete sports tournament schedules objectively, we implement and compare four matrix-based ranking algorithms in Python (using NumPy and Matplotlib; see Appendix~\ref{app:python-code}), summarized in Table~\ref{tab:4.1}. Each method captures a distinct notion of team strength \textendash{} ranging from raw point differentials to indirect network dominance and regularized win-loss linear systems.
 
 \begin{table}[htbp]
     \centering
@@ -26,15 +26,30 @@ To evaluate incomplete sports tournament schedules objectively, we implement and
 \end{table}
 
 \section{Reproducing the 2019 SEC-East Case Study}\label{sec:4.2} %4.2
-We first reproduce the 2019 Southeastern Conference East (SEC-East) college football case study (Table~1.2 of the textbook~\cite{arangala2023linear}), which consists of 12 intra-division games played among 7 teams: Florida (FL), Georgia (GA), Kentucky (KY), Missouri (MIZ), South Carolina (SC), Tennessee (TN), and Vanderbilt (VAN). Because each team plays only 2 to 5 games against different subsets of opponents, the schedule graph is incomplete.
+We first reproduce the 2019 Southeastern Conference East (SEC-East) college football case study (see Table~\ref{tab:4.2}), which consists of 12 intra-division games played among 7 teams: Florida (FL), Georgia (GA), Kentucky (KY), Missouri (MIZ), South Carolina (SC), Tennessee (TN), and Vanderbilt (VAN). Because each team plays only 2 to 5 games against different subsets of opponents, the schedule graph is incomplete.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{14pt}
+    \caption{2019 SEC-East Football Scores}\label{tab:4.2}
+    \begin{tabular}{c c c}
+        \toprule
+        FL~(29)~-~KY~(21) & FL~(34)~-~TN~(3)   & FL~(38)~-~SC~(27)   \\
+        TN~(14)~-~GA~(43) & TN~(41)~-~SC~(21)  & KY~(7)~-~SC~(24)    \\
+        KY~(0)~-~GA~(21)  & KY~(29)~-~MIZ~(7)  & GA~(30)~-~VAN~(6)   \\
+        GA~(17)~-~SC~(21) & MIZ~(34)~-~SC~(14) & MIZ~(14)~-~VAN~(21) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \subsection{Computed Results and Textbook Verification} %4.2.1
-Table~\ref{tab:4.2} presents the computed scores and corresponding ordinal ranks (in parentheses) for all four methods, sorted by the Colley rating in descending order.
+Table~\ref{tab:4.3} presents the computed scores and corresponding ordinal ranks (in parentheses) for all four methods, sorted by the Colley rating in descending order.
 
 \begin{table}[htbp]
     \centering
     \renewcommand{\arraystretch}{1.3}
-    \caption{Computed Scores and Ordinal Ranks for the 2019 SEC-East Dataset}\label{tab:4.2}
+    \caption{Computed Scores and Ordinal Ranks for the 2019 SEC-East Dataset}\label{tab:4.3}
     \begin{tabular}{l c c c c c}
         \toprule
         \rowcolor{gray!10}
@@ -53,7 +68,7 @@ Table~\ref{tab:4.2} presents the computed scores and corresponding ordinal ranks
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\linewidth]{figures/fig_4.1.pdf}
+    \includegraphics[width=0.82\linewidth]{figures/fig_4.1.pdf}
     \caption{Comparison of Colley Ratings and Eigenvector Scores for the 2019 SEC-East Dataset}\label{fig:4.1}
 \end{figure}
 
@@ -72,7 +87,7 @@ To test how these matrix methods behave on a real-world international football d
     \centering
     \renewcommand{\arraystretch}{1.3}
     \setlength{\tabcolsep}{4pt}
-    \caption{Side-by-Side Ranking Comparison for the 2022 FIFA World Cup AFC Qualifiers (Group B)}\label{tab:4.3}
+    \caption{Side-by-Side Ranking Comparison for the 2022 FIFA World Cup AFC Qualifiers (Group B)}\label{tab:4.4}
     \begin{tabularx}{\textwidth}{l *{5}{>{\centering\arraybackslash}X}}
         \toprule
         \rowcolor{gray!10}
@@ -95,7 +110,7 @@ To test how these matrix methods behave on a real-world international football d
 \end{figure}
 
 \subsection{Discrepancies and Mathematical Explanation} %4.3.2
-\textbf{Colley Aligns Exactly with Official FIFA Standings:} As shown in Table~\ref{tab:4.3} and Figure~\ref{fig:4.2}, the Colley method ranks Saudi Arabia (KSA) first at $0.7143$, closely followed by Japan (JPN) at $0.6786$, Australia (AUS) at $0.5357$, Oman (OMA) at $0.5000$, China (CHN) at $0.3214$, and Vietnam (VIE) at $0.2500$. This matches the official FIFA group table 100\% from 1st to 6th place because every team played the exact same balanced schedule and Colley prioritizes cumulative win/draw/loss outcomes.
+\textbf{Colley Aligns Exactly with Official FIFA Standings:} As shown in Table~\ref{tab:4.4} and Figure~\ref{fig:4.2}, the Colley method ranks Saudi Arabia (KSA) first at $0.7143$, closely followed by Japan (JPN) at $0.6786$, Australia (AUS) at $0.5357$, Oman (OMA) at $0.5000$, China (CHN) at $0.3214$, and Vietnam (VIE) at $0.2500$. This matches the official FIFA group table 100\% from 1st to 6th place because every team played the exact same balanced schedule and Colley prioritizes cumulative win/draw/loss outcomes.
 
 \textbf{Why Eigenvector and Net-Score Favor Japan over Saudi Arabia:} Both the Eigenvector method (JPN $0.5668$ vs.\ KSA $0.5638$) and Net-Score (JPN $+8$ vs.\ KSA $+6$) rank Japan ahead of Saudi Arabia. Japan maintained superior goal-scoring efficiency and tighter defensive control across matches (higher goal-for to goal-against ratios, which directly drive the Eigenvector matrix entries $W_{ij} / (W_{ij} + W_{ji})$), whereas KSA secured narrower 1--0 victories while accumulating fewer defeats overall (the core metric rewarded by Colley and FIFA points).
 
@@ -111,7 +126,7 @@ A reliable ranking algorithm should respond proportionally to a single surprisin
     \centering
     \renewcommand{\arraystretch}{1.3}
     \setlength{\tabcolsep}{4pt}
-    \caption{Before vs.\ After Single-Match Perturbation Comparison (2019 SEC-East)}\label{tab:4.4}
+    \caption{Before vs.\ After Single-Match Perturbation Comparison (2019 SEC-East)}\label{tab:4.5}
     \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.45cm} *{4}{>{\centering\arraybackslash}X} >{\centering\arraybackslash}p{2.55cm}}
         \toprule
         \rowcolor{gray!10}
@@ -134,11 +149,12 @@ A reliable ranking algorithm should respond proportionally to a single surprisin
 \begin{figure}[H]
     \centering
     \includegraphics[width=1.0\linewidth]{figures/fig_4.3.pdf}
-    \caption{Left \textendash{} Total Absolute Rank Shift ($L_1$ Norm) per Method After Reversing GA vs.\ VAN\@; Right \textendash{} Colley Ratings Before and After Perturbation}\label{fig:4.3}
+    \caption{Left \textendash{} Total Absolute Rank Shift ($L_1$ Norm) per Method After Reversing GA vs.\ VAN\@;\\
+    Right \textendash{} Colley Ratings Before and After Perturbation}\label{fig:4.3}
 \end{figure}
 
 \subsection{Robustness Assessment} %4.4.2
-\textbf{3-Generation Method ($L_1$ Shift $= 20$ \textendash{} Complete Collapse):} As summarized in Table~\ref{tab:4.4} and Figure~\ref{fig:4.3}, altering one match causes every score to explode into massive negative values (e.g., SC plummets to $-679.0$ and FL drops to $-512.0$), reshuffling almost the entire league table. Because the spectral radius of $A_{\text{SEC}}^*$ exceeds $1$, raising it to higher powers exponentially amplifies local perturbations.
+\textbf{3-Generation Method ($L_1$ Shift $= 20$ \textendash{} Complete Collapse):} As summarized in Table~\ref{tab:4.5} and Figure~\ref{fig:4.3}, altering one match causes every score to explode into massive negative values (e.g., SC plummets to $-679.0$ and FL drops to $-512.0$), reshuffling almost the entire league table. Because the spectral radius of $A_{\text{SEC}}^*$ exceeds $1$, raising it to higher powers exponentially amplifies local perturbations.
 
 \textbf{Eigenvector Method ($L_1$ Shift $= 8$ \textendash{} High Ripple Disruption):} Although South Carolina (SC) was not involved in the altered match, SC retains the \#1 spot ($0.4914$) while unrelated teams TN (\#5 $\to$ \#7) and KY (\#4 $\to$ \#6) suffer steep drops. Because score ratios propagate globally through the principal eigenvector, a single blowout upset creates strong secondary ripple effects across the network.
 
