@@ -182,11 +182,25 @@ which gives $4x + y = 2x$ and $2x + 3y = 2y$, simplifying to $y = -2x$. Hence, a
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\linewidth]{figures/fig_2.4.pdf}
+    \begin{subfigure}[b]{0.31\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/fig_2.4a.pdf}
+        \caption{$v = \{1, 1\} \mapsto \{5, 5\}$}\label{fig:2.4a}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.31\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/fig_2.4b.pdf}
+        \caption{$v = \{2, 2\} \mapsto \{10, 10\}$}\label{fig:2.4b}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.31\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/fig_2.4c.pdf}
+        \caption{$v = \{2, 1\} \mapsto \{9, 7\}$}\label{fig:2.4c}
+    \end{subfigure}
     \caption{Geometric Action of Matrix $A$ on Eigenvectors and a Non-Eigenvector}\label{fig:2.4}
 \end{figure}
 
-Next, consider the action of $A$ on the vectors $v = \{1, 1\}$, $\{2, 2\}$, and $\{2, 1\}$, where
+Next, consider the action of $A$ on the vectors $v = \{1, 1\}$, $\{2, 2\}$, and $\{2, 1\}$ (illustrated in Figure~\ref{fig:2.4}), where
 \[
     A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}.
 \]
@@ -195,9 +209,9 @@ In general, an $n \times n$ matrix $A$ acts as a linear transformation on vector
 \[
     Av = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 9 \\ 7 \end{pmatrix}.
 \]
-Because $v = \{2, 1\}$ is not an eigenvector of $A$, the resulting vector $Av = \{9, 7\}$ is rotated into a completely different direction, as shown in the third plot.
+Because $v = \{2, 1\}$ is not an eigenvector of $A$, the resulting vector $Av = \{9, 7\}$ is rotated into a completely different direction, as shown in Figure~\ref{fig:2.4c}.
 
-In contrast, notice in the first two plots that the matrix $A$ stretches the vectors $\{1, 1\}$ and $\{2, 2\}$ by a factor of $5$ without changing their direction. In fact, whenever a vector is an eigenvector associated with a matrix, multiplying by the matrix simply scales the eigenvector by its corresponding eigenvalue. The vector $x = \{1, 1\}$ is an eigenvector of $A$ with corresponding eigenvalue $\lambda = 5$; that is,
+In contrast, notice in Figures~\ref{fig:2.4a} and~\ref{fig:2.4b} that the matrix $A$ stretches the vectors $\{1, 1\}$ and $\{2, 2\}$ by a factor of $5$ without changing their direction. In fact, whenever a vector is an eigenvector associated with a matrix, multiplying by the matrix simply scales the eigenvector by its corresponding eigenvalue. The vector $x = \{1, 1\}$ is an eigenvector of $A$ with corresponding eigenvalue $\lambda = 5$; that is,
 \[
     \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} = 5 \begin{pmatrix} 1 \\ 1 \end{pmatrix}.
 \]

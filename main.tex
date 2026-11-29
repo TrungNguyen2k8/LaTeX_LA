@@ -21,6 +21,7 @@
 \usepackage{newtxtext, newtxmath}
 \usepackage[raggedright]{titlesec}
 \usepackage{caption}
+\usepackage{subcaption}
 \usepackage{listings}
 \usepackage{upquote}
 \usepackage[hidelinks]{hyperref}
@@ -62,6 +63,8 @@
 \renewcommand{\cftdotsep}{4}
 \DeclareCaptionFont{size105}{\fontsize{10.5}{12}\selectfont}
 \captionsetup{font=size105}
+\captionsetup[subfigure]{labelformat=simple, font=size105}
+\renewcommand{\thesubfigure}{(\alph{subfigure})}
 \theoremstyle{definition}
 \newtheorem{example}{Example}[chapter]
 
