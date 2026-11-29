@@ -250,15 +250,16 @@ From matrix $A_{SEC}$ (see Matrix~\ref{eq:1}),
     &\approx {\left[ 16.667, -13.333, -6, 17.5, -3, -6, -8.5 \right]}^\top.
 \end{align*}
 
-The symmetric adjacency matrix is
+The symmetric adjacency matrix is defined as
 \[
-    A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I.
+    A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I_7,
 \]
+whose explicit entries are presented in Table~\ref{tab:2.1} (with the highlighted diagonal entries representing the identity term $I_7$).
 
 \begin{table}[htbp]
     \centering
     \renewcommand{\arraystretch}{1.3}
-    \caption{Matrix $A_{SEC}^* = A_{SEC} + A_{SEC}^\top + I_7$}
+    \caption{Matrix $A_{SEC}^* = A_{SEC} + A_{SEC}^\top + I_7$}\label{tab:2.1}
     \begin{tabular}{>{\columncolor{gray!10}}c ccccccc}
         \toprule
         \rowcolor{gray!10}
@@ -301,7 +302,7 @@ An ``$n$-th generation game'' shows the number of steps $n$ connecting two teams
 \begin{table}[htbp]
     \centering
     \renewcommand{\arraystretch}{1.3}
-    \caption{Comparison of 1st-Generation ($n = 0$) and Cumulative Generational ($k = 2$) Rankings for 2019 SEC-East Teams}
+    \caption{Comparison of 1st-Generation ($n = 0$) and Cumulative Generational ($k = 2$) Rankings for 2019 SEC-East Teams}\label{tab:2.2}
     \begin{tabular}{l ccccccc}
         \toprule
         \rowcolor{gray!10}
@@ -316,7 +317,7 @@ An ``$n$-th generation game'' shows the number of steps $n$ connecting two teams
     \end{tabular}
 \end{table}
 
-At $n = 0$ (1st generation), Georgia (\#1) leads Florida (\#2) and Missouri (\#3).
+As summarized in Table~\ref{tab:2.2}, at $n = 0$ (1st generation), Georgia (\#1) leads Florida (\#2) and Missouri (\#3).
 
 However, after including 2nd- and 3rd-generation games, Florida (\#1, $39.167$) ranks above Georgia (\#2, $30.667$) and Tennessee (\#3, $-2.833$) because Florida faced stronger opponents (including South Carolina, which beat Georgia). Since all terms carry equal weight, a large $k$ can overcount distant games, motivating the other ranking models in the next sections.
 

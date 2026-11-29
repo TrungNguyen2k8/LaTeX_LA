@@ -174,10 +174,12 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1, & S_{15} &= \fr
     \]
 \end{itemize}
 
+\noindent Table~\ref{tab:3.1} consolidates the net scores, generational dominance vectors, and resulting rankings across Parts~(a)--(c), highlighting how $v_{10}$ overtakes $v_{12}$ for first place once 3rd-generation dominance is incorporated.
+
 \begin{table}[htbp]
 \centering
 \setlength{\tabcolsep}{4pt}
-\caption{Summary of Net Scores, Generational Dominance Vectors, and Rankings for Exercise 9}
+\caption{Summary of Net Scores, Generational Dominance Vectors, and Rankings for Exercise 9}\label{tab:3.1}
 \begin{tabular}{lccccc}
 \toprule
 \textbf{Marmot} & \textbf{Net Score $\vec{S}$ (a)} & $\sum_{n=0}^{1}{(A+I)}^n \vec{S}$ \textbf{(b)} & \textbf{Rank (b)} & $\sum_{n=0}^{2}{(A+I)}^n \vec{S}$ \textbf{(c)} & \textbf{Rank (c)} \\
@@ -196,7 +198,7 @@ $v_{15}$ & $-19/39 \approx -0.487$ & $-77/39 \approx -1.974$ & \textbf{5} & $-58
 
 \subsection{Model Setup and Exact Iterates \texorpdfstring{$A_{SEC*}^i \vec{S}$}{A\_SEC*\textasciicircum{}i S}}
 
-\noindent Using the SEC East team ordering $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$ from Section 1.4, the symmetric game-played matrix $A_{SEC*} = A_{SEC} + A_{SEC}^T + I$ has entry ${(A_{SEC*})}_{ij} = 1$ if $i = j$ or if teams $i$ and $j$ played each other (and $0$ otherwise):
+\noindent Using the SEC East team ordering $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$ from Section 1.4, the symmetric game-played matrix $A_{SEC*} = A_{SEC} + A_{SEC}^T + I$ (cf.\ Table~\ref{tab:2.1}) has entry ${(A_{SEC*})}_{ij} = 1$ if $i = j$ or if teams $i$ and $j$ played each other (and $0$ otherwise):
 \[
 A_{SEC*} = \begin{pmatrix}
 1 & 1 & 1 & 0 & 0 & 1 & 0 \\
@@ -229,12 +231,12 @@ A_{SEC*}^5 \vec{S} &= \frac{1}{6}{[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]}
 
 \subsection{Rankings for \texorpdfstring{$n = 4$}{n = 4} and \texorpdfstring{$n = 5$}{n = 5} and Comparison with Equal Weights}
 
-\noindent We evaluate the $1/N$-weighted ranking vector $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} A_{SEC*}^i \vec{S}$ and compare it directly against the equal-weight ranking vector $E_n = \sum_{i=0}^{n} A_{SEC*}^i \vec{S}$ for $n = 4$ and $n = 5$.
+\noindent We evaluate the $1/N$-weighted ranking vector $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} A_{SEC*}^i \vec{S}$ and compare it directly against the equal-weight ranking vector $E_n = \sum_{i=0}^{n} A_{SEC*}^i \vec{S}$ for $n = 4$ and $n = 5$, as presented in Table~\ref{tab:3.2}.
 
 \begin{table}[htbp]
 \centering
 \setlength{\tabcolsep}{4pt}
-\caption{Comparison of $1/N$-Weighted Rankings ($R_n$) and Equal-Weight Rankings ($E_n$) for $n = 4$ and $n = 5$}
+\caption{Comparison of $1/N$-Weighted Rankings ($R_n$) and Equal-Weight Rankings ($E_n$) for $n = 4$ and $n = 5$}\label{tab:3.2}
 \begin{tabular}{lcccccccc}
 \toprule
 \textbf{Team} & \textbf{$R_4$ ($1/i$)} & \textbf{Rank} & \textbf{$R_5$ ($1/i$)} & \textbf{Rank} & \textbf{$E_4$ (Equal)} & \textbf{Rank} & \textbf{$E_5$ (Equal)} & \textbf{Rank} \\
