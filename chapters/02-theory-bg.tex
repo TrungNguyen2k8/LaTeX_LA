@@ -312,58 +312,67 @@ At $n = 0$ (1st generation), Georgia (\#1) leads Florida (\#2) and Missouri (\#3
 
 However, after including 2nd- and 3rd-generation games, Florida (\#1, $39.2$) ranks above Georgia (\#2, $30.7$) and Tennessee (\#3, $-2.8$) because Florida faced stronger opponents (including South Carolina, which beat Georgia). Since all terms carry equal weight, a large $k$ can overcount distant games, motivating the other ranking models in the next sections.
 
-\section{Eigenvector (Score-Ratio) Ranking and Perron-Frobenius Theorem} %2.4
-Counting wins and losses alone doesn't account for the intensity of the game. It is significantly more significant to score 35 points against a top-ranked opponent than to overcome a lowly squad. Our ideal model would have a direct relationship between a team's prestige score and that of its rivals.
+\section{Eigenvector (Score-Ratio) Ranking and Perron-Frobenius Theorem}
 
-\subsection{Score-Ratio Matrix and Eigenvector Formulation} %2.4.1
-For each pair of teams ($i$ and $j$), $W_{ij}$ will be the total points by team $i$ against team $j$. The elements of $A \in \mathbb{R}^{n \times n}$ are determined as:
-\[
-A_{ij} = \frac{W_{ij}}{W_{ij} + W_{ji}} \quad (i \neq j), \quad \text{and } A_{ii} = 0.
-\]
+\noindent\textbf{Main idea:} Core Motivation: Counting wins and losses alone doesn't account for the intensity of the game. It is significantly more significant to score 35 points against a top-ranked opponent than to overcome a lowly squad. Our ideal model would have a direct relationship between a team's prestige score and that of its rivals.
 
-The rating $r_i$ of team $i$ is the weighted sum of its opponents' ratings: $\lambda r_i = \sum_j A_{ij} r_j$. It reduces to the matrix eigenvalue equation:
-\[
-A\vec{r} = \lambda \vec{r}.
-\]
+\bigskip
+\noindent\textbf{Score-Ratio Matrix :} For each pair of teams ($i$ and $j$), $W_{ij}$ \textit{will be} the total points by team $i$ against team $j$. The elements of $A \in \mathbb{R}^{n \times n}$ are determined as:
+\begin{equation*}
+    A_{ij} = \frac{W_{ij}}{W_{ij} + W_{ji}} \quad (i \neq j), \quad \text{and } A_{ii} = 0
+\end{equation*}
 
-\subsection{Role of the Perron-Frobenius Theorem} %2.4.2
-\textbf{Statement:} For each non-negative ($A \ge 0$) and irreducible (strongly connected) matrix $A$:
+\bigskip
+\noindent\textbf{Eigenvector Formulation:} The rating $r_i$ of team $i$ is the weighted sum of its opponents' ratings: $\lambda r_i = \sum_j A_{ij} r_j$ . It reduces to the matrix eigenvalue equation:
+\begin{equation*}
+    A\vec{r} = \lambda \vec{r}
+\end{equation*}
+
+\noindent\textbf{Role of the Perron-Frobenius Theorem}
+
+\medskip
+\noindent\textbf{Statement:} For each non-negative ($A \ge 0$) and irreducible ( strongly connected ) matrix $A$ :
 \begin{enumerate}
-    \item The spectral radius $\rho(A) = \lambda_{\text{PF}}$ is a real eigenvalue of algebraic multiplicity $1$, which can satisfy $\lambda_{\text{PF}} \ge |\lambda_i|$ for all other eigenvalues $\lambda_i$.
-    \item There is a strictly positive eigenvector ($\vec{r} > \vec{0}$) corresponding to $\lambda_{\text{PF}}$.
+    \item The spectral radius $\rho(A) = \lambda_{PF}$ is a real eigenvalue of algebraic multiplicity 1, which can satisfy $\lambda_{PF} \ge |\lambda_i|$ for all other eigenvalues $\lambda_i$
+    \item There is a strictly positive eigenvector ($\vec{r} > \vec{0}$) corresponding to $\lambda_{PF}$
 \end{enumerate}
 
-\textbf{Significance:} Generally speaking, matrix eigenvalues can result in negative components or complex numbers. The mathematical assurance that our score-ratio matrix consistently generates a distinct, strictly positive, real-valued ranking vector representing global prestige ratings is provided by the Perron-Frobenius Theorem.
+\noindent\textbf{Significance:} Generally speaking, matrix eigenvalues can result in negative components or complex numbers. The mathematical assurance that our score-ratio matrix consistently generates a distinct, strictly positive, real-valued ranking vector representing global prestige ratings is provided by the Perron-Frobenius Theorem.
 
-\section{The Colley Method and Proof of Solvability} %2.5
-If a team purposefully runs up the score against a weak opponent (blowout wins), score-ratio approaches may be vulnerable to gaming. To get rid of score inflation, Wesley Colley developed a strategy based on Laplace's law of succession.
+\section{The Colley Method and Proof of Solvability}
 
-\subsection{The Colley System} %2.5.1
-Solve the linear system $C\vec{r} = \vec{b}$, where:
-\begin{itemize}[label=--]
-    \item \textbf{Right-hand side vector:} $b_i = 1 + \frac{1}{2}(w_i - l_i)$ ($w_i =$ total wins, $l_i =$ total losses of team $i$).
-    \item \textbf{Diagonal elements:} $C_{ii} = 2 + N_i$ ($N_i =$ total games of team $i$).
-    \item \textbf{Off-diagonal elements:} $C_{ij} = -n_{ji}$ ($n_{ji} =$ number of games between two teams).
-\end{itemize}
+\noindent\textbf{Main idea:} If a team purposefully runs up the score against a weak opponent (blowout wins), score-ratio approaches may be vulnerable to gaming. To get rid of score inflation, Wesley Colley developed a strategy based on Laplace's law of succession.
 
-\subsection{Three Mandatory Mathematical Proofs} %2.5.2
+\noindent\textbf{The Colley System:} Solve the linear system $C\vec{r} = \vec{b}$, where:
+
+\begin{quote}
+Right-hand side vector: $b_i = 1 + \frac{1}{2}(w_i - l_i)$ ($w_i =$ total wins, $l_i =$ total losses of team $i$)
+\end{quote}
+
+\noindent Diagonal elements: $C_{ii} = 2 + N_i$ ($N_i =$ total games of team $i$)
+
+\noindent Off-diagonal elements: $C_{ij} = -n_{ji}$ ($n_{ji} =$ number of games between two teams)
+
+\noindent Three Mandatory Mathematical Proofs:
+
 \begin{enumerate}
-    \item \textbf{Laplacian Relation:} The Colley matrix satisfies $C = 2I + L$, where $L$ is the unweighted schedule graph Laplacian ($L_{ii} = N_i$, $L_{ij} = -n_{ij}$).
-    \item \textbf{Symmetry:} Because the matchup counts are mutual ($n_{ij} = n_{ji}$), we have $C_{ij} = C_{ji}$, making $C = C^\top$.
+    \item \textbf{Laplacian Relation:} The Colley matrix satisfies $C = 2I + L$, where $L$ is the unweighted schedule graph Laplacian ($L_{ii} = N_i, L_{ij} = -n_{ij}$)
+
+    \item \textbf{Symmetry:} Because the matchup counts are mutual ($n_{ij} = n_{ji}$), we have $C_{ij} = C_{ji}$, making $C = C^T$
+
     \item \textbf{Strict Diagonal Dominance:} For every row $i$, the diagonal magnitude must exceed the sum of off-diagonal magnitudes:
     \[
-    |C_{ii}| = 2 + N_i > \sum_{j \neq i} |-n_{ji}| = N_i.
+    |C_{ii}| = 2 + N_i > \sum_{j \neq i} |-n_{ji}| = N_i
     \]
 \end{enumerate}
 
-\textbf{Conclusion of Uniqueness:} Any strongly diagonally dominating matrix is non-singular according to the Levy-Desplanques Theorem, a corollary of Gershgorin's Circle Theorem ($\det(C) \neq 0$). Another aspect is that $C$ is always invertible, ensuring that the Colley system always yields a unique ranking vector $\vec{r} = C^{-1}\vec{b}$.
+\noindent\textbf{Conclusion of Uniqueness:} Any strongly diagonally dominating matrix is non-singular according to the Levy--Desplanques Theorem, a corollary of Gershgorin's Circle Theorem ($\det(C) \neq 0$). Another aspect is that $C$ is always invertible, ensuring that the Colley system always yields a unique ranking vector $\vec{r} = C^{-1}\vec{b}$.
 
-\section{Alternative Ranking Method \textendash{} The Massey Method} %2.6
-Said by Kenneth Massey (1997), this method will focus on actual point differentials rather than win/loss records or score ratios. If team $i$ plays team $j$ with score difference $y_k$, we model $r_i - r_j \approx y_k$.
+\section{Alternative Ranking Method -- The Massey Method}
 
-\subsection{Least-Squares Formulation} %2.6.1
-Formulating over all games yields $M\vec{r} = \vec{p}$, where $M$ is the schedule Laplacian matrix ($M_{ii} = N_i$, $M_{ij} = -n_{ij}$) and $p_i$ is team $i$'s cumulative point differential.
+\noindent\textbf{Main ideas:} Said by Kenneth Massey (1997), this method will focus on actual point differentials rather than win/loss records or score ratios. If team $i$ plays team $j$ with score difference $y_k$, we model $r_i - r_j \approx y_k$.
 
-\subsection{Resolving Singularity} %2.6.2
-Because every row sum of the Laplacian matrix $M$ is zero ($\sum_j M_{ij} = 0$), $M$ is singular ($\det(M) = 0$), producing an unlimited number of solutions that have been shifted by a constant. Massey fixes this by substituting the final row of $M$ with $[1, 1, \dots, 1]$ and applying the zero-sum restriction $\sum r_i = 0$ by assigning the final element of $\vec{p}$ to $0$. A distinct ranking vector is produced when the altered matrix becomes invertible.
+\noindent\textbf{Least-Squares Formulation:} Formulating over all games yields $M\vec{r} = \vec{p}$, where $M$ is the Laplacian matrix in the schedule ($M_{ii} = N_i, M_{ij} = -n_{ij}$) and $p_i$ is the cumulative point infferential of team $i$l.
+
+\noindent\textbf{Resolving Singularity:} Because every row sum of the Laplacian matrix $M$ is zero ($\sum_j M_{ij} = 0$), $M$ is singular ($\det(M) = 0$), producing an unlimited number of solutions that have been shifted by a constant. Massey fixes this by substituting the final row of $M$ with $[1, 1, \dots, 1]$ and applying the zero-sum restriction $\sum r_i = 0$ by assigning the final element of $\vec{p}$ to $0$. A distinct ranking vector is produced when the altered matrix becomes invertible.
 
