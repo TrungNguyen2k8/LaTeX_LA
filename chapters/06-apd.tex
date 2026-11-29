@@ -1,0 +1,11 @@
+\chapter*{APPENDICES}
+\addcontentsline{toc}{chapter}{APPENDICES}
+\markboth{APPENDICES}{}
+\setcounter{section}{0}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\theHsection}{appendix.\Alph{section}}
+
+\section{Reproducible Python Source Code}\label{app:python-code}
+The following self-contained Python script (using NumPy and Matplotlib) reproduces all tables, matrices, numerical results, $L_1$ sensitivity metrics, and figures (Figures~\ref{fig:4.1}--\ref{fig:4.3}) reported in Chapter~\ref{chap:4} (Sections~\ref{sec:4.2}--\ref{sec:4.4}).
+
+\lstinputlisting[style=pythonstyle]{python/case_study_ranking.py}

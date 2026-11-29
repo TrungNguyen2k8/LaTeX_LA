@@ -25,6 +25,8 @@
 \usepackage{newtxtext, newtxmath}
 \usepackage[raggedright]{titlesec}
 \usepackage{caption}
+\usepackage{listings}
+\usepackage{upquote}
 \usepackage[hidelinks]{hyperref}
 
 \usetikzlibrary{tikzmark}
@@ -33,6 +35,32 @@
 \usetikzlibrary{calc}
 \geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
 \definecolor{borderblue}{HTML}{030391}
+\definecolor{codebg}{HTML}{F7F8FA}
+\definecolor{codecomment}{HTML}{5C6370}
+\definecolor{codestring}{HTML}{1B7F5C}
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{borderblue}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    xleftmargin=2.2em,
+    framexleftmargin=2.2em,
+    frame=single,
+    rulecolor=\color{gray!40},
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    tabsize=4,
+    columns=flexible,
+    keepspaces=true,
+    upquote=true,
+    captionpos=b
+}
 \newlist{tabitem}{itemize}{1}
 \setlist[tabitem]{label=--, nosep, leftmargin=*, before=\vspace{-0.6\baselineskip}, after=\vspace{0\baselineskip}}
 \setlength{\headheight}{28pt}
@@ -104,12 +132,6 @@
 
 % --- Appendices ---
 \newpage
-\chapter*{APPENDICES}
-\addcontentsline{toc}{chapter}{APPENDICES}
-\setcounter{section}{0}
-\renewcommand{\thesection}{\Alph{section}}
-
-\section{something here}
-sth here
+\input{chapters/06-apd}
 
 \end{document}
