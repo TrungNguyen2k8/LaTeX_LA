@@ -1,6 +1,6 @@
-\chapter{SOLUTIONS TO EXCERCISES}
+\chapter{SOLUTIONS TO EXERCISES}
 
-\section{Exercise 2: Spectral Radius of a $3 \times 3$ Matrix}
+\section{Exercise 2: Spectral Radius of a \texorpdfstring{$3 \times 3$}{3-by-3} Matrix}
 
 \noindent\textbf{Problem Statement.} Find the spectral radius, $\rho(A)$, for the matrix
 \[
@@ -27,21 +27,27 @@ A = \begin{pmatrix}
     1 - \lambda = 0 \implies \lambda_1 = 1,
     \]
     \[
-    \lambda^2 - 2\lambda - 1 = 0 \implies \lambda = \frac{2 \pm \sqrt{(-2)^2 - 4(1)(-1)}}{2} = \frac{2 \pm \sqrt{8}}{2} = 1 \pm \sqrt{2}.
+    \lambda^2 - 2\lambda - 1 = 0 \implies \lambda = \frac{2 \pm \sqrt{{(-2)}^2 - 4(1)(-1)}}{2} = \frac{2 \pm \sqrt{8}}{2} = 1 \pm \sqrt{2}.
     \]
-    Hence, the three eigenvalues are $\lambda_1 = 1$, $\lambda_2 = 1 + \sqrt{2} \approx 2.4142$, and $\lambda_3 = 1 - \sqrt{2} \approx -0.4142$.
+    Hence, the three eigenvalues are $\lambda_1 = 1$, $\lambda_2 = 1 + \sqrt{2} \approx 2.414$, and $\lambda_3 = 1 - \sqrt{2} \approx -0.414$.
 
     \item \textbf{Spectral Radius:} The spectral radius is the maximum modulus among all eigenvalues of $A$:
     \[
-    \rho(A) = \max_{1 \le i \le 3} |\lambda_i| = \max\left\{1,\; 1 + \sqrt{2},\; \sqrt{2} - 1\right\} = \mathbf{1 + \sqrt{2} \approx 2.4142}.
+    \rho(A) = \max_{1 \le i \le 3} |\lambda_i| = \max\left\{1,\; 1 + \sqrt{2},\; \sqrt{2} - 1\right\} = \mathbf{1 + \sqrt{2} \approx 2.414}.
     \]
 \end{enumerate}
 
-\section{Exercise 9: Marmot Dominance Rankings (Figure 1.27)}
+\section{Exercise 9: Marmot Dominance Rankings}
 
-\subsection*{1. Directed Adjacency Matrix $A$ for Figure 1.27}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/fig_3.1.pdf}
+    \caption{Weighted Directed Dominance Graph for Six Marmots (Exercise 9)}\label{fig:3.1}
+\end{figure}
 
-\noindent Ordering the six marmots as $(v_{10}, v_{11}, v_{12}, v_{13}, v_{14}, v_{15})$, the nine directed dominance interactions $(v_i \to v_j)$ and their weights $w_{ij}$ in Figure 1.27 are:
+\subsection{Directed Adjacency Matrix \texorpdfstring{$A$}{A} for \texorpdfstring{Figure~\ref{fig:3.1}}{Figure 3.1}}
+
+\noindent Ordering the six marmots as $(v_{10}, v_{11}, v_{12}, v_{13}, v_{14}, v_{15})$, the nine directed dominance interactions $(v_i \to v_j)$ and their weights $w_{ij}$ in Figure~\ref{fig:3.1} are:
 
 \begin{itemize}
     \item Outgoing from $v_{10}$: $v_{10} \to v_{14}$ (weight $3$).
@@ -71,13 +77,13 @@ A = \begin{pmatrix}
 \end{pmatrix}.
 \]
 
-\subsection*{2. Part (a): Net Score Vector $\vec{S}$}
+\subsection{Part (a): Net Score Vector \texorpdfstring{$\vec{S}$}{S}}
 
 \noindent For each marmot $i$, let $n_i$ denote the total number of interactions involving marmot $i$, and let $s_{ij} = +w_{ij}$ if $i$ dominates $j$ while $s_{ij} = -w_{ji}$ if $j$ dominates $i$. Computing $S_i = \frac{1}{n_i} \sum_j s_{ij}$ for each marmot:
 \begin{align*}
-S_{10} &= \frac{3 - 6}{3 + 6} = \frac{-3}{9} = -\frac{1}{3} \approx -0.3333, & S_{13} &= \frac{(6 + 11) - (15 + 10)}{6 + 11 + 15 + 10} = \frac{-8}{42} = -\frac{4}{21} \approx -0.1905, \\
-S_{11} &= \frac{0 - (11 + 10)}{11 + 10} = \frac{-21}{21} = -1.0000, & S_{14} &= \frac{(10 + 14) - (3 + 12)}{10 + 14 + 3 + 12} = \frac{9}{39} = \frac{3}{13} \approx 0.2308, \\
-S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1.0000, & S_{15} &= \frac{10 - (15 + 14)}{10 + 15 + 14} = \frac{-19}{39} \approx -0.4872.
+S_{10} &= \frac{3 - 6}{3 + 6} = \frac{-3}{9} = -\frac{1}{3} \approx -0.333, & S_{13} &= \frac{(6 + 11) - (15 + 10)}{6 + 11 + 15 + 10} = \frac{-8}{42} = -\frac{4}{21} \approx -0.190, \\
+S_{11} &= \frac{0 - (11 + 10)}{11 + 10} = \frac{-21}{21} = -1, & S_{14} &= \frac{(10 + 14) - (3 + 12)}{10 + 14 + 3 + 12} = \frac{9}{39} = \frac{3}{13} \approx 0.231, \\
+S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1, & S_{15} &= \frac{10 - (15 + 14)}{10 + 15 + 14} = \frac{-19}{39} \approx -0.487.
 \end{align*}
 
 \noindent Thus, the net score vector is:
@@ -90,18 +96,18 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1.0000, & S_{15} &
 3/13 \\
 -19/39
 \end{pmatrix} \approx \begin{pmatrix}
--0.3333 \\
--1.0000 \\
-1.0000 \\
--0.1905 \\
-0.2308 \\
--0.4872
+-0.333 \\
+-1 \\
+1 \\
+-0.190 \\
+0.231 \\
+-0.487
 \end{pmatrix}.
 \]
 
-\subsection*{3. Parts (b) and (c): Generational Dominance Vectors and Rankings}
+\subsection{Parts (b) and (c): Generational Dominance Vectors and Rankings}
 
-\noindent Following the Section 1.4 ranking model $\sum_{n=0}^{k} M^n \vec{S}$ with $M = A + I$, we first compute $(A + I)\vec{S}$ and $(A + I)^2\vec{S}$:
+\noindent Following the Section 1.4 ranking model $\sum_{n=0}^{k} M^n \vec{S}$ with $M = A + I$, we first compute $(A + I)\vec{S}$ and ${(A + I)}^2\vec{S}$:
 \[
 (A + I)\vec{S} = \begin{pmatrix}
 -4/39 \\
@@ -110,7 +116,7 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1.0000, & S_{15} &
 -32/21 \\
 -122/273 \\
 -58/39
-\end{pmatrix}, \qquad (A + I)^2\vec{S} = \begin{pmatrix}
+\end{pmatrix}, \qquad {(A + I)}^2\vec{S} = \begin{pmatrix}
 -50/91 \\
 -1 \\
 -61/21 \\
@@ -123,7 +129,7 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1.0000, & S_{15} &
 \begin{itemize}
     \item \textbf{Part (b) ($1^{\text{st}}$ and $2^{\text{nd}}$ generation dominance, $k = 1$):} Summing up to $n = 1$ gives:
     \[
-    \vec{R}^{(2)} = \sum_{n=0}^{1} (A + I)^n \vec{S} = \vec{S} + (A + I)\vec{S} = \begin{pmatrix}
+    \vec{R}^{(2)} = \sum_{n=0}^{1} {(A + I)}^n \vec{S} = \vec{S} + (A + I)\vec{S} = \begin{pmatrix}
     -17/39 \\
     -2 \\
     424/273 \\
@@ -131,12 +137,12 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1.0000, & S_{15} &
     -59/273 \\
     -77/39
     \end{pmatrix} \approx \begin{pmatrix}
-    -0.4359 \\
-    -2.0000 \\
-    1.5531 \\
-    -1.7143 \\
-    -0.2161 \\
-    -1.9744
+    -0.436 \\
+    -2 \\
+    1.553 \\
+    -1.714 \\
+    -0.216 \\
+    -1.974
     \end{pmatrix}.
     \]
     Ordering from highest score to lowest gives the $1^{\text{st}}$--$2^{\text{nd}}$ generation ranking:
@@ -146,7 +152,7 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1.0000, & S_{15} &
 
     \item \textbf{Part (c) ($1^{\text{st}}$ through $3^{\text{rd}}$ generation dominance, $k = 2$):} Summing up to $n = 2$ gives:
     \[
-    \vec{R}^{(3)} = \sum_{n=0}^{2} (A + I)^n \vec{S} = \vec{S} + (A + I)\vec{S} + (A + I)^2\vec{S} = \begin{pmatrix}
+    \vec{R}^{(3)} = \sum_{n=0}^{2} {(A + I)}^n \vec{S} = \vec{S} + (A + I)\vec{S} + {(A + I)}^2\vec{S} = \begin{pmatrix}
     -269/273 \\
     -3 \\
     -123/91 \\
@@ -154,12 +160,12 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1.0000, & S_{15} &
     -1003/273 \\
     -58/13
     \end{pmatrix} \approx \begin{pmatrix}
-    -0.9853 \\
-    -3.0000 \\
-    -1.3516 \\
-    -4.3407 \\
-    -3.6740 \\
-    -4.4615
+    -0.985 \\
+    -3 \\
+    -1.352 \\
+    -4.341 \\
+    -3.674 \\
+    -4.462
     \end{pmatrix}.
     \]
     Ordering from highest score to lowest gives the $1^{\text{st}}$--$3^{\text{rd}}$ generation ranking:
@@ -170,26 +176,27 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1.0000, & S_{15} &
 
 \begin{table}[htbp]
 \centering
+\setlength{\tabcolsep}{4pt}
 \caption{Summary of Net Scores, Generational Dominance Vectors, and Rankings for Exercise 9}
 \begin{tabular}{lccccc}
 \toprule
-\textbf{Marmot} & \textbf{Net Score $\vec{S}$ (a)} & $\sum_{n=0}^{1}(A+I)^n \vec{S}$ \textbf{(b)} & \textbf{Rank (b)} & $\sum_{n=0}^{2}(A+I)^n \vec{S}$ \textbf{(c)} & \textbf{Rank (c)} \\
+\textbf{Marmot} & \textbf{Net Score $\vec{S}$ (a)} & $\sum_{n=0}^{1}{(A+I)}^n \vec{S}$ \textbf{(b)} & \textbf{Rank (b)} & $\sum_{n=0}^{2}{(A+I)}^n \vec{S}$ \textbf{(c)} & \textbf{Rank (c)} \\
 \midrule
-$v_{10}$ & $-1/3 \approx -0.3333$ & $-17/39 \approx -0.4359$ & \textbf{3} & $-269/273 \approx -0.9853$ & \textbf{1} \\
-$v_{11}$ & $-1 = -1.0000$ & $-2 = -2.0000$ & \textbf{6} & $-3 = -3.0000$ & \textbf{3} \\
-$v_{12}$ & $1 = 1.0000$ & $424/273 \approx 1.5531$ & \textbf{1} & $-123/91 \approx -1.3516$ & \textbf{2} \\
-$v_{13}$ & $-4/21 \approx -0.1905$ & $-12/7 \approx -1.7143$ & \textbf{4} & $-395/91 \approx -4.3407$ & \textbf{5} \\
-$v_{14}$ & $3/13 \approx 0.2308$ & $-59/273 \approx -0.2161$ & \textbf{2} & $-1003/273 \approx -3.6740$ & \textbf{4} \\
-$v_{15}$ & $-19/39 \approx -0.4872$ & $-77/39 \approx -1.9744$ & \textbf{5} & $-58/13 \approx -4.4615$ & \textbf{6} \\
+$v_{10}$ & $-1/3 \approx -0.333$ & $-17/39 \approx -0.436$ & \textbf{3} & $-269/273 \approx -0.985$ & \textbf{1} \\
+$v_{11}$ & $-1$ & $-2$ & \textbf{6} & $-3$ & \textbf{3} \\
+$v_{12}$ & $1$ & $424/273 \approx 1.553$ & \textbf{1} & $-123/91 \approx -1.352$ & \textbf{2} \\
+$v_{13}$ & $-4/21 \approx -0.190$ & $-12/7 \approx -1.714$ & \textbf{4} & $-395/91 \approx -4.341$ & \textbf{5} \\
+$v_{14}$ & $3/13 \approx 0.231$ & $-59/273 \approx -0.216$ & \textbf{2} & $-1003/273 \approx -3.674$ & \textbf{4} \\
+$v_{15}$ & $-19/39 \approx -0.487$ & $-77/39 \approx -1.974$ & \textbf{5} & $-58/13 \approx -4.462$ & \textbf{6} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Exercise 11: Weighted Sports Ranking and Asymptotic Stability}
 
-\subsection*{1. Model Setup and Exact Iterates $A_{SEC*}^i \vec{S}$}
+\subsection{Model Setup and Exact Iterates \texorpdfstring{$A_{SEC*}^i \vec{S}$}{A\_SEC*\textasciicircum{}i S}}
 
-\noindent Using the SEC East team ordering $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$ from Section 1.4, the symmetric game-played matrix $A_{SEC*} = A_{SEC} + A_{SEC}^T + I$ has entry $(A_{SEC*})_{ij} = 1$ if $i = j$ or if teams $i$ and $j$ played each other (and $0$ otherwise):
+\noindent Using the SEC East team ordering $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$ from Section 1.4, the symmetric game-played matrix $A_{SEC*} = A_{SEC} + A_{SEC}^T + I$ has entry ${(A_{SEC*})}_{ij} = 1$ if $i = j$ or if teams $i$ and $j$ played each other (and $0$ otherwise):
 \[
 A_{SEC*} = \begin{pmatrix}
 1 & 1 & 1 & 0 & 0 & 1 & 0 \\
@@ -212,32 +219,33 @@ A_{SEC*} = \begin{pmatrix}
 
 \noindent Computing the exact vectors $A_{SEC*}^i \vec{S}$ for $i = 0, 1, 2, 3, 4, 5$ (factored with common denominator $6$):
 \begin{align*}
-\vec{S} &= \frac{1}{6}[100,\ -80,\ -36,\ 105,\ -18,\ -36,\ -51]^T, \\
-A_{SEC*} \vec{S} &= \frac{1}{6}[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]^T, \\
-A_{SEC*}^2 \vec{S} &= \frac{1}{6}[187,\ -26,\ -141,\ 177,\ 45,\ -52,\ -203]^T, \\
-A_{SEC*}^3 \vec{S} &= \frac{1}{6}[-32,\ 286,\ 216,\ -245,\ -351,\ 190,\ 19]^T, \\
-A_{SEC*}^4 \vec{S} &= \frac{1}{6}[660,\ 199,\ -222,\ 466,\ 74,\ 64,\ -577]^T, \\
-A_{SEC*}^5 \vec{S} &= \frac{1}{6}[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]^T.
+\vec{S} &= \frac{1}{6}{[100,\ -80,\ -36,\ 105,\ -18,\ -36,\ -51]}^T, \\
+A_{SEC*} \vec{S} &= \frac{1}{6}{[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]}^T, \\
+A_{SEC*}^2 \vec{S} &= \frac{1}{6}{[187,\ -26,\ -141,\ 177,\ 45,\ -52,\ -203]}^T, \\
+A_{SEC*}^3 \vec{S} &= \frac{1}{6}{[-32,\ 286,\ 216,\ -245,\ -351,\ 190,\ 19]}^T, \\
+A_{SEC*}^4 \vec{S} &= \frac{1}{6}{[660,\ 199,\ -222,\ 466,\ 74,\ 64,\ -577]}^T, \\
+A_{SEC*}^5 \vec{S} &= \frac{1}{6}{[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]}^T.
 \end{align*}
 
-\subsection*{2. Rankings for $n = 4$ and $n = 5$ and Comparison with Equal Weights}
+\subsection{Rankings for \texorpdfstring{$n = 4$}{n = 4} and \texorpdfstring{$n = 5$}{n = 5} and Comparison with Equal Weights}
 
 \noindent We evaluate the $1/N$-weighted ranking vector $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} A_{SEC*}^i \vec{S}$ and compare it directly against the equal-weight ranking vector $E_n = \sum_{i=0}^{n} A_{SEC*}^i \vec{S}$ for $n = 4$ and $n = 5$.
 
 \begin{table}[htbp]
 \centering
+\setlength{\tabcolsep}{4pt}
 \caption{Comparison of $1/N$-Weighted Rankings ($R_n$) and Equal-Weight Rankings ($E_n$) for $n = 4$ and $n = 5$}
 \begin{tabular}{lcccccccc}
 \toprule
 \textbf{Team} & \textbf{$R_4$ ($1/i$)} & \textbf{Rank} & \textbf{$R_5$ ($1/i$)} & \textbf{Rank} & \textbf{$E_4$ (Equal)} & \textbf{Rank} & \textbf{$E_5$ (Equal)} & \textbf{Rank} \\
 \midrule
-\textbf{Florida (FL)} & $49.31$ & \textbf{1} & $72.67$ & \textbf{1} & $143.83$ & \textbf{1} & $260.67$ & \textbf{2} \\
-\textbf{Tennessee (TN)} & $23.51$ & \textbf{2} & $69.81$ & \textbf{2} & $78.00$ & \textbf{2} & $309.50$ & \textbf{1} \\
-\textbf{Georgia (GA)} & $21.72$ & \textbf{3} & $19.39$ & \textbf{5} & $67.50$ & \textbf{3} & $55.83$ & \textbf{5} \\
-\textbf{South Carolina (SC)} & $8.72$ & \textbf{4} & $50.09$ & \textbf{3} & $33.50$ & \textbf{4} & $240.33$ & \textbf{3} \\
-\textbf{Kentucky (KY)} & $4.17$ & \textbf{5} & $38.90$ & \textbf{4} & $-11.33$ & \textbf{5} & $162.33$ & \textbf{4} \\
-\textbf{Missouri (MIZ)} & $-39.17$ & \textbf{6} & $-61.20$ & \textbf{7} & $-65.17$ & \textbf{6} & $-175.33$ & \textbf{7} \\
-\textbf{Vanderbilt (VAN)} & $-42.40$ & \textbf{7} & $-43.64$ & \textbf{6} & $-129.33$ & \textbf{7} & $-135.50$ & \textbf{6} \\
+\textbf{Florida (FL)} & $49.306$ & \textbf{1} & $72.672$ & \textbf{1} & $143.833$ & \textbf{1} & $260.667$ & \textbf{2} \\
+\textbf{Tennessee (TN)} & $23.514$ & \textbf{2} & $69.814$ & \textbf{2} & $78$ & \textbf{2} & $309.5$ & \textbf{1} \\
+\textbf{Georgia (GA)} & $21.722$ & \textbf{3} & $19.389$ & \textbf{5} & $67.5$ & \textbf{3} & $55.833$ & \textbf{5} \\
+\textbf{South Carolina (SC)} & $8.722$ & \textbf{4} & $50.089$ & \textbf{3} & $33.5$ & \textbf{4} & $240.333$ & \textbf{3} \\
+\textbf{Kentucky (KY)} & $4.167$ & \textbf{5} & $38.9$ & \textbf{4} & $-11.333$ & \textbf{5} & $162.333$ & \textbf{4} \\
+\textbf{Missouri (MIZ)} & $-39.167$ & \textbf{6} & $-61.2$ & \textbf{7} & $-65.167$ & \textbf{6} & $-175.333$ & \textbf{7} \\
+\textbf{Vanderbilt (VAN)} & $-42.403$ & \textbf{7} & $-43.636$ & \textbf{6} & $-129.333$ & \textbf{7} & $-135.5$ & \textbf{6} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -248,29 +256,29 @@ A_{SEC*}^5 \vec{S} &= \frac{1}{6}[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]^T
     \[
     \mathbf{FL > TN > GA > SC > KY > MIZ > VAN.}
     \]
-    \item \textbf{At $n = 5$:} Under $1/N$ weights ($R_5$), Florida retains \textbf{\#1} ($72.67$ vs.\ Tennessee's $69.81$) because the $1/5$ factor dampens the $5$-step walk term. Under equal weights ($E_5$), the undamped $A_{SEC*}^5 \vec{S}$ term causes Tennessee ($309.50$) to overtake Florida ($260.67$) for \textbf{\#1}, while South Carolina rises to \textbf{\#3} in both schemes due to its high graph degree.
+    \item \textbf{At $n = 5$:} Under $1/N$ weights ($R_5$), Florida retains \textbf{\#1} ($72.672$ vs.\ Tennessee's $69.814$) because the $1/5$ factor dampens the $5$-step walk term. Under equal weights ($E_5$), the undamped $A_{SEC*}^5 \vec{S}$ term causes Tennessee ($309.5$) to overtake Florida ($260.667$) for \textbf{\#1}, while South Carolina rises to \textbf{\#3} in both schemes due to its high graph degree.
 \end{itemize}
 
-\subsection*{3. Asymptotic Stability as $n$ Grows (Spectral Radius Analysis)}
+\subsection{Asymptotic Stability as \texorpdfstring{$n$}{n} Grows (Spectral Radius Analysis)}
 
 \noindent\textbf{Conclusion: Yes, the relative ranking stabilizes as $n \to \infty$}, even though the raw score magnitudes diverge to infinity.
 
 \noindent\textbf{Explanation using $\rho(A_{SEC*})$:}
 \begin{enumerate}
-    \item \textbf{Spectral Radius of $A_{SEC*}$:} Because $A_{SEC*}$ is a real, symmetric, irreducible, non-negative matrix (in fact, $A_{SEC*}^3 > 0$ entrywise, so $A_{SEC*}$ is primitive), the Perron--Frobenius Theorem guarantees a unique positive dominant eigenvalue (spectral radius) $\lambda_1 = \rho(A_{SEC*})$ that strictly exceeds the modulus of every other eigenvalue:
+    \item \textbf{Spectral Radius of $A_{SEC*}$:} Because $A_{SEC*}$ is a real, symmetric, irreducible, non-negative matrix (in fact, $A_{SEC*}^3 > 0$ entrywise, so $A_{SEC*}$ is primitive), the Perron\textendash{}Frobenius Theorem guarantees a unique positive dominant eigenvalue (spectral radius) $\lambda_1 = \rho(A_{SEC*})$ that strictly exceeds the modulus of every other eigenvalue:
     \[
-    \rho(A_{SEC*}) = \lambda_1 \approx 4.648 > 1, \qquad |\lambda_k| < \lambda_1 \quad (k = 2, \dots, 7).
+    \rho(A_{SEC*}) = \lambda_1 \approx 4.649 > 1, \qquad |\lambda_k| < \lambda_1 \quad (k = 2, \dots, 7).
     \]
     Associated with $\lambda_1$ is a unique positive unit Perron eigenvector $\vec{v}_1 > \vec{0}$:
     \[
     \vec{v}_1 \approx \begin{pmatrix}
     0.354 \\
-    0.350 \\
-    0.438 \\
-    0.413 \\
-    0.318 \\
-    0.513 \\
-    0.203
+    0.349 \\
+    0.435 \\
+    0.409 \\
+    0.313 \\
+    0.510 \\
+    0.198
     \end{pmatrix} \begin{matrix}
     \text{(FL)} \\
     \text{(TN)} \\
@@ -286,7 +294,7 @@ A_{SEC*}^5 \vec{S} &= \frac{1}{6}[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]^T
     \[
     A_{SEC*}^i \vec{S} = c_1 \lambda_1^i \vec{v}_1 + \sum_{k=2}^{7} c_k \lambda_k^i \vec{v}_k, \qquad c_1 = \vec{v}_1^T \vec{S} > 0.
     \]
-    Since $\rho(A_{SEC*}) \approx 4.648 > 1$, the term $\frac{1}{n}\lambda_1^n$ grows exponentially faster than all subdominant terms $\frac{1}{n}|\lambda_k|^n$. Consequently, both $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} A_{SEC*}^i \vec{S}$ and $E_n = \sum_{i=0}^{n} A_{SEC*}^i \vec{S}$ converge in normalized direction to $\vec{v}_1$:
+    Since $\rho(A_{SEC*}) \approx 4.649 > 1$, the term $\frac{1}{n}\lambda_1^n$ grows exponentially faster than all subdominant terms $\frac{1}{n}|\lambda_k|^n$. Consequently, both $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} A_{SEC*}^i \vec{S}$ and $E_n = \sum_{i=0}^{n} A_{SEC*}^i \vec{S}$ converge in normalized direction to $\vec{v}_1$:
     \[
     \lim_{n \to \infty} \frac{R_n}{\|R_n\|_2} = \lim_{n \to \infty} \frac{E_n}{\|E_n\|_2} = \vec{v}_1.
     \]

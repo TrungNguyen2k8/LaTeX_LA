@@ -6,7 +6,7 @@ For any node in a directed graph, its in-degree represents the total number of i
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{figures/fig_2.1.png}
+    \includegraphics[width=0.8\linewidth]{figures/fig_2.1.pdf}
     \caption{Example of a Directed Graph}\label{fig:2.1}
 \end{figure}
 
@@ -15,7 +15,7 @@ In Figure~\ref{fig:2.1}:
     \text{in-degree}(v_2) = 2
 \end{equation}
 \begin{equation}
-    \text{out-degree}(v_2) = 2
+    \text{out-degree}(v_2) = 1
 \end{equation}
 
 In Figure~\ref{fig:2.1}, node $v_1$ is adjacent to node $v_2$; however, node $v_2$ is not adjacent to node $v_1$.
@@ -54,7 +54,7 @@ While the previous examples only considered unweighted graphs, edges in a graph 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{figures/fig_2.2.png}
+    \includegraphics[width=0.9\linewidth]{figures/fig_2.2.pdf}
     \caption{Example of a Weighted Graph and Its Adjacency Matrix (Archaeology Dig Sites)}\label{fig:2.2}
 \end{figure}
 
@@ -65,7 +65,7 @@ While the previous examples only considered unweighted graphs, edges in a graph 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{figures/fig_2.3.png}
+    \includegraphics[width=0.95\linewidth]{figures/fig_2.3.pdf}
     \caption{Directed Graph for SEC-East Football Example}\label{fig:2.3}
 \end{figure}
 
@@ -179,7 +179,6 @@ which gives $4x + y = 2x$ and $2x + 3y = 2y$, simplifying to $y = -2x$. Hence, a
 \textbf{Geometric Interpretation:} Geometrically, while $A$ rotates most vectors in $\mathbb{R}^2$, any vector lying along the line $y = x$ (spanned by ${(1, 1)}^\top$) keeps its exact direction and is stretched by a factor of $5$, whereas any vector along the line $y = -2x$ (spanned by ${(1, -2)}^\top$) keeps its direction and is stretched by a factor of $2$.
 
 \subsection{Geometric Meaning of \texorpdfstring{$Ax = \lambda x$}{Ax = lambda x}} %2.2.2
-Graph theory
 
 \begin{figure}[H]
     \centering
@@ -234,7 +233,7 @@ Ordering the teams as $\lbrace\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{
 From matrix $A_{SEC}$ (see Matrix~\ref{eq:1}),
 \begin{align*}
     \vec{S} &= {\left[ \frac{50}{3}, -\frac{40}{3}, -6, \frac{35}{2}, -3, -6, -\frac{17}{2} \right]}^\top \\
-    &\approx {\left[ 16.67, -13.33, -6.00, 17.50, -3.00, -6.00, -8.50 \right]}^\top.
+    &\approx {\left[ 16.667, -13.333, -6, 17.5, -3, -6, -8.5 \right]}^\top.
 \end{align*}
 
 The symmetric adjacency matrix is
@@ -273,16 +272,16 @@ An ``$n$-th generation game'' shows the number of steps $n$ connecting two teams
 \begin{align*}
     \text{1st Gen } (n = 0): \quad {(A_{\text{SEC}}^*)}^0 \vec{S} = \vec{S}
     &= {\left[ \frac{50}{3}, -\frac{40}{3}, -6, \frac{35}{2}, -3, -6, -\frac{17}{2} \right]}^\top \\
-    &\approx {\left[ 16.67, -13.33, -6.00, 17.50, -3.00, -6.00, -8.50 \right]}^\top \\[6pt]
+    &\approx {\left[ 16.667, -13.333, -6, 17.5, -3, -6, -8.5 \right]}^\top \\[6pt]
     \text{2nd Gen } (n = 1): \quad (A_{\text{SEC}}^*)\vec{S}
     &= {\left[ -\frac{26}{3}, \frac{89}{6}, \frac{115}{6}, -\frac{49}{3}, -\frac{47}{2}, \frac{35}{6}, 6 \right]}^\top \\
-    &\approx {\left[ -8.67, 14.83, 19.17, -16.33, -23.50, 5.83, 6.00 \right]}^\top \\[6pt]
+    &\approx {\left[ -8.667, 14.833, 19.167, -16.333, -23.5, 5.833, 6 \right]}^\top \\[6pt]
     \text{3rd Gen } (n = 2): \quad {(A_{\text{SEC}}^*)}^2\vec{S}
     &= {\left[ \frac{187}{6}, -\frac{13}{3}, -\frac{47}{2}, \frac{59}{2}, \frac{15}{2}, -\frac{26}{3}, -\frac{203}{6} \right]}^\top \\
-    &\approx {\left[ 31.17, -4.33, -23.50, 29.50, 7.50, -8.67, -33.83 \right]}^\top \\[6pt]
-    \text{Total } (k = 2): \quad \vec{S} + (A_{\text{SEC}}^*)\vec{S} + {(A_{\text{SEC}}^*)}^2\vec{S}
+    &\approx {\left[ 31.167, -4.333, -23.5, 29.5, 7.5, -8.667, -33.833 \right]}^\top \\[6pt]
+    \text{Total } (k = 2): \quad R_2 = \sum_{n=0}^{2} {(A_{\text{SEC}}^*)}^n \vec{S}
     &= {\left[ \frac{235}{6}, -\frac{17}{6}, -\frac{31}{3}, \frac{92}{3}, -19, -\frac{53}{6}, -\frac{109}{3} \right]}^\top \\
-    &\approx {\left[ 39.2, -2.8, -10.3, 30.7, -19.0, -8.8, -36.3 \right]}^\top.
+    &\approx {\left[ 39.167, -2.833, -10.333, 30.667, -19, -8.833, -36.333 \right]}^\top.
 \end{align*}
 
 \begin{table}[htbp]
@@ -294,10 +293,10 @@ An ``$n$-th generation game'' shows the number of steps $n$ connecting two teams
         \rowcolor{gray!10}
         Metric & FL & TN & KY & GA & MIZ & SC & VAN \\
         \midrule
-        1st Gen ($A^{*0}\vec{S}$) & $+16.67$ & $-13.33$ & $-6.00$ & $+17.50$ & $-3.00$ & $-6.00$ & $-8.50$ \\
+        1st Gen ($A^{*0}\vec{S}$) & $+16.667$ & $-13.333$ & $-6$ & $+17.5$ & $-3$ & $-6$ & $-8.5$ \\
         Rank (1st Gen)            & \#2      & \#7      & \#4     & \#1      & \#3     & \#4     & \#6     \\
         \midrule
-        Sum ($k = 2$)             & \cellcolor{blue!10}$+39.2$ & \cellcolor{blue!10}$-2.8$ & $-10.3$ & \cellcolor{blue!10}$+30.7$ & $-19.0$ & $-8.8$ & $-36.3$ \\
+        Sum ($k = 2$)             & \cellcolor{blue!10}$+39.167$ & \cellcolor{blue!10}$-2.833$ & $-10.333$ & \cellcolor{blue!10}$+30.667$ & $-19$ & $-8.833$ & $-36.333$ \\
         Rank ($k = 2$)            & \cellcolor{blue!10}\#1     & \cellcolor{blue!10}\#3    & \#5     & \cellcolor{blue!10}\#2     & \#6     & \#4    & \#7     \\
         \bottomrule
     \end{tabular}
@@ -305,7 +304,7 @@ An ``$n$-th generation game'' shows the number of steps $n$ connecting two teams
 
 At $n = 0$ (1st generation), Georgia (\#1) leads Florida (\#2) and Missouri (\#3).
 
-However, after including 2nd- and 3rd-generation games, Florida (\#1, $39.2$) ranks above Georgia (\#2, $30.7$) and Tennessee (\#3, $-2.8$) because Florida faced stronger opponents (including South Carolina, which beat Georgia). Since all terms carry equal weight, a large $k$ can overcount distant games, motivating the other ranking models in the next sections.
+However, after including 2nd- and 3rd-generation games, Florida (\#1, $39.167$) ranks above Georgia (\#2, $30.667$) and Tennessee (\#3, $-2.833$) because Florida faced stronger opponents (including South Carolina, which beat Georgia). Since all terms carry equal weight, a large $k$ can overcount distant games, motivating the other ranking models in the next sections.
 
 \section{Eigenvector (Score-Ratio) Ranking and Perron\textendash{}Frobenius Theorem} %2.4
 Counting wins and losses alone doesn't account for the intensity of the game. It is significantly more significant to score 35 points against a top-ranked opponent than to overcome a lowly squad. Our ideal model would have a direct relationship between a team's prestige score and that of its rivals.

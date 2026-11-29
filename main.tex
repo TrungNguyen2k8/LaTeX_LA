@@ -1,9 +1,6 @@
-\RequirePackage{fix-cm}
-\documentclass[a4paper]{report}
+\documentclass[11pt,a4paper]{report}
 \usepackage{tocloft}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[fontsize=11pt]{fontsize}
 \usepackage[english]{babel}
 \usepackage{geometry}
 \usepackage{csquotes}
@@ -16,7 +13,6 @@
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage{booktabs}
-\usepackage{array}
 \usepackage{float}
 \usepackage{microtype}
 \usepackage{setspace}
@@ -32,8 +28,7 @@
 \usetikzlibrary{tikzmark}
 \setstretch{1.15}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
-\usetikzlibrary{calc}
-\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\geometry{margin=2.5cm, headheight=28pt, headsep=16pt}
 \definecolor{borderblue}{HTML}{030391}
 \definecolor{codebg}{HTML}{F7F8FA}
 \definecolor{codecomment}{HTML}{5C6370}
@@ -61,9 +56,6 @@
     upquote=true,
     captionpos=b
 }
-\newlist{tabitem}{itemize}{1}
-\setlist[tabitem]{label=--, nosep, leftmargin=*, before=\vspace{-0.6\baselineskip}, after=\vspace{0\baselineskip}}
-\setlength{\headheight}{28pt}
 \renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
 \renewcommand{\cftsecfont}{\bfseries}
 \setlength{\cftbeforesecskip}{4pt}

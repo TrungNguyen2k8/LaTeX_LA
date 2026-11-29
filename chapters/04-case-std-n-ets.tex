@@ -55,27 +55,27 @@ Table~\ref{tab:4.3} presents the computed scores and corresponding ordinal ranks
         \rowcolor{gray!10}
         \textbf{Team} & \textbf{W\textendash{}L} & \textbf{Net-Score (Rank)} & \textbf{3-Gen (Rank)} & \textbf{Eigenvector (Rank)} & \textbf{Colley (Rank)} \\
         \midrule
-        FL  & 3--0 & $+50$ (\#2) & $+16$ (\#6)  & $0.4357$ (\#3) & \cellcolor{blue!10}$0.7529$ (\#1) \\
-        GA  & 3--1 & \cellcolor{blue!10}$+70$ (\#1) & $+56$ (\#2)  & $0.5137$ (\#2) & $0.6268$ (\#2) \\
-        VAN & 1--1 & $-17$ (\#4) & $+38$ (\#5)  & $0.1484$ (\#7) & $0.4966$ (\#3) \\
-        TN  & 1--2 & $-40$ (\#7) & \cellcolor{blue!10}$+140$ (\#1) & $0.2925$ (\#5) & $0.4635$ (\#4) \\
-        SC  & 2--3 & $-30$ (\#6) & $+41$ (\#4)  & \cellcolor{blue!10}$0.5149$ (\#1) & $0.4379$ (\#5) \\
-        KY  & 1--3 & $-24$ (\#5) & $+55$ (\#3)  & $0.3067$ (\#4) & $0.3628$ (\#6) \\
-        MIZ & 1--2 & $-9$ (\#3)  & $-222$ (\#7) & $0.2819$ (\#6) & $0.3595$ (\#7) \\
+        FL  & 3--0 & $+50$ (\#2) & $+16$ (\#6)  & $0.436$ (\#3) & \cellcolor{blue!10}$0.753$ (\#1) \\
+        GA  & 3--1 & \cellcolor{blue!10}$+70$ (\#1) & $+56$ (\#2)  & $0.514$ (\#2) & $0.627$ (\#2) \\
+        VAN & 1--1 & $-17$ (\#4) & $+38$ (\#5)  & $0.148$ (\#7) & $0.497$ (\#3) \\
+        TN  & 1--2 & $-40$ (\#7) & \cellcolor{blue!10}$+140$ (\#1) & $0.293$ (\#5) & $0.464$ (\#4) \\
+        SC  & 2--3 & $-30$ (\#6) & $+41$ (\#4)  & \cellcolor{blue!10}$0.515$ (\#1) & $0.438$ (\#5) \\
+        KY  & 1--3 & $-24$ (\#5) & $+55$ (\#3)  & $0.307$ (\#4) & $0.363$ (\#6) \\
+        MIZ & 1--2 & $-9$ (\#3)  & $-222$ (\#7) & $0.282$ (\#6) & $0.359$ (\#7) \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.82\linewidth]{figures/fig_4.1.pdf}
+    \includegraphics[width=1.0\linewidth]{figures/fig_4.1.pdf}
     \caption{Comparison of Colley Ratings and Eigenvector Scores for the 2019 SEC-East Dataset}\label{fig:4.1}
 \end{figure}
 
 \subsection{Analytical Discussion} %4.2.2
 \textbf{Exact Textbook Verification:} The computational output reproduces the textbook benchmarks accurately. The normalized Eigenvector values $\{0.436, 0.514, 0.148, 0.293, 0.515, 0.307, 0.282\}$ and the Colley rating vector $\vec{r} = \{0.753, 0.627, 0.497, 0.464, 0.438, 0.363, 0.359\}$ match the textbook results to three decimal places (with minor rounding differences of at most $0.002$ due to floating-point precision).
 
-\textbf{Colley vs.\ Eigenvector Divergence:} As illustrated in Figure~\ref{fig:4.1}, the Colley method demonstrates intuitive stability by ranking Florida (FL, 3--0) first at $0.7529$ and Georgia (GA, 3--1) second at $0.6268$, faithfully reflecting their dominant win/loss records. Conversely, the Eigenvector method places South Carolina (SC, $0.5149$) and Georgia (GA, $0.5137$) ahead of undefeated Florida ($0.4357$). This occurs because the Eigenvector model weights relative score ratios in direct matchups---and SC defeated GA (21--17) while scoring competitively against FL (27--38), causing disproportionate credit to flow toward SC\@.
+\textbf{Colley vs.\ Eigenvector Divergence:} As illustrated in Figure~\ref{fig:4.1}, the Colley method demonstrates intuitive stability by ranking Florida (FL, 3--0) first at $0.753$ and Georgia (GA, 3--1) second at $0.627$, faithfully reflecting their dominant win/loss records. Conversely, the Eigenvector method places South Carolina (SC, $0.515$) and Georgia (GA, $0.514$) ahead of undefeated Florida ($0.436$). This occurs because the Eigenvector model weights relative score ratios in direct matchups---and SC defeated GA (21--17) while scoring competitively against FL (27--38), causing disproportionate credit to flow toward SC\@.
 
 \textbf{Limitations of Net-Score and 3-Generation:} Raw Net-Score places GA (\#1, $+70$) above undefeated FL (\#2, $+50$) simply because GA played one extra game and ran up a large margin against TN (43--14). Meanwhile, 3-Generation ranking produces an unintuitive ordering that puts TN (1--2, Net-Score $-40$) at \#1 ($+140$) and undefeated FL at \#6 ($+16$), demonstrating that unweighted multi-step propagation over an irregular graph amplifies schedule artifacts rather than true team quality.
 
@@ -93,30 +93,30 @@ To test how these matrix methods behave on a real-world international football d
         \rowcolor{gray!10}
         \textbf{Team} & \textbf{FIFA Pts}\par\textbf{(Rank)} & \textbf{Net-Score}\par\textbf{(Rank)} & \textbf{3-Gen}\par\textbf{(Rank)} & \textbf{Eigenvector}\par\textbf{(Rank)} & \textbf{Colley}\par\textbf{(Rank)} \\
         \midrule
-        KSA & \cellcolor{blue!10}23 (\#1) & $+6$ (\#2)  & $+32$ (\#3) & $0.5638$ (\#2) & \cellcolor{blue!10}$0.7143$ (\#1) \\
-        JPN & 22 (\#2) & \cellcolor{blue!10}$+8$ (\#1)  & \cellcolor{blue!10}$+57$ (\#1) & \cellcolor{blue!10}$0.5668$ (\#1) & $0.6786$ (\#2) \\
-        AUS & 15 (\#3) & $+6$ (\#2)  & $+23$ (\#5) & $0.3506$ (\#4) & $0.5357$ (\#3) \\
-        OMA & 14 (\#4) & $+1$ (\#4)  & $+32$ (\#3) & $0.3593$ (\#3) & $0.5000$ (\#4) \\
-        CHN & 6 (\#5)  & $-10$ (\#5) & $+7$ (\#6)  & $0.2337$ (\#5) & $0.3214$ (\#5) \\
-        VIE & 4 (\#6)  & $-11$ (\#6) & $+38$ (\#2) & $0.2329$ (\#6) & $0.2500$ (\#6) \\
+        KSA & \cellcolor{blue!10}23 (\#1) & $+6$ (\#2)  & $+32$ (\#3) & $0.564$ (\#2) & \cellcolor{blue!10}$0.714$ (\#1) \\
+        JPN & 22 (\#2) & \cellcolor{blue!10}$+8$ (\#1)  & \cellcolor{blue!10}$+57$ (\#1) & \cellcolor{blue!10}$0.567$ (\#1) & $0.679$ (\#2) \\
+        AUS & 15 (\#3) & $+6$ (\#2)  & $+23$ (\#5) & $0.351$ (\#4) & $0.536$ (\#3) \\
+        OMA & 14 (\#4) & $+1$ (\#4)  & $+32$ (\#3) & $0.359$ (\#3) & $0.500$ (\#4) \\
+        CHN & 6 (\#5)  & $-10$ (\#5) & $+7$ (\#6)  & $0.234$ (\#5) & $0.321$ (\#5) \\
+        VIE & 4 (\#6)  & $-11$ (\#6) & $+38$ (\#2) & $0.233$ (\#6) & $0.250$ (\#6) \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\linewidth]{figures/fig_4.2.pdf}
+    \includegraphics[width=1.0\linewidth]{figures/fig_4.2.pdf}
     \caption{Rank Trajectories of the Six Group B Teams Across Official FIFA Standings and the Four Matrix Ranking Methods}\label{fig:4.2}
 \end{figure}
 
 \subsection{Discrepancies and Mathematical Explanation} %4.3.2
-\textbf{Colley Aligns Exactly with Official FIFA Standings:} As shown in Table~\ref{tab:4.4} and Figure~\ref{fig:4.2}, the Colley method ranks Saudi Arabia (KSA) first at $0.7143$, closely followed by Japan (JPN) at $0.6786$, Australia (AUS) at $0.5357$, Oman (OMA) at $0.5000$, China (CHN) at $0.3214$, and Vietnam (VIE) at $0.2500$. This matches the official FIFA group table 100\% from 1st to 6th place because every team played the exact same balanced schedule and Colley prioritizes cumulative win/draw/loss outcomes.
+\textbf{Colley Aligns Exactly with Official FIFA Standings:} As shown in Table~\ref{tab:4.4} and Figure~\ref{fig:4.2}, the Colley method ranks Saudi Arabia (KSA) first at $0.714$, closely followed by Japan (JPN) at $0.679$, Australia (AUS) at $0.536$, Oman (OMA) at $0.500$, China (CHN) at $0.321$, and Vietnam (VIE) at $0.250$. This matches the official FIFA group table 100\% from 1st to 6th place because every team played the exact same balanced schedule and Colley prioritizes cumulative win/draw/loss outcomes.
 
-\textbf{Why Eigenvector and Net-Score Favor Japan over Saudi Arabia:} Both the Eigenvector method (JPN $0.5668$ vs.\ KSA $0.5638$) and Net-Score (JPN $+8$ vs.\ KSA $+6$) rank Japan ahead of Saudi Arabia. Japan maintained superior goal-scoring efficiency and tighter defensive control across matches (higher goal-for to goal-against ratios, which directly drive the Eigenvector matrix entries $W_{ij} / (W_{ij} + W_{ji})$), whereas KSA secured narrower 1--0 victories while accumulating fewer defeats overall (the core metric rewarded by Colley and FIFA points).
+\textbf{Why Eigenvector and Net-Score Favor Japan over Saudi Arabia:} Both the Eigenvector method (JPN $0.567$ vs.\ KSA $0.564$) and Net-Score (JPN $+8$ vs.\ KSA $+6$) rank Japan ahead of Saudi Arabia. Japan maintained superior goal-scoring efficiency and tighter defensive control across matches (higher goal-for to goal-against ratios, which directly drive the Eigenvector matrix entries $W_{ij} / (W_{ij} + W_{ji})$), whereas KSA secured narrower 1--0 victories while accumulating fewer defeats overall (the core metric rewarded by Colley and FIFA points).
 
-\textbf{Middle-Table Swap (AUS vs.\ OMA):} Eigenvector slightly favors Oman (\#3, $0.3593$) over Australia (\#4, $0.3506$) even though Australia had a much better goal difference ($+6$ vs.\ $+1$). This occurs because Oman defeated group powerhouse Japan (1--0) and drew with Australia (2--2), earning high weighted score-ratio credit against top-ranked opponents.
+\textbf{Middle-Table Swap (AUS vs.\ OMA):} Eigenvector slightly favors Oman (\#3, $0.359$) over Australia (\#4, $0.351$) even though Australia had a much better goal difference ($+6$ vs.\ $+1$). This occurs because Oman defeated group powerhouse Japan (1--0) and drew with Australia (2--2), earning high weighted score-ratio credit against top-ranked opponents.
 
-\textbf{Severe Instability of the 3-Generation Method:} The 3-Generation method ranks Vietnam (VIE) second overall ($+38.0$) despite Vietnam finishing last in official points (4~pts) and having the worst Net-Score ($-11.0$). Because $A_{\text{SEC}}^*$ sums undirected adjacency matrices across 3 powers without normalizing by degree or sign, indirect paths through strong opponents distort the vector sum and produce mathematically meaningless rankings.
+\textbf{Severe Instability of the 3-Generation Method:} The 3-Generation method ranks Vietnam (VIE) second overall ($+38$) despite Vietnam finishing last in official points (4~pts) and having the worst Net-Score ($-11$). Because $A_{\text{SEC}}^*$ sums undirected adjacency matrices across 3 powers without normalizing by degree or sign, indirect paths through strong opponents distort the vector sum and produce mathematically meaningless rankings.
 
 \section{Sensitivity Analysis (Single-Match Perturbation)}\label{sec:4.4} %4.4
 A reliable ranking algorithm should respond proportionally to a single surprising result without causing chaotic rank inversions among unrelated teams. To evaluate robustness, we return to the 2019 SEC-East dataset and perturb exactly one game: we reverse the outcome of Georgia vs.\ Vanderbilt from GA 30--6 VAN to an upset victory of VAN 30--6 GA\@. We then recompute all four rankings and measure the total absolute rank shift ($L_1$ norm: $\sum_{i=1}^{7} \lvert \text{Rank}_{\text{Original},i} - \text{Rank}_{\text{Modified},i} \rvert$ across all 7 teams).
@@ -149,17 +149,17 @@ A reliable ranking algorithm should respond proportionally to a single surprisin
 \begin{figure}[H]
     \centering
     \includegraphics[width=1.0\linewidth]{figures/fig_4.3.pdf}
-    \caption{Left \textendash{} Total Absolute Rank Shift ($L_1$ Norm) per Method After Reversing GA vs.\ VAN\@;\\
-    Right \textendash{} Colley Ratings Before and After Perturbation}\label{fig:4.3}
+    \caption{Top \textendash{} Total Absolute Rank Shift ($L_1$ Norm) per Method After Reversing GA vs.\ VAN\@;\\
+    Bottom \textendash{} Colley Ratings Before and After Perturbation}\label{fig:4.3}
 \end{figure}
 
 \subsection{Robustness Assessment} %4.4.2
-\textbf{3-Generation Method ($L_1$ Shift $= 20$ \textendash{} Complete Collapse):} As summarized in Table~\ref{tab:4.5} and Figure~\ref{fig:4.3}, altering one match causes every score to explode into massive negative values (e.g., SC plummets to $-679.0$ and FL drops to $-512.0$), reshuffling almost the entire league table. Because the spectral radius of $A_{\text{SEC}}^*$ exceeds $1$, raising it to higher powers exponentially amplifies local perturbations.
+\textbf{3-Generation Method ($L_1$ Shift $= 20$ \textendash{} Complete Collapse):} As summarized in Table~\ref{tab:4.5} and Figure~\ref{fig:4.3}, altering one match causes every score to explode into massive negative values (e.g., SC plummets to $-679$ and FL drops to $-512$), reshuffling almost the entire league table. Because the spectral radius of $A_{\text{SEC}}^*$ exceeds $1$, raising it to higher powers exponentially amplifies local perturbations.
 
-\textbf{Eigenvector Method ($L_1$ Shift $= 8$ \textendash{} High Ripple Disruption):} Although South Carolina (SC) was not involved in the altered match, SC retains the \#1 spot ($0.4914$) while unrelated teams TN (\#5 $\to$ \#7) and KY (\#4 $\to$ \#6) suffer steep drops. Because score ratios propagate globally through the principal eigenvector, a single blowout upset creates strong secondary ripple effects across the network.
+\textbf{Eigenvector Method ($L_1$ Shift $= 8$ \textendash{} High Ripple Disruption):} Although South Carolina (SC) was not involved in the altered match, SC retains the \#1 spot ($0.491$) while unrelated teams TN (\#5 $\to$ \#7) and KY (\#4 $\to$ \#6) suffer steep drops. Because score ratios propagate globally through the principal eigenvector, a single blowout upset creates strong secondary ripple effects across the network.
 
 \textbf{Net-Score Method ($L_1$ Shift $= 6$ \textendash{} Moderate Sensitivity):} Reversing a 24-point margin swings VAN by $+48$ points (jumping from \#4 to \#2) and GA by $-48$ points (falling from \#1 to \#3), showing how vulnerable raw point differential is to blowout margins.
 
-\textbf{Colley Method ($L_1$ Shift $= 4$ \textendash{} Best Noise Handling):} Colley exhibits the lowest total rank volatility. VAN logically rises from \#3 to \#2 ($0.7187$) and GA drops from \#2 to \#3 ($0.4818$), while Florida's \#1 position ($0.7344$), Tennessee (\#4), and South Carolina (\#5) remain completely intact. Because Colley's matrix $C = 2I + L$ is strictly diagonally dominant and depends only on binary win/loss outcomes (ignoring margin of victory), it acts as a natural mathematical damper against outlier blowouts.
+\textbf{Colley Method ($L_1$ Shift $= 4$ \textendash{} Best Noise Handling):} Colley exhibits the lowest total rank volatility. VAN logically rises from \#3 to \#2 ($0.719$) and GA drops from \#2 to \#3 ($0.482$), while Florida's \#1 position ($0.734$), Tennessee (\#4), and South Carolina (\#5) remain completely intact. Because Colley's matrix $C = 2I + L$ is strictly diagonally dominant and depends only on binary win/loss outcomes (ignoring margin of victory), it acts as a natural mathematical damper against outlier blowouts.
 
 \textbf{Key Conclusion:} Across all three investigations, the Colley method proves to be the most robust, interpretable, and perturbation-resistant ranking algorithm. Its Laplace regularization prevents single-game blowouts from destabilizing unrelated teams, whereas 3-Generation ranking is highly unstable and Eigenvector ranking is sensitive to localized score-ratio anomalies.
