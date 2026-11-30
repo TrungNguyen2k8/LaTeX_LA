@@ -5,6 +5,21 @@
 \renewcommand{\thesection}{\Alph{section}}
 \renewcommand{\theHsection}{appendix.\Alph{section}}
 
+\section{Exact Rational Representations}\label{app:exact-values}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{l l}
+        \toprule
+        \textbf{Reference} & \textbf{Exact Value} \\
+        \midrule
+        \addlinespace
+        Eq.~\eqref{eq:2} & $\vec{S} = {\left[ \frac{50}{3}, -\frac{40}{3}, -6, \frac{35}{2}, -3, -6, -\frac{17}{2} \right]}^\top$ \\
+        \addlinespace
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
 \section{Reproducible Python Source Code}\label{app:python-code}
 The following self-contained Python script (using NumPy) implements the four matrix-based ranking algorithms and prints all numerical scores, ordinal rankings, and $L_1$ sensitivity metrics reported in Chapter~\ref{chap:4} (Sections~\ref{sec:4.2}--\ref{sec:4.4}).
 
