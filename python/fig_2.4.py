@@ -1,5 +1,5 @@
-"""Generate Figure 2.4(a)-(c): Geometric action of matrix A on eigenvectors and a
-non-eigenvector (Chapter 2).
+"""Generate Figure 2.4(a)-(c): Geometric action of original matrix B = [[3, 1], [2, 2]]
+on eigenvectors and a non-eigenvector (Chapter 2).
 """
 
 from pathlib import Path
@@ -65,11 +65,14 @@ def draw_single_vector_action(
 
 def draw_vector_action(fig_dir: Path) -> None:
     """Generate the three separate subfigure PDFs for Figure 2.4."""
-    # (suffix, solid vector v, dashed vector Av, start point for dashed segment)
+    # For B = [[3, 1], [2, 2]]:
+    #   B(1, 1)^T = (4, 4)^T = 4(1, 1)^T
+    #   B(2, 2)^T = (8, 8)^T = 4(2, 2)^T
+    #   B(2, 1)^T = (7, 6)^T (rotated off the line y = x/2)
     plots_data = [
-        ("a", (1, 1), (5, 5), (1, 1)),
-        ("b", (2, 2), (10, 10), (2, 2)),
-        ("c", (2, 1), (9, 7), (0, 0)),
+        ("a", (1, 1), (4, 4), (1, 1)),
+        ("b", (2, 2), (8, 8), (2, 2)),
+        ("c", (2, 1), (7, 6), (0, 0)),
     ]
 
     for suffix, v_solid, v_dashed, dashed_start in plots_data:

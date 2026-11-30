@@ -1,38 +1,49 @@
 \chapter{CASE~STUDY AND EXTENSION}\label{chap:4}
 
-\textbf{Guiding Question:} \textit{Given an incomplete set of match results, which team is genuinely the strongest, and how heavily does the final ranking depend on the mathematical method chosen?}
+\noindent\textbf{Guiding Question:} \textit{Given incomplete or balanced match schedules, how strongly do matrix ranking outcomes depend on model assumptions and single-game perturbations?}
 
-\section{Methodology Overview}\label{sec:4.1} %4.1
-To evaluate incomplete sports tournament schedules objectively, we implement and compare four matrix-based ranking algorithms in Python (using NumPy; see Appendix~\ref{app:python-code}), summarized in Table~\ref{tab:4.1}. Each method captures a distinct notion of team strength \textendash{} ranging from raw point differentials to indirect network dominance and regularized win-loss linear systems.
+\section{Data and Methods}\label{sec:4.1}
+
+\subsection*{Datasets}
+We evaluate our methods on two real-world sports datasets~\cite{arangala2023graphtheory,rsssf2022wcq}:
+\begin{itemize}[topsep=2pt, itemsep=1pt, parsep=0pt]
+    \item \textbf{2019 SEC-East Football:} Twelve intra-division matches among seven teams---Florida (FL), Georgia (GA), Kentucky (KY), Missouri (MIZ), South Carolina (SC), Tennessee (TN), and Vanderbilt (VAN)---playing $2$ to $5$ games each, forming an incomplete graph~\cite{arangala2023graphtheory}.
+    \item \textbf{2022 FIFA World Cup AFC Qualifiers (Group B):} Thirty matches among six national teams---Saudi Arabia (KSA), Japan (JPN), Australia (AUS), Oman (OMA), China (CHN), and Vietnam (VIE)---playing a balanced double round-robin ($10$ games per team)~\cite{rsssf2022wcq}. Following standard Colley practice, each draw counts as $0.500$ wins and $0.500$ losses.
+\end{itemize}
+
+\subsection*{Ranking Methods}
+Using NumPy in Python (Appendix~\ref{app:python-code}), we implement all five ranking models from Chapter~\ref{chap:2} (Eq.~\eqref{eq:gen_defs}, Definitions~\ref{def:2.4.1}--\ref{def:2.6.1}), summarized in Table~\ref{tab:4.1}~\cite{arangala2023graphtheory,keener1993perron,colley2002bias,massey1997statistical}.
 
 \begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.35}
-    \caption{Overview of the Four Matrix-Based Ranking Methods}\label{tab:4.1}
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{6.25cm} L}
+    \small
+    \renewcommand{\arraystretch}{1.15}
+    \setlength{\tabcolsep}{4pt}
+    \caption{Summary of the Five Matrix-Based Ranking Methods}\label{tab:4.1}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{6.5cm} L}
         \toprule
         \rowcolor{gray!10}
         \textbf{Method} & \textbf{Mathematical Formulation} & \textbf{Core Ranking Principle} \\
         \midrule
-        Net-Score Vector ($\vec{S}$) & $S_i = \text{Points Scored}_i - \text{Points Allowed}_i$ & Measures raw point differential; ignores opponent strength and schedule imbalance. \\
-        \addlinespace
-        3-Generation Ranking & $R = \sum_{n=0}^{3} {(A_{\text{SEC}}^*)}^n \vec{S}$,\newline where $A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I$ & Propagates net-score performance across 0 to 3 indirect steps in the match graph. \\
-        \addlinespace
-        Eigenvector Ranking & $A_{ij} = \dfrac{W_{ij}}{W_{ij} + W_{ji}}$,\newline solve $A\vec{v} = \lambda_{\max}\vec{v}$ & Uses Perron\textendash{}Frobenius dominant eigenvector; rewards high score ratios against strong opponents. \\
-        \addlinespace
-        Colley Method & $C\vec{r} = \vec{b}$, where $C = 2I + L$\newline and $b_i = 1 + 0.5(w_i - l_i)$ & Laplace-regularized linear system based solely on win/loss records and strength of schedule. \\
+        Average Net-Score ($\vec{S}$) & $\vec{S}_i = \frac{1}{n_i}\sum_{j=1}^{n} s_{ij}$ & Normalizes net point margin by games played $n_i$; ignores opponent strength. \\
+        3-Generation ($\vec{R}_2$) & $\vec{R}_2 = \sum_{m=0}^{2} {(A^*)}^m \vec{S}$,\newline $A^* = A_{\text{win}} + A_{\text{win}}^\top + I_n$ & Propagates average margins across direct and two-step match paths. \\
+        Eigenvector (PF) & $A_{ij} = \frac{W_{ij}}{W_{ij}+W_{ji}}$, $A\vec{r} = \lambda_{\text{PF}}\vec{r}$;\newline damped $A_{ij}^{(h)} = h\frac{W_{ij}+1}{W_{ij}+W_{ji}+2}$ & Weights scoring ratios by opponent prestige via Perron\textendash{}Frobenius. \\
+        Colley Method & $C\vec{r} = \vec{b}$, $C = 2I_n + L$,\newline $b_i = 1 + \frac{1}{2}(w_i - l_i)$ & Solves a strictly diagonally dominant win--loss system; ignores margins. \\
+        Massey Method & $\tilde{M}\vec{r} = \tilde{\vec{p}}$, $M = X^\top X = L$,\newline $p_i = \sum_{j=1}^{n} s_{ij}$ & Fits point differentials via constrained least squares ($\sum r_i = 0$). \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-\section{Reproduction of the 2019 SEC-East Case Study}\label{sec:4.2} %4.2
-We first reproduce the 2019 Southeastern Conference East (SEC-East) college football case study (see Table~\ref{tab:4.2}), which consists of 12 intra-division games played among 7 teams: Florida (FL), Georgia (GA), Kentucky (KY), Missouri (MIZ), South Carolina (SC), Tennessee (TN), and Vanderbilt (VAN). Because each team plays only 2 to 5 games against different subsets of opponents, the schedule graph is incomplete.
+\section{Results and Discussion: 2019 SEC-East Case Study}\label{sec:4.2}
 
-\begin{table}[H]
+Table~\ref{tab:4.2} lists the twelve 2019 SEC-East match scores~\cite{arangala2023graphtheory} used as input.
+
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.3}
-    \setlength{\tabcolsep}{14pt}
-    \caption{2019 SEC-East Football Scores}\label{tab:4.2}
+    \small
+    \renewcommand{\arraystretch}{1.12}
+    \setlength{\tabcolsep}{12pt}
+    \caption{2019 SEC-East Football Match Scores}\label{tab:4.2}
     \begin{tabular}{c c c}
         \toprule
         FL~(29)~-~KY~(21) & FL~(34)~-~TN~(3)   & FL~(38)~-~SC~(27)   \\
@@ -43,123 +54,125 @@ We first reproduce the 2019 Southeastern Conference East (SEC-East) college foot
     \end{tabular}
 \end{table}
 
-\subsection{Computed Results and Textbook Verification} %4.2.1
-Table~\ref{tab:4.3} presents the computed scores and corresponding ordinal ranks (in parentheses) for all four methods, sorted by the Colley rating in descending order.
+\subsection{Results: Standardized Rankings and Damped Perron\textendash{}Frobenius Check}
+Table~\ref{tab:4.3} reports the five standardized rankings (sorted by Colley), while Figure~\ref{fig:4.1} compares Colley ratings against $L_2$-normalized Eigenvector scores. Here the undamped PF matrix has $\lambda_{\max} = 1.716$ (spectral gap $0.616$), and Massey yields $\det(\tilde{M}) = 2240.000$.
 
 \begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.3}
-    \caption{Computed Scores and Ordinal Ranks for the 2019 SEC-East Dataset}\label{tab:4.3}
-    \begin{tabular}{l c c c c c}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.12}
+    \setlength{\tabcolsep}{4pt}
+    \caption{2019 SEC-East Standardized Scores and Ranks ($\lambda_{\max} = 1.716$, $\det(\tilde{M}) = 2240.000$)}\label{tab:4.3}
+    \begin{tabular}{l c r r r r r}
         \toprule
         \rowcolor{gray!10}
-        \textbf{Team} & \textbf{W\textendash{}L} & \textbf{Net-Score (Rank)} & \textbf{3-Gen (Rank)} & \textbf{Eigenvector (Rank)} & \textbf{Colley (Rank)} \\
+        \textbf{Team} & \textbf{W--L} & \textbf{Avg.\ $\vec{S}$} & \textbf{3-Gen $\vec{R}_2$} & \textbf{Eigenvector ($L_2$)} & \textbf{Colley} & \textbf{Massey} \\
         \midrule
-        FL  & 3--0 & $+50$ (\#2) & $+16$ (\#6)  & $0.436$ (\#3) & \cellcolor{blue!10}$0.753$ (\#1) \\
-        GA  & 3--1 & \cellcolor{blue!10}$+70$ (\#1) & $+56$ (\#2)  & $0.514$ (\#2) & $0.627$ (\#2) \\
-        VAN & 1--1 & $-17$ (\#4) & $+38$ (\#5)  & $0.148$ (\#7) & $0.497$ (\#3) \\
-        TN  & 1--2 & $-40$ (\#7) & \cellcolor{blue!10}$+140$ (\#1) & $0.293$ (\#5) & $0.464$ (\#4) \\
-        SC  & 2--3 & $-30$ (\#6) & $+41$ (\#4)  & \cellcolor{blue!10}$0.515$ (\#1) & $0.438$ (\#5) \\
-        KY  & 1--3 & $-24$ (\#5) & $+55$ (\#3)  & $0.307$ (\#4) & $0.363$ (\#6) \\
-        MIZ & 1--2 & $-9$ (\#3)  & $-222$ (\#7) & $0.282$ (\#6) & $0.359$ (\#7) \\
+        FL  & 3--0 & $+16.667$ (\#2) & \cellcolor{blue!10}$+39.167$ (\#1) & $0.436$ (\#3) & \cellcolor{blue!10}$0.753$ (\#1) & $+12.412$ (\#2) \\
+        GA  & 3--1 & \cellcolor{blue!10}$+17.500$ (\#1) & $+30.667$ (\#2) & $0.514$ (\#2) & $0.627$ (\#2) & \cellcolor{blue!10}$+12.922$ (\#1) \\
+        VAN & 1--1 & $-8.500$ (\#6)  & $-36.333$ (\#7) & $0.148$ (\#7) & $0.497$ (\#3) & $-5.550$ (\#5) \\
+        TN  & 1--2 & $-13.333$ (\#7) & $-2.833$ (\#3)  & $0.293$ (\#5) & $0.464$ (\#4) & $-6.247$ (\#6) \\
+        SC  & 2--3 & $-6.000$ (\#4)  & $-8.833$ (\#4)  & \cellcolor{blue!10}$0.515$ (\#1) & $0.438$ (\#5) & $-4.075$ (\#4) \\
+        KY  & 1--3 & $-6.000$ (\#4)  & $-10.333$ (\#5) & $0.307$ (\#4) & $0.363$ (\#6) & $-2.441$ (\#3) \\
+        MIZ & 1--2 & $-3.000$ (\#3)  & $-19.000$ (\#6) & $0.282$ (\#6) & $0.359$ (\#7) & $-7.022$ (\#7) \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=1.0\linewidth]{figures/fig_4.1.pdf}
-    \caption{Comparison of Colley Ratings and Eigenvector Scores for the 2019 SEC-East Dataset}\label{fig:4.1}
+    \includegraphics[width=0.75\linewidth]{figures/fig_4.1.pdf}
+    \caption{Colley Ratings vs.\ Undamped Eigenvector Scores for the 2019 SEC-East}\label{fig:4.1}
 \end{figure}
 
-\subsection{Analytical Discussion} %4.2.2
-\textbf{Exact Textbook Verification:} The computational output reproduces the textbook benchmarks accurately. The normalized Eigenvector values $\{0.436, 0.514, 0.148, 0.293, 0.515, 0.307, 0.282\}$ and the Colley rating vector $\vec{r} = \{0.753, 0.627, 0.497, 0.464, 0.438, 0.363, 0.359\}$ match the textbook results to three decimal places (with minor rounding differences of at most $0.002$ due to floating-point precision).
+\subsection{Discussion}
+\textbf{Undamped vs.\ Damped Perron\textendash{}Frobenius:} Because scalar damping $h \in (0, 1]$ multiplies $A^{(1)}$ uniformly, the Perron eigenvector $\vec{r}$ is invariant to $h$ while $\lambda_{\max}$ scales by $h$ (Theorem~\ref{thm:2.4.1}). Evaluating the Laplace-smoothed matrix on played pairs only ($h = 0.850$ / $1.000$) gives $\lambda_{\max} = 1.470$ / $1.730$ (gap $0.523$ / $0.615$) and vector ${(0.432, 0.508, 0.151, 0.295, 0.513, 0.319, 0.282)}^\top$, differing from the undamped vector by at most $0.012$ (KY) with all ranks unchanged (SC~\#1). By contrast, smoothing across the complete graph ($h = 0.850$ / $1.000$) yields $\lambda_{\max} = 2.486$ / $2.925$ (gap $1.824$ / $2.146$) and ${(0.434, 0.473, 0.349, 0.314, 0.366, 0.313, 0.367)}^\top$; virtual ties pull VAN up by $0.200$ from unrounded values ($0.148 \to 0.349$) and reorder the top four to GA~\#1, FL~\#2, MIZ~\#3, SC~\#4.
 
-\textbf{Colley vs.\ Eigenvector Divergence:} As illustrated in Figure~\ref{fig:4.1}, the Colley method demonstrates intuitive stability by ranking Florida (FL, 3--0) first at $0.753$ and Georgia (GA, 3--1) second at $0.627$, faithfully reflecting their dominant win/loss records. Conversely, the Eigenvector method places South Carolina (SC, $0.515$) and Georgia (GA, $0.514$) ahead of undefeated Florida ($0.436$). This occurs because the Eigenvector model weights relative score ratios in direct matchups \textendash{} and SC defeated GA (21--17) while scoring competitively against FL (27--38), causing disproportionate credit to flow toward SC\@.
+\textbf{Model Comparison:} Colley ranks undefeated FL~\#1 ($0.753$) above GA ($0.627$) because it relies solely on win--loss records. Both Avg.\ Net-Score ($\vec{S}$, $+17.500$ vs.\ $+16.667$) and Massey ($+12.922$ vs.\ $+12.412$) put GA narrowly ahead of FL due to GA's 29-point win over TN\@. Generational $\vec{R}_2$ flips FL back to \#1 ($+39.167$ vs.\ GA $+30.667$) and lifts TN to \#3 ($-2.833$), whereas undamped Eigenvector places SC~\#1 ($0.515$) after SC beat GA ($21$--$17$) and scored $27$ against FL\@.
 
-\textbf{Limitations of Net-Score and 3-Generation:} Raw Net-Score places GA (\#1, $+70$) above undefeated FL (\#2, $+50$) simply because GA played one extra game and ran up a large margin against TN (43--14). Meanwhile, 3-Generation ranking produces an unintuitive ordering that puts TN (1--2, Net-Score $-40$) at \#1 ($+140$) and undefeated FL at \#6 ($+16$), demonstrating that unweighted multi-step propagation over an irregular graph amplifies schedule artifacts rather than true team quality.
+\section{Extension: 2022 FIFA World Cup AFC Qualifiers (Group B)}\label{sec:4.3}
 
-\section{Extension: 2022 FIFA World Cup AFC Qualifiers (Group B)}\label{sec:4.3} %4.3
-To test how these matrix methods behave on a real-world international football dataset, we apply all four algorithms to Group~B of the 2022 FIFA World Cup AFC Third Round Qualifiers. The dataset comprises 6 national teams \textendash{} Saudi Arabia (KSA), Japan (JPN), Australia (AUS), Oman (OMA), China (CHN), and Vietnam (VIE) \textendash{} playing a complete double round-robin schedule of 30 matches (10 matches per team). In football, draws are handled in the Colley system by awarding $0.5$ wins and $0.5$ losses to each side.
+\subsection{Results}
+Table~\ref{tab:4.4} and Figure~\ref{fig:4.2} present all five rankings against the official FIFA points table~\cite{rsssf2022wcq} ($\lambda_{\max} = 2.161$, gap $1.358$, $\det(\tilde{M}) = 248832.000$).
 
-\subsection{Side-by-Side Ranking Comparison} %4.3.1
 \begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.3}
-    \setlength{\tabcolsep}{4pt}
-    \caption{Side-by-Side Ranking Comparison for the 2022 FIFA World Cup AFC Qualifiers (Group B)}\label{tab:4.4}
-    \begin{tabularx}{\textwidth}{l *{5}{>{\centering\arraybackslash}X}}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.12}
+    \setlength{\tabcolsep}{3pt}
+    \caption{2022 FIFA World Cup AFC Qualifiers (Group B): Official Standings vs.\ Five Matrix Methods}\label{tab:4.4}
+    \begin{tabular}{l c c r r r r r}
         \toprule
         \rowcolor{gray!10}
-        \textbf{Team} & \textbf{FIFA Pts}\par\textbf{(Rank)} & \textbf{Net-Score}\par\textbf{(Rank)} & \textbf{3-Gen}\par\textbf{(Rank)} & \textbf{Eigenvector}\par\textbf{(Rank)} & \textbf{Colley}\par\textbf{(Rank)} \\
+        \textbf{Team} & \textbf{FIFA Pts} & \textbf{W--D--L} & \textbf{Avg.\ $\vec{S}$} & \textbf{3-Gen $\vec{R}_2$} & \textbf{Eigenvector} & \textbf{Colley} & \textbf{Massey} \\
         \midrule
-        KSA & \cellcolor{blue!10}23 (\#1) & $+6$ (\#2)  & $+32$ (\#3) & $0.564$ (\#2) & \cellcolor{blue!10}$0.714$ (\#1) \\
-        JPN & 22 (\#2) & \cellcolor{blue!10}$+8$ (\#1)  & \cellcolor{blue!10}$+57$ (\#1) & \cellcolor{blue!10}$0.567$ (\#1) & $0.679$ (\#2) \\
-        AUS & 15 (\#3) & $+6$ (\#2)  & $+23$ (\#5) & $0.351$ (\#4) & $0.536$ (\#3) \\
-        OMA & 14 (\#4) & $+1$ (\#4)  & $+32$ (\#3) & $0.359$ (\#3) & $0.500$ (\#4) \\
-        CHN & 6 (\#5)  & $-10$ (\#5) & $+7$ (\#6)  & $0.234$ (\#5) & $0.321$ (\#5) \\
-        VIE & 4 (\#6)  & $-11$ (\#6) & $+38$ (\#2) & $0.233$ (\#6) & $0.250$ (\#6) \\
+        KSA & \cellcolor{blue!10}23 (\#1) & 7--2--1 & $+0.600$ (\#2) & \cellcolor{blue!10}$+1.400$ (\#1) & $0.564$ (\#2) & \cellcolor{blue!10}$0.714$ (\#1) & $+0.500$ (\#2) \\
+        JPN & 22 (\#2) & 7--1--2 & \cellcolor{blue!10}$+0.800$ (\#1) & $+0.700$ (\#4) & \cellcolor{blue!10}$0.567$ (\#1) & $0.679$ (\#2) & \cellcolor{blue!10}$+0.667$ (\#1) \\
+        AUS & 15 (\#3) & 4--3--3 & $+0.600$ (\#2) & $+1.000$ (\#2) & $0.351$ (\#4) & $0.536$ (\#3) & $+0.500$ (\#2) \\
+        OMA & 14 (\#4) & 4--2--4 & $+0.100$ (\#4) & $+0.900$ (\#3) & $0.359$ (\#3) & $0.500$ (\#4) & $+0.083$ (\#4) \\
+        CHN & 6 (\#5)  & 1--3--6 & $-1.000$ (\#5) & $-0.600$ (\#5) & $0.234$ (\#5) & $0.321$ (\#5) & $-0.833$ (\#5) \\
+        VIE & 4 (\#6)  & 1--1--8 & $-1.100$ (\#6) & $-1.200$ (\#6) & $0.233$ (\#6) & $0.250$ (\#6) & $-0.917$ (\#6) \\
         \bottomrule
-    \end{tabularx}
+    \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=1.0\linewidth]{figures/fig_4.2.pdf}
-    \caption{Rank Trajectories of the Six Group B Teams Across Official FIFA Standings and the Four Matrix Ranking Methods}\label{fig:4.2}
+    \includegraphics[width=0.75\linewidth]{figures/fig_4.2.pdf}
+    \caption{Rank Trajectories in 2022 World Cup AFC Group B Across Official Standings and Matrix Methods}\label{fig:4.2}
 \end{figure}
 
-\subsection{Discrepancies and Mathematical Explanation} %4.3.2
-\textbf{Colley Aligns Exactly with Official FIFA Standings:} As shown in Table~\ref{tab:4.4} and Figure~\ref{fig:4.2}, the Colley method ranks Saudi Arabia (KSA) first at $0.714$, closely followed by Japan (JPN) at $0.679$, Australia (AUS) at $0.536$, Oman (OMA) at $0.500$, China (CHN) at $0.321$, and Vietnam (VIE) at $0.250$. This matches the official FIFA group table 100\% from 1st to 6th place because every team played the exact same balanced schedule and Colley prioritizes cumulative win/draw/loss outcomes.
+\subsection{Discussion}
+\textbf{Balanced-Schedule Behavior:} Because Group~B is a complete double round-robin, Colley matches official FIFA standings from \#1 (KSA, $0.714$) to \#6 (VIE, $0.250$). Similarly, the Massey Laplacian simplifies to $\tilde{M}$-proportional scaling $\vec{r} = \frac{5}{6}\vec{S}$, so both Avg.\ Net-Score ($\vec{S}$) and Massey rank JPN~\#1 ($+0.800$, $+0.667$) ahead of KSA ($+0.600$, $+0.500$) and AUS ($+0.600$, $+0.500$) due to Japan's higher goal margin.
 
-\textbf{Why Eigenvector and Net-Score Favor Japan over Saudi Arabia:} Both the Eigenvector method (JPN $0.567$ vs.\ KSA $0.564$) and Net-Score (JPN $+8$ vs.\ KSA $+6$) rank Japan ahead of Saudi Arabia. Japan maintained superior goal-scoring efficiency and tighter defensive control across matches (higher goal-for to goal-against ratios, which directly drive the Eigenvector matrix entries $W_{ij} / (W_{ij} + W_{ji})$), whereas KSA secured narrower 1--0 victories while accumulating fewer defeats overall (the core metric rewarded by Colley and FIFA points).
+\textbf{Eigenvector and 3-Generation Effects:} Undamped Eigenvector places JPN~\#1 ($0.567$) over KSA ($0.564$) and swaps OMA~\#3 ($0.359$) over AUS~\#4 ($0.351$) because OMA defeated JPN ($1$--$0$) and drew AUS ($2$--$2$). Under damped PF ($h = 0.850$ / $1.000$, $\lambda_{\max} = 2.015$ / $2.370$, gap $1.506$ / $1.772$), the vector ${(0.486, 0.507, 0.423, 0.399, 0.296, 0.286)}^\top$ keeps JPN~\#1 and KSA~\#2 while restoring AUS~\#3 above OMA~\#4. For standardized $\vec{R}_2$, KSA leads ($+1.400$) while JPN drops to \#4 ($+0.700$): in the second-generation vector $A^*\vec{S} = {(-0.200, +0.300, -0.300, +0.300, -0.300, +0.300)}^\top$, we have $(A^*\vec{S})_{\text{VIE}} = +0.300 > 0$ whereas $(A^*\vec{S})_{\text{AUS}} = (A^*\vec{S})_{\text{CHN}} = -0.300 < 0$. Because JPN drew only with VIE, its $A^*$ row assigns weight $1$ to positive $(A^*\vec{S})_{\text{VIE}}$ and weight $2$ to negative $(A^*\vec{S})_{\text{AUS}}$ and $(A^*\vec{S})_{\text{CHN}}$, giving ${({(A^*)}^2\vec{S})}_{\text{JPN}} = -0.400$ (versus $+1.000$ for KSA).
 
-\textbf{Middle-Table Swap (AUS vs.\ OMA):} Eigenvector slightly favors Oman (\#3, $0.359$) over Australia (\#4, $0.351$) even though Australia had a much better goal difference ($+6$ vs.\ $+1$). This occurs because Oman defeated group powerhouse Japan (1--0) and drew with Australia (2--2), earning high weighted score-ratio credit against top-ranked opponents.
+\section{Sensitivity Analysis: Single-Match Perturbation}\label{sec:4.4}
 
-\textbf{Severe Instability of the 3-Generation Method:} The 3-Generation method ranks Vietnam (VIE) second overall ($+38$) despite Vietnam finishing last in official points (4~pts) and having the worst Net-Score ($-11$). Because $A_{\text{SEC}}^*$ sums undirected adjacency matrices across 3 powers without normalizing by degree or sign, indirect paths through strong opponents distort the vector sum and produce mathematically meaningless rankings.
+To test stability, we reverse one 2019 SEC-East match from GA~30--6~VAN to an upset VAN~30--6~GA ($\lambda_{\max} = 1.729$, gap $0.607$, $\det(\tilde{M}) = 2240.000$) and compute the total $L_1$ rank shift $\sum_{i=1}^{7} \lvert \text{Rank}_{\text{Orig},i} - \text{Rank}_{\text{Mod},i} \rvert$.
 
-\section{Sensitivity Analysis: Single-Match Perturbation}\label{sec:4.4} %4.4
-A reliable ranking algorithm should respond proportionally to a single surprising result without causing chaotic rank inversions among unrelated teams. To evaluate robustness, we return to the 2019 SEC-East dataset and perturb exactly one game: we reverse the outcome of Georgia vs.\ Vanderbilt from GA 30--6 VAN to an upset victory of VAN 30--6 GA\@. We then recompute all four rankings and measure the total absolute rank shift ($L_1$ norm: $\sum_{i=1}^{7} \lvert \text{Rank}_{\text{Original},i} - \text{Rank}_{\text{Modified},i} \rvert$ across all 7 teams).
+\subsection{Results: Before vs.\ After Perturbation}
+Table~\ref{tab:4.5} reports all five methods' rank transitions. Figure~\ref{fig:4.3} compares the four non-Massey models (Colley $4$, Eigenvector $8$, Avg.\ Net-Score $10$, 3-Generation $18$), while Table~\ref{tab:4.5} additionally includes Massey ($14$).
 
-\subsection{Before vs.\ After Perturbation Comparison} %4.4.1
 \begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.3}
-    \setlength{\tabcolsep}{4pt}
-    \caption{Before vs.\ After Single-Match Perturbation Comparison (2019 SEC-East)}\label{tab:4.5}
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.45cm} *{4}{>{\centering\arraybackslash}X} >{\centering\arraybackslash}p{2.55cm}}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.08}
+    \setlength{\tabcolsep}{6pt}
+    \caption{Before vs.\ After Single-Match Perturbation (\texorpdfstring{GA $6$--$30$ VAN}{GA 6-30 VAN}, 2019 SEC-East)}\label{tab:4.5}
+    \begin{tabular}{l c c c c c}
         \toprule
         \rowcolor{gray!10}
-        \textbf{Team} & \textbf{Net-Score}\par\textbf{(Orig $\to$ Mod)} & \textbf{3-Gen}\par\textbf{(Orig $\to$ Mod)} & \textbf{Eigenvector}\par\textbf{(Orig $\to$ Mod)} & \textbf{Colley}\par\textbf{(Orig $\to$ Mod)} & \textbf{Colley}\par\textbf{Rank Shift} \\
+        \textbf{Team} &
+        \begin{tabular}[c]{@{}c@{}}\textbf{Avg.\ $\vec{S}$}\\\textbf{(Orig $\to$ Mod)}\end{tabular} &
+        \begin{tabular}[c]{@{}c@{}}\textbf{3-Gen $\vec{R}_2$}\\\textbf{(Orig $\to$ Mod)}\end{tabular} &
+        \begin{tabular}[c]{@{}c@{}}\textbf{Eigenvector}\\\textbf{(Orig $\to$ Mod)}\end{tabular} &
+        \begin{tabular}[c]{@{}c@{}}\textbf{Colley}\\\textbf{(Orig $\to$ Mod)}\end{tabular} &
+        \begin{tabular}[c]{@{}c@{}}\textbf{Massey}\\\textbf{(Orig $\to$ Mod)}\end{tabular} \\
         \midrule
-        FL  & \#2 $\to$ \#1 & \#6 $\to$ \#5 & \#3 $\to$ \#3 & \#1 $\to$ \#1 & $0$ (Unchanged) \\
-        GA  & \#1 $\to$ \#3 & \#2 $\to$ \#3 & \#2 $\to$ \#2 & \#2 $\to$ \#3 & $-1$ \\
-        VAN & \#4 $\to$ \#2 & \#5 $\to$ \#1 & \#7 $\to$ \#4 & \#3 $\to$ \#2 & $+1$ \\
-        TN  & \#7 $\to$ \#7 & \#1 $\to$ \#4 & \#5 $\to$ \#7 & \#4 $\to$ \#4 & $0$ (Unchanged) \\
-        SC  & \#6 $\to$ \#6 & \#4 $\to$ \#7 & \#1 $\to$ \#1 & \#5 $\to$ \#5 & $0$ (Unchanged) \\
-        KY  & \#5 $\to$ \#5 & \#3 $\to$ \#6 & \#4 $\to$ \#6 & \#6 $\to$ \#7 & $-1$ \\
-        MIZ & \#3 $\to$ \#4 & \#7 $\to$ \#2 & \#6 $\to$ \#5 & \#7 $\to$ \#6 & $+1$ \\
+        FL  & \#2 $\to$ \#1 & \#1 $\to$ \#4 & \#3 $\to$ \#3 & \#1 $\to$ \#1 & \#2 $\to$ \#2 \\
+        GA  & \#1 $\to$ \#3 & \#2 $\to$ \#2 & \#2 $\to$ \#2 & \#2 $\to$ \#3 & \#1 $\to$ \#3 \\
+        VAN & \#6 $\to$ \#2 & \#7 $\to$ \#1 & \#7 $\to$ \#4 & \#3 $\to$ \#2 & \#5 $\to$ \#1 \\
+        TN  & \#7 $\to$ \#7 & \#3 $\to$ \#7 & \#5 $\to$ \#7 & \#4 $\to$ \#4 & \#6 $\to$ \#7 \\
+        SC  & \#4 $\to$ \#5 & \#4 $\to$ \#6 & \#1 $\to$ \#1 & \#5 $\to$ \#5 & \#4 $\to$ \#6 \\
+        KY  & \#4 $\to$ \#5 & \#5 $\to$ \#5 & \#4 $\to$ \#6 & \#6 $\to$ \#7 & \#3 $\to$ \#5 \\
+        MIZ & \#3 $\to$ \#4 & \#6 $\to$ \#3 & \#6 $\to$ \#5 & \#7 $\to$ \#6 & \#7 $\to$ \#4 \\
         \midrule
         \rowcolor{blue!10}
-        \textbf{Total $L_1$ Shift} & \textbf{6 positions} & \textbf{20 positions} & \textbf{8 positions} & \textbf{4 positions} & \textbf{Most Robust} \\
+        \textbf{Total $L_1$ Shift} & 10 & 18 & 8 & 4 & 14 \\
         \bottomrule
-    \end{tabularx}
+    \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=1.0\linewidth]{figures/fig_4.3.pdf}
-    \caption{Top \textendash{} Total Absolute Rank Shift ($L_1$ Norm) per Method After Reversing GA vs.\ VAN\@;\\
-    Bottom \textendash{} Colley Ratings Before and After Perturbation}\label{fig:4.3}
+    \includegraphics[width=0.75\linewidth]{figures/fig_4.3.pdf}
+    \caption{Top: $L_1$ Rank Shifts for the Four Original Methods; Bottom: Colley Ratings Before and After Perturbation}\label{fig:4.3}
 \end{figure}
 
-\subsection{Robustness Assessment} %4.4.2
-\textbf{3-Generation Method ($L_1$ Shift $= 20$ \textendash{} Complete Collapse):} As summarized in Table~\ref{tab:4.5} and Figure~\ref{fig:4.3}, altering one match causes every score to explode into massive negative values (e.g., SC plummets to $-679$ and FL drops to $-512$), reshuffling almost the entire league table. Because the spectral radius of $A_{\text{SEC}}^*$ exceeds $1$, raising it to higher powers exponentially amplifies local perturbations.
-
-\textbf{Eigenvector Method ($L_1$ Shift $= 8$ \textendash{} High Ripple Disruption):} Although South Carolina (SC) was not involved in the altered match, SC retains the \#1 spot ($0.491$) while unrelated teams TN (\#5 $\to$ \#7) and KY (\#4 $\to$ \#6) suffer steep drops. Because score ratios propagate globally through the principal eigenvector, a single blowout upset creates strong secondary ripple effects across the network.
-
-\textbf{Net-Score Method ($L_1$ Shift $= 6$ \textendash{} Moderate Sensitivity):} Reversing a 24-point margin swings VAN by $+48$ points (jumping from \#4 to \#2) and GA by $-48$ points (falling from \#1 to \#3), showing how vulnerable raw point differential is to blowout margins.
-
-\textbf{Colley Method ($L_1$ Shift $= 4$ \textendash{} Best Noise Handling):} Colley exhibits the lowest total rank volatility. VAN logically rises from \#3 to \#2 ($0.719$) and GA drops from \#2 to \#3 ($0.482$), while Florida's \#1 position ($0.734$), Tennessee (\#4), and South Carolina (\#5) remain completely intact. Because Colley's matrix $C = 2I + L$ is strictly diagonally dominant and depends only on binary win/loss outcomes (ignoring margin of victory), it acts as a natural mathematical damper against outlier blowouts.
-
-\textbf{Key Conclusion:} Across all three investigations, the Colley method proves to be the most robust, interpretable, and perturbation-resistant ranking algorithm. Its Laplace regularization prevents single-game blowouts from destabilizing unrelated teams, whereas 3-Generation ranking is highly unstable and Eigenvector ranking is sensitive to localized score-ratio anomalies.
+\subsection{Discussion: Robustness Assessment}
+\begin{itemize}[topsep=2pt, itemsep=1pt, parsep=0pt]
+    \item \textbf{3-Generation $\vec{R}_2$ ($L_1 = 18$, most volatile):} Because $\rho(A_{\text{SEC}}^*) = 4.649 > 1$, the 24-point reversal amplifies across walks, jumping VAN from \#7 to \#1 ($+47.667$) and MIZ to \#3 ($+17.000$) while dropping FL to \#4 ($+3.167$) and TN to \#7 ($-26.833$).
+    \item \textbf{Massey ($L_1 = 14$) and Avg.\ Net-Score $\vec{S}$ ($L_1 = 10$):} Fitting margins directly causes VAN to surge to \#1 in Massey ($+16.050$) with FL \#2 ($+8.213$) and GA \#3 ($+3.172$). Under $\vec{S}$, VAN changes by $+48/2 = +24.000$ to $+15.500$ (\#2) while GA drops by $-48/4 = -12.000$ to $+5.500$ (\#3).
+    \item \textbf{Eigenvector ($L_1 = 8$) and Colley ($L_1 = 4$, most robust):} Eigenvector keeps SC~\#1 ($0.491$) while lifting VAN to \#4 ($0.329$). Colley shows minimal disruption: FL remains \#1 ($0.734$), VAN rises to \#2 ($0.719$), GA slips to \#3 ($0.482$), and TN (\#4) and SC (\#5) stay unchanged because $C = 2I_n + L$ is strictly diagonally dominant and margin-free.
+\end{itemize}

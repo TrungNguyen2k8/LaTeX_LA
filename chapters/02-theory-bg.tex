@@ -1,101 +1,99 @@
-\chapter{THEORETICAL BACKGROUND}
+\chapter{THEORETICAL BACKGROUND}\label{chap:2}
 
-\section{Graph Theory and Adjacency Matrices}\label{sec:2.1} %2.1
-\subsection{Directed and Weighted Graphs, In-Degree, and Out-Degree} %2.1.1
-For any node in a directed graph, its in-degree represents the total number of incoming edges, while its out-degree represents the total number of outgoing edges.
+\section{Graph Theory and Adjacency Matrices}\label{sec:2.1}
 
-\begin{figure}[H]
+Graphs model pairwise interactions such as communication links and sports matches~\cite{arangala2023graphtheory}. Undirected graphs record symmetric connections, whereas directed graphs capture one-way dominance.
+
+\begin{definition}\label{def:2.1.1}
+An \emph{undirected graph} $G = (V, E)$ has vertex set $V = \{v_1, \dots, v_n\}$ and unordered edges $\{v_i, v_j\} \in E$, where $\deg(v_i)$ counts edges incident to $v_i$. A \emph{directed graph} (digraph) $D = (V, E)$ uses ordered pairs $(v_i, v_j)$ ($v_i \to v_j$), with out-degree $\deg^+(v_i)$ and in-degree $\deg^-(v_i)$. A \emph{weighted graph} $(V, E, w)$ assigns real weight $w_{ij}$ to each edge. A \emph{walk} of length $k \ge 0$ is a sequence $(v_{i_0}, \dots, v_{i_k})$ joined by consecutive edges (allowing repeated vertices); a \emph{simple path} repeats no vertices. Graph $G$ is \emph{connected} if a path links every pair of vertices, and a \emph{tree} is a connected acyclic graph.
+\end{definition}
+
+\begin{definition}\label{def:2.1.2}
+The \emph{adjacency matrix} $A \in \mathbb{R}^{n \times n}$ has $(i, j)$ entry $A_{ij} = 1$ if $v_i$ links to $v_j$ (or $v_i \to v_j$) and $0$ otherwise; for weighted graphs, $A_{ij} = w_{ij}$ on edges. For unweighted graphs without self-loops, undirected graphs satisfy $A = A^\top$ and $\deg(v_i) = \sum_{j=1}^n A_{ij}$, while digraphs satisfy $\deg^+(v_i) = \sum_{j=1}^n A_{ij}$ and $\deg^-(v_j) = \sum_{i=1}^n A_{ij}$.
+\end{definition}
+
+\begin{theorem}[Handshaking Theorem]\label{thm:2.1.1}
+In any undirected graph without self-loops, $\sum_{v \in V} \deg(v) = 2|E|$; in any digraph, $\sum_{v \in V} \deg^+(v) = \sum_{v \in V} \deg^-(v) = |E|$. (Proof in Appendix~\ref{app:handshaking}.)
+\end{theorem}
+
+\begin{theorem}[Tree Edge Count]\label{thm:2.1.2}
+Every tree on $n \ge 1$ vertices has $|E| = n - 1$ edges. Hence any connected graph on $n$ vertices satisfies $|E| \ge n - 1$, with equality if and only if it is a tree. (Proof in Appendix~\ref{app:tree-edges}.)
+\end{theorem}
+
+\begin{theorem}[Walk-Counting Theorem]\label{thm:2.1.3}
+For an unweighted graph with adjacency matrix $A$ and integer $k \ge 1$, ${(A^k)}_{ij}$ counts distinct walks of length $k$ from $v_i$ to $v_j$ (not merely simple paths). Setting $A^0 = I_n$, ${\bigl(\sum_{m=0}^k A^m\bigr)}_{ij}$ counts all walks of length at most $k$ from $v_i$ to $v_j$. (Proof in Appendix~\ref{app:walk-counting}.)
+\end{theorem}
+
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\linewidth]{figures/fig_2.1.pdf}
-    \caption{Example of a Directed Graph}\label{fig:2.1}
+    \begin{minipage}[b]{0.41\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/fig_2.1.pdf}
+        \captionof{figure}{Four-vertex unweighted digraph.}\label{fig:2.1}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.52\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/fig_2.2.pdf}
+        \captionof{figure}{Four-node relay network ($N_1$--$N_4$) and $W$.}\label{fig:2.2}
+    \end{minipage}
 \end{figure}
 
-In Figure~\ref{fig:2.1}:
-\begin{equation}
-    \text{in-degree}(v_2) = 2
-\end{equation}
-\begin{equation}
-    \text{out-degree}(v_2) = 1
-\end{equation}
-
-In Figure~\ref{fig:2.1}, node $v_1$ is adjacent to node $v_2$; however, node $v_2$ is not adjacent to node $v_1$.
-
-The adjacency matrix of the directed graph in Figure~\ref{fig:2.1} is:
+\begin{example}[Four-Vertex Digraph, Relay Network, and $10 \times 10$ Random Graph]\label{ex:2.1}
+Figure~\ref{fig:2.1} has six directed edges ($v_1 \to v_2$, $v_1 \to v_3$, $v_2 \to v_3$, $v_2 \to v_4$, $v_3 \to v_4$, $v_4 \to v_1$), giving asymmetric $A$ below with out-degrees ${(2, 2, 1, 1)}^\top$ and in-degrees ${(1, 1, 2, 2)}^\top$ summing to $6 = |E|$ (Theorem~\ref{thm:2.1.1}). Figure~\ref{fig:2.2} shows the undirected weighted relay network $N_1$--$N_4$ ($5$ links) with symmetric matrix $W$; unweighted degrees ${(2, 3, 2, 3)}^\top$ sum to $10 = 2 \times 5$, and $5 > 4 - 1$ confirms cycles (Theorem~\ref{thm:2.1.2}). Below, truncated views summarize a seeded $10 \times 10$ connected random graph ($p = 0.350$, $15$ edges; full matrices in Appendix~\ref{app:secB1}) with degrees $(2, 3, 3, 3, 2, 1, 2, 5, 3, 6)$ summing to $30 = 2 \times 15$:
+{\footnotesize
+\setlength{\arraycolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.9}
 \[
-    A =
-    \begin{pmatrix}
-        0 & 1 & 0 & 0 \\
+    A = \begin{pmatrix}
+        0 & 1 & 1 & 0 \\
+        0 & 0 & 1 & 1 \\
         0 & 0 & 0 & 1 \\
-        0 & 1 & 0 & 0 \\
         1 & 0 & 0 & 0
+    \end{pmatrix}, \quad
+    A_{10} = \begin{pmatrix}
+        0 & 0 & 0 & \cdots & 1 \\
+        0 & 0 & 0 & \cdots & 1 \\
+        0 & 0 & 0 & \cdots & 1 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        1 & 1 & 1 & \cdots & 0
+    \end{pmatrix}, \quad
+    A_{10}^2 = \begin{pmatrix}
+        2 & 2 & 1 & \cdots & 1 \\
+        2 & 3 & 1 & \cdots & 1 \\
+        1 & 1 & 3 & \cdots & 2 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        1 & 1 & 2 & \cdots & 6
+    \end{pmatrix}, \quad
+    A_{10} + A_{10}^2 = \begin{pmatrix}
+        2 & 2 & 1 & \cdots & 2 \\
+        2 & 3 & 1 & \cdots & 2 \\
+        1 & 1 & 3 & \cdots & 3 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        2 & 2 & 3 & \cdots & 6
     \end{pmatrix}.
 \]
-
-$A$ is not a symmetric matrix due to the directed nature of the affiliated graph.
-\[
-    A =
-    \begin{pmatrix}
-        \tikzmarknode{dau}{0} & 1 & 0 & 0 \\
-        0 & 0 & 0 & 1 \\
-        0 & 1 & 0 & 0 \\
-        1 & 0 & 0 & \tikzmarknode{cuoi}{0}
-    \end{pmatrix}
-\]
-\begin{tikzpicture}[overlay, remember picture]
-    \draw[red, thick, shorten <=-3pt, shorten >=-3pt]
-        (dau.north west) -- (cuoi.south east);
-\end{tikzpicture}
-
-While the previous examples only considered unweighted graphs, edges in a graph can also be assigned specific weights. When $w_{ij}$ denotes the edge weight that connects the vertex $i$ and the vertex $j$, the entry at position $(i,j)$ in the adjacency matrix takes the value $w_{ij}$.
-
-\begin{example}
-    Archaeology and related fields frequently apply graph theory to compare artifacts with common traits. For instance, given four neighboring dig sites containing artifacts, Figure~\ref{fig:2.2} models the sites as nodes and uses edge weights to represent the number of similar characteristics, providing a clear example of a weighted graph.
+}
+Here ${(A_{10}^2)}_{10,10} = 6$ matches $\deg(v_{10}) = 6$, and ${(A_{10} + A_{10}^2)}_{1,2} = 2$ counts length-$2$ walks between non-adjacent $v_1, v_2$.
 \end{example}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\linewidth]{figures/fig_2.2.pdf}
-    \caption{Example of a Weighted Graph and Its Adjacency Matrix (Archaeology Dig Sites)}\label{fig:2.2}
-\end{figure}
-
-\subsection{Representing Win\textendash{}Loss Records (\texorpdfstring{$A_{\text{SEC}}$}{A\_SEC})} %2.1.2
-\begin{example}
-    Consider Florida's 29--21 win over Kentucky on September 9, 2019. Although the score margin of 8 can be assigned as a weight to the edge linking the two teams, it is equally important to capture which team won. This can be achieved using a directed graph in Figure~\ref{fig:2.3}.\label{ex:2.2}
-\end{example}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.95\linewidth]{figures/fig_2.3.pdf}
-    \caption{Directed Graph for SEC-East Football Example}\label{fig:2.3}
-\end{figure}
-
-In the case of a directed graph, the adjacency matrix may not be symmetric. For example, since Florida defeated Kentucky, Florida is adjacent to Kentucky but Kentucky is not adjacent to Florida.
-\begin{equation}
-    A_{SEC} =
-    \begin{pmatrix}
-            & FL & TN & KY & GA & MIZ & SC & VAN \\
-        FL  & 0  & 1  & 1  & 0  & 0   & 1  & 0   \\
-        TN  & 0  & 0  & 0  & 0  & 0   & 1  & 0   \\
-        KY  & 0  & 0  & 0  & 0  & 1   & 0  & 0   \\
-        GA  & 0  & 1  & 1  & 0  & 0   & 0  & 1   \\
-        MIZ & 0  & 0  & 0  & 0  & 0   & 1  & 0   \\
-        SC  & 0  & 0  & 1  & 1  & 0   & 0  & 0   \\
-        VAN & 0  & 0  & 0  & 0  & 1   & 0  & 0
-    \end{pmatrix}\label{eq:1}
-\end{equation}
-
-\subsection{Powers of the Adjacency Matrix and Two-Step Dominance (\texorpdfstring{$A_{\text{SEC}}^2$ and $A_{\text{SEC}} + A_{\text{SEC}}^2$}{A\_SEC\textasciicircum{}2 and A\_SEC + A\_SEC\textasciicircum{}2})} %2.1.3
-Following the introduction of graphs and their associated adjacency matrices in Section~\ref{sec:2.1}, we now explore techniques for extracting additional structural conclusions from data using these matrices. Matrix powers reveal multi-step relationships within a network given a positive integer $k$, the ${(i,j)}^{th}$ entry of $A^k$ equals the number of distinct paths of length $k$ from node $i$ to node $j$. Therefore, the entry ${(i,j)}^{th}$ of $\sum_{k=0}^{n} A^k$ represents all paths of length $n$ or shorter linking node $i$ and node $j$.
-
-In Example~\ref{ex:2.2}, the matrix $A_{SEC}$ captures the seasonal win\textendash{}loss records of each team; to gain deeper insight, we can extend this model to incorporate indirect connections among the teams.
-
-Specifically, the elements of $A_{SEC}^2$ quantify two-step win\textendash{}loss chains across the teams in the SEC-East.
-
-For instance, $A_{SEC}^2$ shows that Florida defeated South Carolina, which in turn defeated Georgia, suggesting that Florida would likely prevail in a direct matchup against Georgia. This indirect advantage appears as a value of $1$ in the $(1,4)$ position of $A_{SEC}^2$.
-
-Likewise, the $(4,5)$ element of $A_{SEC}^2$ captures two distinct indirect paths of dominance by Georgia over Missouri, one via Kentucky and another via Vanderbilt.
+\begin{example}[2019 SEC-East Tournament and Indirect Dominance]\label{ex:2.2}
+Figure~\ref{fig:2.3} models the 2019 SEC-East football schedule~\cite{arangala2023graphtheory} (including Florida's 29--21 win over Kentucky on September 14, 2019), with $i \to j$ when $i$ defeated $j$. Ordering teams $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$ yields $A_{\text{SEC}}$, $A_{\text{SEC}}^2$, and $A_{\text{SEC}} + A_{\text{SEC}}^2$ (Theorem~\ref{thm:2.1.3}):
+{\footnotesize
+\setlength{\arraycolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.88}
 \[
-    A_{SEC}^2 =
+    A_{\text{SEC}} =
+    \begin{pmatrix}
+            & \text{FL} & \text{TN} & \text{KY} & \text{GA} & \text{MIZ} & \text{SC} & \text{VAN} \\
+        \text{FL}  & 0 & 1 & 1 & 0 & 0 & 1 & 0 \\
+        \text{TN}  & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+        \text{KY}  & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+        \text{GA}  & 0 & 1 & 1 & 0 & 0 & 0 & 1 \\
+        \text{MIZ} & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+        \text{SC}  & 0 & 0 & 1 & 1 & 0 & 0 & 0 \\
+        \text{VAN} & 0 & 0 & 0 & 0 & 1 & 0 & 0
+    \end{pmatrix}\!\!, \quad
+    A_{\text{SEC}}^2 =
     \begin{pmatrix}
         0 & 0 & 1 & 1 & 1 & 1 & 0 \\
         0 & 0 & 1 & 1 & 0 & 0 & 0 \\
@@ -104,11 +102,8 @@ Likewise, the $(4,5)$ element of $A_{SEC}^2$ captures two distinct indirect path
         0 & 0 & 1 & 1 & 0 & 0 & 0 \\
         0 & 1 & 1 & 0 & 1 & 0 & 1 \\
         0 & 0 & 0 & 0 & 0 & 1 & 0
-    \end{pmatrix}
-\]
-and
-\[
-    A_{SEC} + A_{SEC}^2 =
+    \end{pmatrix}\!\!, \quad
+    A_{\text{SEC}} + A_{\text{SEC}}^2 =
     \begin{pmatrix}
         0 & 1 & 2 & 1 & 1 & 2 & 0 \\
         0 & 0 & 1 & 1 & 0 & 1 & 0 \\
@@ -117,255 +112,312 @@ and
         0 & 0 & 1 & 1 & 0 & 1 & 0 \\
         0 & 1 & 2 & 1 & 1 & 0 & 1 \\
         0 & 0 & 0 & 0 & 1 & 1 & 0
-    \end{pmatrix}.
+    \end{pmatrix}\!\!.
 \]
-
-Summing these matrices into $A_{SEC} + A_{SEC}^2$ therefore yields the combined count of both direct (one-step) and indirect (two-step) dominance between every pair of teams.
-
-\textbf{Noted:} Analyzing this combined matrix reveals that even though South Carolina does not rank at the top based solely on $A_{SEC}$, its total number of one- and two-step dominance paths nearly matches those of Florida and Georgia, making it a strong contender for the number-one spot by the season's conclusion.
-
-\section{Eigenvalues, Eigenvectors, and Spectral Radius} %2.2
-If $A$ is a $n \times n$ square matrix and
-\[
-    AX = \lambda X,
-\]
-then $\lambda$ is called an eigenvalue of $A$ with corresponding eigenvector $X$, where $X$ is an $n \times 1$ vector.
-
-Given a square matrix $A$, one way to find the eigenvalues for $A$ is to find the characteristic equation:
-\[
-    |A - \lambda I| = 0
-\]
-and to solve for all values of $\lambda$. The spectral radius of a matrix $A$ is
-\[
-    \rho(A) = \max_{1 \le i \le n} |\lambda_i|,
-\]
-where $\lambda_i$, $1 \le i \le n$, are the eigenvalues of $A$.
-
-\begin{example}
-    Given $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$, find the eigenvalues of $A$.
+}
+Entry ${(A_{\text{SEC}}^2)}_{1,4} = 1$ captures $\text{FL} \to \text{SC} \to \text{GA}$, while ${(A_{\text{SEC}}^2)}_{4,5} = 2$ reflects Georgia's two-step paths over Missouri via Kentucky and Vanderbilt. South Carolina reaches row sum $6$ in $A_{\text{SEC}} + A_{\text{SEC}}^2$ (matching Georgia, behind Florida's $7$) because defeating Georgia unlocked indirect dominance.
 \end{example}
 
-To find the eigenvalues of $A$, we solve the characteristic equation:
-\begin{align*}
-    |A - \lambda I| = 0
-    &\iff \begin{vmatrix} 4 - \lambda & 1 \\ 2 & 3 - \lambda \end{vmatrix} = 0 \\
-    &\iff (4 - \lambda)(3 - \lambda) - 2 = 0 \\
-    &\iff \lambda^2 - 7\lambda + 10 = 0 \\
-    &\iff (\lambda - 2)(\lambda - 5) = 0.
-\end{align*}
-
-Thus, the eigenvalues of $A$ are $\lambda = 2$ and $\lambda = 5$. The spectral radius is
-\[
-    \rho(A) = \max\lbrace |2|, |5| \rbrace = 5.
-\]
-
-Each of these eigenvalues has a corresponding eigenvector, which serves as a basis vector for its respective eigenspace. For example, when $\lambda = 5$,
-\[
-    \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}
-    \begin{pmatrix} x \\ y \end{pmatrix}
-    = \begin{pmatrix} 5x \\ 5y \end{pmatrix}.
-\]
-This yields the system $4x + y = 5x$ and $2x + 3y = 5y$, both of which simplify to $y = x$. Therefore, a basis vector for the eigenspace corresponding to $\lambda = 5$ is ${(1, 1)}^\top$.
-
-Similarly, when $\lambda = 2$,
-\[
-    \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}
-    \begin{pmatrix} x \\ y \end{pmatrix}
-    = \begin{pmatrix} 2x \\ 2y \end{pmatrix},
-\]
-which gives $4x + y = 2x$ and $2x + 3y = 2y$, simplifying to $y = -2x$. Hence, a basis vector for the eigenspace corresponding to $\lambda = 2$ is ${(1, -2)}^\top$.
-
-\textbf{Geometric Interpretation:} Geometrically, while $A$ rotates most vectors in $\mathbb{R}^2$, any vector lying along the line $y = x$ (spanned by ${(1, 1)}^\top$) keeps its exact direction and is stretched by a factor of $5$, whereas any vector along the line $y = -2x$ (spanned by ${(1, -2)}^\top$) keeps its direction and is stretched by a factor of $2$.
-
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.31\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/fig_2.4a.pdf}
-        \caption{$v = \{1, 1\} \mapsto \{5, 5\}$}\label{fig:2.4a}
-    \end{subfigure}\hfill
-    \begin{subfigure}[b]{0.31\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/fig_2.4b.pdf}
-        \caption{$v = \{2, 2\} \mapsto \{10, 10\}$}\label{fig:2.4b}
-    \end{subfigure}\hfill
-    \begin{subfigure}[b]{0.31\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/fig_2.4c.pdf}
-        \caption{$v = \{2, 1\} \mapsto \{9, 7\}$}\label{fig:2.4c}
-    \end{subfigure}
-    \caption{Geometric Action of Matrix $A$ on Eigenvectors and a Non-Eigenvector}\label{fig:2.4}
+    \includegraphics[width=0.50\linewidth]{figures/fig_2.3.pdf}
+    \caption{Directed win\textendash{}loss graph for the 2019 SEC-East football schedule.}\label{fig:2.3}
 \end{figure}
 
-Next, consider the action of $A$ on the vectors $v = \{1, 1\}$, $\{2, 2\}$, and $\{2, 1\}$ (illustrated in Figure~\ref{fig:2.4}), where
+\section{Eigenvalues, Spectral Radius, and Graph Laplacians}\label{sec:2.2}
+
+Spectral quantities measure both matrix scaling and network connectivity~\cite{arangala2023graphtheory,fiedler1973algebraic,horn2012matrix}.
+
+\begin{definition}\label{def:2.2.1}
+For $A \in \mathbb{R}^{n \times n}$, $\lambda \in \mathbb{C}$ is an \emph{eigenvalue} with \emph{eigenvector} $\vec{x} \neq \vec{0}$ if $A\vec{x} = \lambda \vec{x}$; its \emph{unit eigenvector} is $\hat{\vec{x}} = \vec{x}/\|\vec{x}\|_2$, and the \emph{spectral radius} is $\rho(A) = \max_{1 \le i \le n} |\lambda_i|$. For an undirected graph with nonnegative weights and degree matrix $D = \operatorname{diag}(d_i)$ ($d_i = \sum_j A_{ij}$), the \emph{graph Laplacian} is $L = D - A$ and (when $d_i > 0$) the \emph{normalized Laplacian} is $\mathcal{L} = D^{-1/2} L D^{-1/2}$. With eigenvalues $0 = \lambda_1 \le \lambda_2 \le \dots \le \lambda_n$, $\lambda_2(L)$ is the \emph{Fiedler value} and $\vec{v}_2$ is a \emph{Fiedler vector}. Symmetric $A$ is \emph{positive semidefinite} ($A \succeq 0$) if $\vec{x}^\top A\vec{x} \ge 0$ for all $\vec{x}$ and \emph{positive definite} ($A \succ 0$) if $\vec{x}^\top A\vec{x} > 0$ for all $\vec{x} \neq \vec{0}$.
+\end{definition}
+
+\begin{proposition}\label{prop:2.2.1}
+The \emph{eigenspace} $E_\lambda = \ker(A - \lambda I_n)$ is a subspace, and a nonzero vector $\vec{x} \in E_\lambda$ exists if and only if $\det(A - \lambda I_n) = 0$. (Proof in Appendix~\ref{app:eigenspace}.)
+\end{proposition}
+
+\begin{theorem}[Spectral and Rayleigh\textendash{}Ritz Theorems]\label{thm:2.2.1}
+Every real symmetric $A = A^\top \in \mathbb{R}^{n \times n}$ has real eigenvalues $\lambda_1 \le \dots \le \lambda_n$ and an orthonormal eigenbasis $Q = [\vec{q}_1, \dots, \vec{q}_n]$, so $A = Q \Lambda Q^\top$. For any $\vec{x} \neq \vec{0}$, $R_A(\vec{x}) = \frac{\vec{x}^\top A\vec{x}}{\vec{x}^\top \vec{x}} \in [\lambda_1, \lambda_n]$, and $\min_{\vec{x} \perp \vec{q}_1,\, \vec{x} \neq \vec{0}} R_A(\vec{x}) = \lambda_2$ (with $n \ge 2$ for the $\lambda_2$ bound). (Proofs in Appendices~\ref{app:spectral-theorem}--\ref{app:rayleigh-ritz}.)
+\end{theorem}
+
+\begin{theorem}[Laplacian PSD and Fiedler Connectivity]\label{thm:2.2.2}
+For any undirected graph with $n \ge 2$ vertices, no self-loops, and positive edge weights $w_{ij} > 0$, $\vec{x}^\top L \vec{x} = \sum_{\{i,j\} \in E} w_{ij} {(x_i - x_j)}^2 \ge 0$ ($L \succeq 0$) and $L\mathbf{1} = \vec{0}$. Moreover, $\lambda_2(L) > 0$ (and $\lambda_2(\mathcal{L}) > 0$ when $d_i > 0$) if and only if $G$ is connected. (Proof in Appendix~\ref{app:laplacian-fiedler}.)
+\end{theorem}
+
+\begin{example}[Geometric Action of a $2 \times 2$ Matrix]\label{ex:2.3}
+For $B = \begin{pmatrix} 3 & 1 \\ 2 & 2 \end{pmatrix}$, $\det(B - \lambda I_2) = (\lambda - 4)(\lambda - 1) = 0$ gives $\lambda_1 = 4.000$, $\lambda_2 = 1.000$, and $\rho(B) = 4.000$, with unit eigenvectors $(0.707, 0.707)^\top$ along $(1, 1)^\top$ and $(0.447, -0.894)^\top$ along $(1, -2)^\top$. Figures~\ref{fig:2.4a}--\ref{fig:2.4c} show $B$ scaling $(1, 1)^\top \mapsto (4, 4)^\top$ and $(2, 2)^\top \mapsto (8, 8)^\top$ along their line, while rotating $(2, 1)^\top \mapsto (7, 6)^\top$.
+\end{example}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.21\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/fig_2.4a.pdf}
+        \caption{$(1, 1)^\top \mapsto (4, 4)^\top$}\label{fig:2.4a}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.21\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/fig_2.4b.pdf}
+        \caption{$(2, 2)^\top \mapsto (8, 8)^\top$}\label{fig:2.4b}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.21\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/fig_2.4c.pdf}
+        \caption{$(2, 1)^\top \mapsto (7, 6)^\top$}\label{fig:2.4c}
+    \end{subfigure}
+    \caption{Geometric action of $B = \begin{pmatrix} 3 & 1 \\ 2 & 2 \end{pmatrix}$ on eigenvectors and a non-eigenvector.}\label{fig:2.4}
+\end{figure}
+
+\begin{example}[Four-Node and Ten-Node Graph Laplacians]\label{ex:2.4}
+For $N_1$--$N_4$ (Figure~\ref{fig:2.2}) and $A_{10}$ (Example~\ref{ex:2.1}; full matrices in Appendix~\ref{app:secB1}):
+{\footnotesize
+\setlength{\arraycolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.9}
 \[
-    A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}.
+    L_4 = \begin{pmatrix}
+        2 & -1 & 0 & -1 \\
+        -1 & 3 & -1 & -1 \\
+        0 & -1 & 2 & -1 \\
+        -1 & -1 & -1 & 3
+    \end{pmatrix}, \quad
+    L_{10} = \begin{pmatrix}
+        2 & 0 & 0 & \cdots & -1 \\
+        0 & 3 & 0 & \cdots & -1 \\
+        0 & 0 & 3 & \cdots & -1 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        -1 & -1 & -1 & \cdots & 6
+    \end{pmatrix}, \quad
+    \mathcal{L}_{10} = \begin{pmatrix}
+        1.000 & 0.000 & 0.000 & \cdots & -0.289 \\
+        0.000 & 1.000 & 0.000 & \cdots & -0.236 \\
+        0.000 & 0.000 & 1.000 & \cdots & -0.236 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        -0.289 & -0.236 & -0.236 & \cdots & 1.000
+    \end{pmatrix}.
 \]
+}
+Matrix $L_4$ has eigenvalues $(0.000,\allowbreak 2.000,\allowbreak 4.000,\allowbreak 4.000)$, $\lambda_2(L_4) = 2.000 > 0$, Fiedler vector $(0.707,\allowbreak 0.000,\allowbreak -0.707,\allowbreak 0.000)^\top$ (partitioning $N_1$ from $N_3$), and $\lambda(\mathcal{L}_4) = (0.000,\allowbreak 1.000,\allowbreak 1.333,\allowbreak 1.667)$. For $L_{10}$, $\lambda_2(L_{10}) = 0.544 > 0$, $\rho(L_{10}) = 7.255$, and $\lambda_2(\mathcal{L}_{10}) = 0.285 > 0$ confirm connectivity (Theorem~\ref{thm:2.2.2}), while $\vec{x}_{\text{sample}} = (1.000,\allowbreak -1.000,\allowbreak 2.000,\allowbreak 0.000,\allowbreak -1.000,\allowbreak 1.000,\allowbreak 0.500,\allowbreak -0.500,\allowbreak 1.000,\allowbreak -2.000)^\top$ satisfies $R_{L_{10}}(\vec{x}_{\text{sample}}) = 4.056 \in [0.000, 7.255]$ (Theorem~\ref{thm:2.2.1}).
+\end{example}
 
-In general, an $n \times n$ matrix $A$ acts as a linear transformation on vectors $v \in \mathbb{R}^n$. For example, if $v = \{2, 1\}$, then
-\[
-    Av = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 9 \\ 7 \end{pmatrix}.
-\]
-Because $v = \{2, 1\}$ is not an eigenvector of $A$, the resulting vector $Av = \{9, 7\}$ is rotated into a completely different direction, as shown in Figure~\ref{fig:2.4c}.
+\section{Net-Score and Generational Ranking}\label{sec:2.3}
 
-In contrast, notice in Figures~\ref{fig:2.4a} and~\ref{fig:2.4b} that the matrix $A$ stretches the vectors $\{1, 1\}$ and $\{2, 2\}$ by a factor of $5$ without changing their direction. In fact, whenever a vector is an eigenvector associated with a matrix, multiplying by the matrix simply scales the eigenvector by its corresponding eigenvalue. The vector $x = \{1, 1\}$ is an eigenvector of $A$ with corresponding eigenvalue $\lambda = 5$; that is,
-\[
-    \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} = 5 \begin{pmatrix} 1 \\ 1 \end{pmatrix}.
-\]
-Similarly, for the vector $\{2, 2\}$, we see that $\{2, 2\} = 2\{1, 1\}$ is a scalar multiple of $\{1, 1\}$, so
-\[
-    \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} 2 \\ 2 \end{pmatrix} = \begin{pmatrix} 10 \\ 10 \end{pmatrix} = 5 \begin{pmatrix} 2 \\ 2 \end{pmatrix}.
-\]
-This shows that an eigenvalue has a whole family of eigenvectors. Any nonzero multiple of $\{1, 1\}$ lies along the line $y = x$, forms the eigenspace for $\lambda = 5$, and gets stretched by a factor of $5$ when multiplied by matrix~$A$.
+To incorporate scoring margins and indirect schedule links, Arangala~\cite{arangala2023graphtheory} combines average point differentials with powers of an augmented symmetric adjacency matrix.
 
-\section{Net-Score and Generational Ranking} %2.3
-Binary win\textendash{}loss matrices treat all wins equally without considering point differences or opponent strength. For the incomplete 2019 SEC-East schedule, we combine each team's average net score $\vec{S}$ with indirect match connections via the symmetric matrix $A_{SEC}^*$.
-
-\subsection{Average Net-Score Vector \texorpdfstring{$\vec{S}$}{S} and Symmetric Adjacency Matrix \texorpdfstring{$A_{\text{SEC}}^*$}{A\_SEC*}} %2.3.1
-% \begin{equation}
-%     A_{SEC} =
-%     \begin{pmatrix}
-%             & FL & TN & KY & GA & MIZ & SC & VAN \\
-%         FL  & 0  & 1  & 1  & 0  & 0   & 1  & 0   \\
-%         TN  & 0  & 0  & 0  & 0  & 0   & 1  & 0   \\
-%         KY  & 0  & 0  & 0  & 0  & 1   & 0  & 0   \\
-%         GA  & 0  & 1  & 1  & 0  & 0   & 0  & 1   \\
-%         MIZ & 0  & 0  & 0  & 0  & 0   & 1  & 0   \\
-%         SC  & 0  & 0  & 1  & 1  & 0   & 0  & 0   \\
-%         VAN & 0  & 0  & 0  & 0  & 1   & 0  & 0
-%     \end{pmatrix}\label{eq:1}
-% \end{equation}
-
-As shown in Matrix~\ref{eq:1}, ordering the teams as $\lbrace\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN}\rbrace$, let $n_i$ be the games played by team $i$ and $s_{ij}$ be the point difference in the match between team $i$ and team $j$ (where $s_{ij}$ is negative if team $i$ loses to team~$j$):
-\[
-    \vec{S}_i = \sum_{j=1}^{n} \frac{s_{ij}}{n_i}.
-\]
-
-From matrix $A_{SEC}$ (see Matrix~\ref{eq:1}),
-\begin{equation}\label{eq:2}
-    \vec{S} \approx {\left[ 16.667, -13.333, -6, 17.5, -3, -6, -8.5 \right]}^\top.
+\begin{definition}\label{def:2.3.1}
+Given win matrix $A_{\text{win}}$, the \emph{symmetric augmented matrix} is $A^* = A_{\text{win}} + A_{\text{win}}^\top + I_n$ ($A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I_7$). If team $i$ plays $n_i$ games with net differential $s_{ij}$ against team $j$, the \emph{average net-score vector} $\vec{S}$ and $k$-th order \emph{generational ranking} $\vec{R}_k$ ($k \ge 0$) are
+\begin{equation}\label{eq:gen_defs}
+    \vec{S}_i = \frac{1}{n_i} \sum_{j=1}^{n} s_{ij}, \qquad \vec{R}_k = \sum_{m=0}^{k} {(A^*)}^m \vec{S} = \vec{S} + A^*\vec{S} + {(A^*)}^2\vec{S} + \cdots + {(A^*)}^k\vec{S}.
 \end{equation}
-\textit{(The exact fractional representations are provided in Appendix~\ref{app:exact-values})}
+Here $m = 0, 1, 2$ correspond to 1st- (direct), 2nd- (one shared opponent), and 3rd-generation (two-step) dominance.
+\end{definition}
 
-The symmetric adjacency matrix is defined as
-\[
-    A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I_7,
-\]
-whose explicit entries are presented in Table~\ref{tab:2.1} (with the highlighted diagonal entries representing the identity term $I_7$).
+\begin{proposition}\label{prop:2.3.1}
+Matrix $A^*$ is real symmetric with nonnegative integer entries and diagonal at least $1$, so it admits a real orthonormal eigenbasis and ${(A^*)}^m_{ij}$ counts weighted $m$-step walks. Whenever $\rho(A^*) > 1$ and $\vec{S}$ has a nonzero projection onto the dominant eigenspace, equal-weight sums $\vec{R}_k$ amplify high-degree teams exponentially as $k$ grows (whereas schedules supported strictly on eigenspaces with $|\lambda_j| < 1$ remain bounded). (Proof in Appendix~\ref{app:sec-star}.)
+\end{proposition}
 
-\begin{table}[htbp]
-    \centering
-    \renewcommand{\arraystretch}{1.3}
-    \caption{Matrix $A_{SEC}^* = A_{SEC} + A_{SEC}^\top + I_7$}\label{tab:2.1}
-    \begin{tabular}{>{\columncolor{gray!10}}c ccccccc}
-        \toprule
-        \rowcolor{gray!10}
-            & FL & TN & KY & GA & MIZ & SC & VAN \\
-        \midrule
-        FL  & \cellcolor{blue!12}\textbf{1} & 1 & 1 & 0 & 0 & 1 & 0 \\
-        TN  & 1 & \cellcolor{blue!12}\textbf{1} & 0 & 1 & 0 & 1 & 0 \\
-        KY  & 1 & 0 & \cellcolor{blue!12}\textbf{1} & 1 & 1 & 1 & 0 \\
-        GA  & 0 & 1 & 1 & \cellcolor{blue!12}\textbf{1} & 0 & 1 & 1 \\
-        MIZ & 0 & 0 & 1 & 0 & \cellcolor{blue!12}\textbf{1} & 1 & 1 \\
-        SC  & 1 & 1 & 1 & 1 & 1 & \cellcolor{blue!12}\textbf{1} & 0 \\
-        VAN & 0 & 0 & 0 & 1 & 1 & 0 & \cellcolor{blue!12}\textbf{1} \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-\subsection{Generational Ranking and \texorpdfstring{$n$}{n}-th Generation Games} %2.3.2
-Using $A_{\text{SEC}}^*$ and $\vec{S}$, a ranking that includes the first $k$ generation games is given by:
-\[
-    R_k = \sum_{n=0}^{k} {(A_{\text{SEC}}^*)}^n \vec{S} = \vec{S} + (A_{\text{SEC}}^*)\vec{S} + {(A_{\text{SEC}}^*)}^2\vec{S} + \cdots + {(A_{\text{SEC}}^*)}^k\vec{S}.
-\]
-An ``$n$-th generation game'' shows the number of steps $n$ connecting two teams: 1st generation ($n = 0$) is a direct game, 2nd generation ($n = 1$) connects teams through one shared opponent (such as Georgia and Missouri via Vanderbilt), and 3rd generation ($n = 2$) connects them across two steps.
-
-\subsection{Step-by-Step Calculation and Ranking Results (1st, 2nd, and 3rd Generation)} %2.3.3
-\begin{align*}
-    \text{1st Gen } (n = 0): \quad {(A_{\text{SEC}}^*)}^0 \vec{S} = \vec{S}
-    &= {\left[ \frac{50}{3}, -\frac{40}{3}, -6, \frac{35}{2}, -3, -6, -\frac{17}{2} \right]}^\top \\
-    &\approx {\left[ 16.667, -13.333, -6, 17.5, -3, -6, -8.5 \right]}^\top \\[6pt]
-    \text{2nd Gen } (n = 1): \quad (A_{\text{SEC}}^*)\vec{S}
-    &= {\left[ -\frac{26}{3}, \frac{89}{6}, \frac{115}{6}, -\frac{49}{3}, -\frac{47}{2}, \frac{35}{6}, 6 \right]}^\top \\
-    &\approx {\left[ -8.667, 14.833, 19.167, -16.333, -23.5, 5.833, 6 \right]}^\top \\[6pt]
-    \text{3rd Gen } (n = 2): \quad {(A_{\text{SEC}}^*)}^2\vec{S}
-    &= {\left[ \frac{187}{6}, -\frac{13}{3}, -\frac{47}{2}, \frac{59}{2}, \frac{15}{2}, -\frac{26}{3}, -\frac{203}{6} \right]}^\top \\
-    &\approx {\left[ 31.167, -4.333, -23.5, 29.5, 7.5, -8.667, -33.833 \right]}^\top \\[6pt]
-    \text{Total } (k = 2): \quad R_2 = \sum_{n=0}^{2} {(A_{\text{SEC}}^*)}^n \vec{S}
-    &= {\left[ \frac{235}{6}, -\frac{17}{6}, -\frac{31}{3}, \frac{92}{3}, -19, -\frac{53}{6}, -\frac{109}{3} \right]}^\top \\
-    &\approx {\left[ 39.167, -2.833, -10.333, 30.667, -19, -8.833, -36.333 \right]}^\top.
-\end{align*}
+\begin{example}[2019 SEC-East Generational Ranking]\label{ex:2.5}
+For the 12 SEC-East matches (ordered FL, TN, KY, GA, MIZ, SC, VAN), Eq.~\eqref{eq:gen_defs} gives (exact rational forms in Appendix~\ref{app:exact-values}):
+\begin{equation}\label{eq:2}
+    \vec{S} \approx (16.667, -13.333, -6.000, 17.500, -3.000, -6.000, -8.500)^\top.
+\end{equation}
+Table~\ref{tab:2.1} shows $A_{\text{SEC}}^*$, and Table~\ref{tab:2.2} compares $\vec{S}$ with $\vec{R}_2$ computed from $A_{\text{SEC}}^*\vec{S} \approx (-8.667,\allowbreak 14.833,\allowbreak 19.167,\allowbreak -16.333,\allowbreak -23.500,\allowbreak 5.833,\allowbreak 6.000)^\top$ and ${(A_{\text{SEC}}^*)}^2\vec{S} \approx (31.167,\allowbreak -4.333,\allowbreak -23.500,\allowbreak 29.500,\allowbreak 7.500,\allowbreak -8.667,\allowbreak -33.833)^\top$. Florida overtakes Georgia at $k = 2$ ($+39.167$ vs.\ $+30.667$) and Tennessee climbs to \#3 ($-2.833$) via stronger opponent chains.
+\end{example}
 
 \begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.3}
-    \caption{Comparison of 1st-Generation ($n = 0$) and Cumulative Generational ($k = 2$) Rankings for 2019 SEC-East Teams}\label{tab:2.2}
-    \begin{tabular}{l ccccccc}
-        \toprule
-        \rowcolor{gray!10}
-        Metric & FL & TN & KY & GA & MIZ & SC & VAN \\
-        \midrule
-        1st Gen ($A^{*0}\vec{S}$) & $+16.667$ & $-13.333$ & $-6$ & $+17.5$ & $-3$ & $-6$ & $-8.5$ \\
-        Rank (1st Gen)            & \#2      & \#7      & \#4     & \#1      & \#3     & \#4     & \#6     \\
-        \midrule
-        Sum ($k = 2$)             & \cellcolor{blue!10}$+39.167$ & \cellcolor{blue!10}$-2.833$ & $-10.333$ & \cellcolor{blue!10}$+30.667$ & $-19$ & $-8.833$ & $-36.333$ \\
-        Rank ($k = 2$)            & \cellcolor{blue!10}\#1     & \cellcolor{blue!10}\#3    & \#5     & \cellcolor{blue!10}\#2     & \#6     & \#4    & \#7     \\
-        \bottomrule
-    \end{tabular}
+    \begin{minipage}[t]{0.47\textwidth}
+        \centering
+        \renewcommand{\arraystretch}{1.08}
+        \setlength{\tabcolsep}{3.5pt}
+        \caption{Matrix $A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I_7$.}\label{tab:2.1}
+        \small
+        \begin{tabular}{>{\columncolor{gray!10}}c ccccccc}
+            \toprule
+            \rowcolor{gray!10}
+                & FL & TN & KY & GA & MIZ & SC & VAN \\
+            \midrule
+            FL  & \cellcolor{blue!12}\textbf{1} & 1 & 1 & 0 & 0 & 1 & 0 \\
+            TN  & 1 & \cellcolor{blue!12}\textbf{1} & 0 & 1 & 0 & 1 & 0 \\
+            KY  & 1 & 0 & \cellcolor{blue!12}\textbf{1} & 1 & 1 & 1 & 0 \\
+            GA  & 0 & 1 & 1 & \cellcolor{blue!12}\textbf{1} & 0 & 1 & 1 \\
+            MIZ & 0 & 0 & 1 & 0 & \cellcolor{blue!12}\textbf{1} & 1 & 1 \\
+            SC  & 1 & 1 & 1 & 1 & 1 & \cellcolor{blue!12}\textbf{1} & 0 \\
+            VAN & 0 & 0 & 0 & 1 & 1 & 0 & \cellcolor{blue!12}\textbf{1} \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.50\textwidth}
+        \centering
+        \renewcommand{\arraystretch}{1.08}
+        \setlength{\tabcolsep}{3.2pt}
+        \caption{2019 SEC-East: 1st-Gen ($\vec{S}$) vs.\ 3-Gen ($\vec{R}_2$).}\label{tab:2.2}
+        \small
+        \begin{tabular}{l r c r c}
+            \toprule
+            \rowcolor{gray!10}
+            Team & $\vec{S}$ ($m=0$) & Rank & $\vec{R}_2$ ($k=2$) & Rank \\
+            \midrule
+            FL  & $+16.667$ & \#2 & \cellcolor{blue!10}$+39.167$ & \cellcolor{blue!10}\#1 \\
+            GA  & $+17.500$ & \#1 & \cellcolor{blue!10}$+30.667$ & \cellcolor{blue!10}\#2 \\
+            TN  & $-13.333$ & \#7 & \cellcolor{blue!10}$-2.833$  & \cellcolor{blue!10}\#3 \\
+            SC  & $-6.000$  & \#4 & $-8.833$  & \#4 \\
+            KY  & $-6.000$  & \#4 & $-10.333$ & \#5 \\
+            MIZ & $-3.000$  & \#3 & $-19.000$ & \#6 \\
+            VAN & $-8.500$  & \#6 & $-36.333$ & \#7 \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}
 \end{table}
 
-As summarized in Table~\ref{tab:2.2}, at $n = 0$ (1st generation), Georgia (\#1) leads Florida (\#2) and Missouri (\#3). However, after including 2nd- and 3rd-generation games, Florida (\#1, $39.167$) ranks above Georgia (\#2, $30.667$) and Tennessee (\#3, $-2.833$) because Florida faced stronger opponents (including South Carolina, which beat Georgia). Since all terms carry equal weight, a large $k$ can overcount distant games, motivating the other ranking models in the next sections.
-
-\section{Eigenvector (Score-Ratio) Ranking and the Perron\textendash{}Frobenius Theorem} %2.4
-Counting wins and losses alone doesn't account for the intensity of the game. It is significantly more significant to score 35 points against a top-ranked opponent than to overcome a lowly squad. Our ideal model would have a direct relationship between a team's prestige score and that of its rivals.
-
-\subsection{Score-Ratio Matrix and Eigenvector Formulation} %2.4.1
-\textbf{Score-Ratio Matrix:} For each pair of teams ($i$ and $j$), $W_{ij}$ will be the total points by team $i$ against team~$j$. The elements of $A \in \mathbb{R}^{n \times n}$ are determined as:
+\begin{example}[Shared Four-Team and Ten-Team Random Tournaments]\label{ex:2.6}
+Across Sections~\ref{sec:2.3}--\ref{sec:2.6}, we evaluate a seeded $4$-team ($5$-match) tournament with scores $(T_1\;30\text{--}28\;T_2)$, $(T_1\;32\text{--}31\;T_3)$, $(T_1\;33\text{--}17\;T_4)$, $(T_2\;21\text{--}26\;T_3)$, $(T_3\;30\text{--}19\;T_4)$ and a connected $10$-team ($26$-match) tournament (Appendix~\ref{app:secB2}):
+{\footnotesize
+\setlength{\arraycolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.88}
 \[
-    A_{ij} = \frac{W_{ij}}{W_{ij} + W_{ji}} \quad (i \neq j), \quad \text{and } A_{ii} = 0.
+    A_{\text{win},4} = \begin{pmatrix}
+        0 & 1 & 1 & 1 \\
+        0 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 1 \\
+        0 & 0 & 0 & 0
+    \end{pmatrix}, \quad
+    A_4^* = \begin{pmatrix}
+        1 & 1 & 1 & 1 \\
+        1 & 1 & 1 & 0 \\
+        1 & 1 & 1 & 1 \\
+        1 & 0 & 1 & 1
+    \end{pmatrix}, \quad
+    A_{\text{win},10} = \begin{pmatrix}
+        0 & 1 & 1 & \cdots & 1 \\
+        0 & 0 & 0 & \cdots & 0 \\
+        0 & 0 & 0 & \cdots & 0 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        0 & 0 & 0 & \cdots & 0
+    \end{pmatrix}, \quad
+    A_{10}^* = \begin{pmatrix}
+        1 & 1 & 1 & \cdots & 1 \\
+        1 & 1 & 0 & \cdots & 0 \\
+        1 & 0 & 1 & \cdots & 0 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        1 & 0 & 0 & \cdots & 1
+    \end{pmatrix}.
 \]
+}
+For $4$ teams, $\vec{S} = (6.333,\allowbreak -3.500,\allowbreak 5.000,\allowbreak -13.500)^\top$ ($T_1 > T_3 > T_2 > T_4$), whereas $\vec{R}_2 = (-5.000,\allowbreak 0.833,\allowbreak -6.333,\allowbreak -29.167)^\top$ elevates $T_2$ because it never faced $T_4$ ($-13.500$). For $10$ teams, $\vec{S}$ spans $T_8$ ($+7.857$) to $T_2$ ($-12.750$), while $\vec{R}_2$ shifts \#1 to $T_7$ ($+9.362$) and \#10 to $T_3$ ($-37.502$).
+\end{example}
 
-\textbf{Eigenvector Formulation:} The rating $r_i$ of team $i$ is the weighted sum of its opponents' ratings: $\lambda r_i = \sum_j A_{ij} r_j$. It reduces to the matrix eigenvalue equation:
+\section{Eigenvector Ranking and the Perron\textendash{}Frobenius Theorem}\label{sec:2.4}
+
+Keener~\cite{keener1993perron} weights scoring ratios by opponent prestige~\cite{arangala2023graphtheory,horn2012matrix}.
+
+\begin{definition}\label{def:2.4.1}
+Let $W_{ij}$ be total points scored by $i$ against $j$. For $i \neq j$, the \emph{undamped score-ratio matrix} $A$ has $A_{ij} = \frac{W_{ij}}{W_{ij} + W_{ji}}$ if $W_{ij} + W_{ji} > 0$ ($0$ otherwise, $A_{ii} = 0$), while the \emph{Laplace-smoothed damped matrix} ($h \in (0, 1]$) has $A_{ij}^{(h)} = h\frac{W_{ij} + 1}{W_{ij} + W_{ji} + 2}$ ($A_{ii}^{(h)} = 0$). Ratings solve $A\vec{r} = \lambda\vec{r}$. Matrix $A$ is \emph{nonnegative} ($A \ge 0$) if $A_{ij} \ge 0$, \emph{irreducible} if its digraph is strongly connected, and \emph{primitive} if $A \ge 0$ and $A^p > 0$ for some integer $p \ge 1$.
+\end{definition}
+
+\begin{theorem}[Perron\textendash{}Frobenius Theorem]\label{thm:2.4.1}
+If $A \ge 0$ is primitive, $\lambda_{\text{PF}} = \rho(A) > 0$ is a simple real eigenvalue with $\lambda_{\text{PF}} > |\lambda_i|$ ($i \ge 2$) and a unique (up to scaling) eigenvector $\vec{r} > \vec{0}$. Damping by $h \in (0, 1]$ scales $\lambda_{\text{PF}}$ by $h$ without changing $\vec{r}$, and Laplace smoothing guarantees primitivity for $n \ge 3$. (Proof in Appendix~\ref{app:perron-frobenius}.)
+\end{theorem}
+
+\begin{example}[Four-Team and Ten-Team Spectral Rankings]\label{ex:2.7}
+For the schedules in Example~\ref{ex:2.6} (full $A_{\text{eig},10}$ in Appendix~\ref{app:secB2}):
+{\footnotesize
+\setlength{\arraycolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.88}
 \[
-    A\vec{r} = \lambda \vec{r}.
+    A_{\text{eig},4} = \begin{pmatrix}
+        0.000 & 0.517 & 0.508 & 0.660 \\
+        0.483 & 0.000 & 0.447 & 0.000 \\
+        0.492 & 0.553 & 0.000 & 0.612 \\
+        0.340 & 0.000 & 0.388 & 0.000
+    \end{pmatrix}, \quad
+    A_{\text{eig},10} = \begin{pmatrix}
+        0.000 & 0.604 & 0.543 & \cdots & 0.611 \\
+        0.396 & 0.000 & 0.000 & \cdots & 0.000 \\
+        0.457 & 0.000 & 0.000 & \cdots & 0.000 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        0.389 & 0.000 & 0.000 & \cdots & 0.000
+    \end{pmatrix}.
 \]
+}
+Matrix $A_{\text{eig},4}$ is primitive ($p = 2$) with $\lambda_{\text{PF}} = 1.261$, $L_2$-unit $\vec{r} = (0.592, 0.435, 0.587, 0.340)^\top$, and $L_1$-shares $(0.303, 0.222, 0.300, 0.174)^\top$ ($T_1 > T_3 > T_2 > T_4$). Laplace smoothing ($A_4^{(1)}$) creates a complete positive graph, shifting $\lambda_{\text{PF}}(A_4^{(1)}) = 1.484$ and compressing $\vec{r}$ to $(0.542, 0.484, 0.536, 0.431)^\top$, whereas scalar damping ($h = 0.850$) scales $\lambda_{\text{PF}}(A_4^{(1)})$ by $0.850$ down to $1.261$ (coincidentally matching the unsmoothed $1.261$) without changing $\vec{r}$. For $10$ teams, unsmoothed $A_{\text{eig},10}$ ($p = 3$) has $\lambda_{\text{PF}} = 2.812$ ($T_8 = 0.437$ highest vs.\ $T_3 = 0.152$ lowest), while Laplace smoothing shifts $\lambda_{\text{PF}}(A_{10}^{(1)}) = 4.475$ and $h = 0.850$ scales $\lambda_{\text{PF}}$ to $3.804$ with ratings ranging from $T_5 = 0.348$ (highest) down to $T_2 = 0.282$ (lowest).
+\end{example}
 
-\subsection{Role of the Perron\textendash{}Frobenius Theorem} %2.4.2
-\textbf{Statement:} For each non-negative ($A \ge 0$) and irreducible (strongly connected) matrix $A$:
-\begin{enumerate}
-    \item The spectral radius $\rho(A) = \lambda_{\text{PF}}$ is a real eigenvalue of algebraic multiplicity $1$, which can satisfy $\lambda_{\text{PF}} \ge |\lambda_i|$ for all other eigenvalues $\lambda_i$.
-    \item There is a strictly positive eigenvector ($\vec{r} > \vec{0}$) corresponding to $\lambda_{\text{PF}}$.
-\end{enumerate}
+\section{The Colley Method and Solvability}\label{sec:2.5}
 
-\textbf{Significance:} Generally speaking, matrix eigenvalues can result in negative components or complex numbers. The mathematical assurance that our score-ratio matrix consistently generates a distinct, strictly positive, real-valued ranking vector representing global prestige ratings is provided by the Perron\textendash{}Frobenius Theorem.
+To eliminate margin inflation, Colley~\cite{colley2002bias} models win probabilities using Laplace's rule of succession.
 
-\section{The Colley Method and Proof of Solvability} %2.5
-If a team purposefully runs up the score against a weak opponent (blowout wins), score-ratio approaches may be vulnerable to gaming. To get rid of score inflation, Wesley Colley developed a strategy based on Laplace's law of succession.
+\begin{definition}\label{def:2.5.1}
+With $n_{ij} = n_{ji}$ games between $i$ and $j$, total games $N_i = \sum_{j \neq i} n_{ij}$, and win/loss counts $w_i, l_i$ (each draw adds $0.500$ to both $w_i$ and $l_i$), the \emph{Colley system} is $C\vec{r} = \vec{b}$, where $C = 2I_n + L$ ($C_{ii} = 2 + N_i$, $C_{ij} = -n_{ij}$) and $b_i = 1 + \frac{1}{2}(w_i - l_i)$. Matrix $A \in \mathbb{C}^{n \times n}$ is \emph{strictly diagonally dominant} (SDD) if $|A_{ii}| > \sum_{j \neq i} |A_{ij}|$ for all $i$.
+\end{definition}
 
-\subsection{The Colley System} %2.5.1
-Solve the linear system $C\vec{r} = \vec{b}$, where:
-\begin{itemize}[label=\textendash]
-    \item \textbf{Right-hand side vector:} $b_i = 1 + \frac{1}{2}(w_i - l_i)$ ($w_i =$ total wins, $l_i =$ total losses of team $i$).
-    \item \textbf{Diagonal elements:} $C_{ii} = 2 + N_i$ ($N_i =$ total games of team $i$).
-    \item \textbf{Off-diagonal elements:} $C_{ij} = -n_{ji}$ ($n_{ji} =$ number of games between two teams).
-\end{itemize}
+\begin{theorem}[Gershgorin, Levy\textendash{}Desplanques, and Colley Well-Posedness]\label{thm:2.5.1}
+Every eigenvalue $\lambda$ of $A \in \mathbb{C}^{n \times n}$ lies in some disk $\{z : |z - A_{ii}| \le \sum_{j \neq i} |A_{ij}|\}$; hence any SDD matrix is nonsingular (Levy\textendash{}Desplanques). In particular, $C = 2I_n + L$ is real symmetric, SDD, and positive definite with $\lambda_{\min}(C) \ge 2.000$, yielding a unique $\vec{r} = C^{-1}\vec{b}$ with mean $\frac{1}{n}\sum_{i=1}^n r_i = 0.500$. (Proofs in Appendix~\ref{app:colley}.)
+\end{theorem}
 
-\subsection{Mathematical Properties and Proof of Solvability} %2.5.2
-\begin{enumerate}
-    \item \textbf{Laplacian Relation:} The Colley matrix satisfies $C = 2I + L$, where $L$ is the unweighted schedule graph Laplacian ($L_{ii} = N_i$, $L_{ij} = -n_{ij}$).
-    \item \textbf{Symmetry:} Because the matchup counts are mutual ($n_{ij} = n_{ji}$), we have $C_{ij} = C_{ji}$, making $C = C^\top$.
-    \item \textbf{Strict Diagonal Dominance:} For every row $i$, the diagonal magnitude must exceed the sum of off-diagonal magnitudes:
-    \[
-        |C_{ii}| = 2 + N_i > \sum_{j \neq i} |-n_{ji}| = N_i.
-    \]
-\end{enumerate}
+\begin{example}[Four-Team and Ten-Team Colley Systems]\label{ex:2.8}
+For Example~\ref{ex:2.6} (full $C_{10}, \vec{b}_{10}$ in Appendix~\ref{app:secB2}),
+{\footnotesize
+\setlength{\arraycolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.88}
+\[
+    C_4 = \begin{pmatrix}
+        5 & -1 & -1 & -1 \\
+        -1 & 4 & -1 & 0 \\
+        -1 & -1 & 5 & -1 \\
+        -1 & 0 & -1 & 4
+    \end{pmatrix}, \quad
+    \vec{b}_4 = \begin{pmatrix} 2.500 \\ 0.000 \\ 1.500 \\ 0.000 \end{pmatrix}, \quad
+    C_{10} = \begin{pmatrix}
+        9 & -1 & -1 & \cdots & -1 \\
+        -1 & 6 & 0 & \cdots & 0 \\
+        -1 & 0 & 5 & \cdots & 0 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        -1 & 0 & 0 & \cdots & 5
+    \end{pmatrix}.
+\]
+}
+Both satisfy $\lambda_{\min} = 2.000$ and mean $0.500$: $\vec{r} = (0.750, 0.333, 0.583, 0.333)^\top$ ($T_2 = T_4$ with $0\text{--}2$ records), while for $10$ teams $T_9$ ($0.751$) leads and $T_6$ ($0.199$) trails.
+\end{example}
 
-\textbf{Conclusion of Uniqueness:} Any strongly diagonally dominating matrix is non-singular according to the Levy\textendash{}Desplanques Theorem, a corollary of Gershgorin's Circle Theorem ($\det(C) \neq 0$). Another aspect is that $C$ is always invertible, ensuring that the Colley system always yields a unique ranking vector $\vec{r} = C^{-1}\vec{b}$.
+\section{The Massey Method}\label{sec:2.6}
 
-\section{Alternative Ranking Method: The Massey Method} %2.6
-Said by Kenneth Massey (1997), this method will focus on actual point differentials rather than win/loss records or score ratios. If team $i$ plays team $j$ with score difference $y_k$, we model $r_i - r_j \approx y_k$.
+Massey~\cite{massey1997statistical} fits team ratings to observed point differentials via least squares.
 
-\textbf{Least-Squares Formulation:} Formulating over all games yields $M\vec{r} = \vec{p}$, where $M$ is the Laplacian matrix in the schedule ($M_{ii} = N_i$, $M_{ij} = -n_{ij}$) and $p_i$ is the cumulative point differential of team $i$.
+\begin{definition}\label{def:2.6.1}
+For $m$ matches among $n$ teams, let $X \in \mathbb{R}^{m \times n}$ have $+1$ at column $i$, $-1$ at column $j$, and $0$ elsewhere in row $k$, with $y_k = \text{score}_i - \text{score}_j$. Minimizing $\|X\vec{r} - \vec{y}\|_2^2$ yields $M\vec{r} = \vec{p}$ ($M = X^\top X$, $\vec{p} = X^\top \vec{y}$). The \emph{modified Massey system} $\tilde{M}\vec{r} = \tilde{\vec{p}}$ replaces row $n$ of $M$ with $\mathbf{1}^\top$ and sets $\tilde{p}_n = 0$.
+\end{definition}
 
-\textbf{Resolving Singularity:} Because every row sum of the Laplacian matrix $M$ is zero ($\sum_j M_{ij} = 0$), $M$ is singular ($\det(M) = 0$), producing an unlimited number of solutions that have been shifted by a constant. Massey fixes this by substituting the final row of $M$ with $[1, 1, \dots, 1]$ and applying the zero-sum restriction $\sum r_i = 0$ by assigning the final element of $\vec{p}$ to $0$. A distinct ranking vector is produced when the altered matrix becomes invertible.
+\begin{theorem}[Massey Normal Equations, Rank, and Modified Invertibility]\label{thm:2.6.1}
+We have $M = X^\top X = L$ ($M_{ii} = N_i$, $M_{ij} = -n_{ij}$) and $p_i = \sum_j s_{ij}$, with $\operatorname{rank}(M) = n - 1$ ($\ker(M) = \operatorname{span}(\mathbf{1})$) if and only if the schedule graph is connected. Under connectedness, $\det(\tilde{M}) \neq 0$, and $\vec{r} = \tilde{M}^{-1}\tilde{\vec{p}}$ is the unique least-squares solution with $\sum_{i=1}^n r_i = 0$. (Proof in Appendix~\ref{app:massey}.)
+\end{theorem}
 
+\begin{example}[Four-Team and Ten-Team Massey Systems]\label{ex:2.9}
+For Example~\ref{ex:2.6} (full $M_{10}, \vec{p}_{10}$ in Appendix~\ref{app:secB2}),
+{\footnotesize
+\setlength{\arraycolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.88}
+\[
+    M_4 = \begin{pmatrix}
+        3 & -1 & -1 & -1 \\
+        -1 & 2 & -1 & 0 \\
+        -1 & -1 & 3 & -1 \\
+        -1 & 0 & -1 & 2
+    \end{pmatrix}, \quad
+    \tilde{M}_4 = \begin{pmatrix}
+        3 & -1 & -1 & -1 \\
+        -1 & 2 & -1 & 0 \\
+        -1 & -1 & 3 & -1 \\
+        1 & 1 & 1 & 1
+    \end{pmatrix}, \quad
+    \vec{p}_4 = \begin{pmatrix} 19.000 \\ -7.000 \\ 15.000 \\ -27.000 \end{pmatrix}, \quad
+    M_{10} = \begin{pmatrix}
+        7 & -1 & -1 & \cdots & -1 \\
+        -1 & 4 & 0 & \cdots & 0 \\
+        -1 & 0 & 3 & \cdots & 0 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        -1 & 0 & 0 & \cdots & 3
+    \end{pmatrix}.
+\]
+}
+With $\operatorname{rank}(M_4) = 3$ and $\det(\tilde{M}_4) = 32.000$, $\vec{r} = (4.750, 0.750, 3.750, -9.250)^\top$ (sum $0.000$) separates $T_2$ from $T_4$ by margin size. For $10$ teams, $\operatorname{rank}(M_{10}) = 9$ and $\det(\tilde{M}_{10}) = 2726010.000$ yield ratings ranking $T_8$ ($+8.243$) first and $T_2$ ($-8.434$) last.
+\end{example}

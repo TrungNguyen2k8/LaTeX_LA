@@ -2,113 +2,421 @@
 \addcontentsline{toc}{chapter}{APPENDICES}
 \markboth{APPENDICES}{}
 \setcounter{section}{0}
+\setcounter{secnumdepth}{3}
 \renewcommand{\thesection}{\Alph{section}}
+\numberwithin{table}{section}
 \renewcommand{\theHsection}{appendix.\Alph{section}}
+\renewcommand{\theHsubsection}{appendix.\Alph{section}.\arabic{subsection}}
+\renewcommand{\theHsubsubsection}{appendix.\Alph{section}.\arabic{subsection}.\arabic{subsubsection}}
+\renewcommand{\theHtable}{appendix.\Alph{section}.\arabic{table}}
 
-\section{Exact Rational Representations}\label{app:exact-values}
+\section{Complete Mathematical Proofs}\label{app:proofs}
+
+\subsection{Proofs for Section 2.1 (Graph Theory and Adjacency Matrices)}
+
+\subsubsection{Handshaking Theorem (Undirected and Directed)}\label{app:handshaking}
+\begin{proof}
+For an undirected graph $G = (V, E)$ without self-loops, define the incidence indicator $I(v, e) = 1$ if vertex $v$ is an endpoint of edge $e$, and $I(v, e) = 0$ otherwise. Counting incidences by vertices gives $\sum_{v \in V} \sum_{e \in E} I(v, e) = \sum_{v \in V} \deg(v)$. Counting by edges, each edge $e = \{u, w\}$ has exactly two distinct endpoints $u \neq w$, so $\sum_{v \in V} I(v, e) = 2$ for every $e \in E$. Summing over all edges yields $\sum_{v \in V} \deg(v) = 2|E|$.
+
+For a directed graph $D = (V, E)$, every directed edge $e = (u, w)$ contributes exactly $1$ to $\deg^+(u)$ and $1$ to $\deg^-(w)$ (and $0$ to all other vertices). Summing both contributions over all $e \in E$ immediately yields $\sum_{v \in V} \deg^+(v) = |E| = \sum_{v \in V} \deg^-(v)$.
+\end{proof}
+
+\subsubsection{Tree Edge Count and Connected Lower Bound}\label{app:tree-edges}
+\begin{proof}
+We first prove by induction on $n \ge 1$ that every tree $T = (V, E)$ on $n$ vertices has $|E| = n - 1$ edges. For $n = 1$, a connected acyclic graph has $0 = 1 - 1$ edges. Assume the claim holds for all trees on $n - 1$ vertices ($n \ge 2$), and let $T$ be a tree on $n$ vertices. Choose a simple path $P = (v_0, v_1, \dots, v_k)$ of maximum possible length in $T$; since $T$ is connected and $n \ge 2$, $k \ge 1$. Consider the endpoint $v_k$, which is adjacent to $v_{k-1}$. If $v_k$ had another neighbor $u \neq v_{k-1}$, then either $u \in P$ (forming a cycle in $T$, impossible) or $u \notin P$ (extending $P$ to length $k + 1$, contradicting maximality). Hence $\deg(v_k) = 1$. Removing $v_k$ and its unique incident edge $\{v_{k-1}, v_k\}$ leaves a graph $T' = T - v_k$ on $n - 1$ vertices that remains acyclic and connected (no path between vertices in $V \setminus \{v_k\}$ can pass through a degree-$1$ vertex). By the inductive hypothesis, $|E| - 1 = (n - 1) - 1$, so $|E| = n - 1$.
+
+Now let $G = (V, E)$ be any connected graph on $n$ vertices. While $G$ contains a cycle, pick one edge $e$ on that cycle and delete it; connectivity is preserved because the remaining arc of the cycle still joins the endpoints of $e$. Repeating until no cycles remain yields a spanning tree $T = (V, E_T)$ on the same $n$ vertices with $|E_T| = n - 1$. Since $E_T \subseteq E$, we have $|E| \ge n - 1$, with equality if and only if no edges were deleted, i.e., $G$ is a tree.
+\end{proof}
+
+\subsubsection{Walk-Counting Theorem}\label{app:walk-counting}
+\begin{proof}
+We proceed by induction on $k \ge 1$. For $k = 1$, ${(A^1)}_{ij} = A_{ij} = 1$ if and only if there is an edge from $v_i$ to $v_j$, which is the unique walk of length $1$ from $v_i$ to $v_j$ ($0$ otherwise). Assume that for some $k \ge 2$, entry ${(A^{k-1})}_{ir}$ equals the number of walks of length $k - 1$ from $v_i$ to $v_r$ for every pair $(i, r)$. Any walk $(v_{i_0}, v_{i_1}, \dots, v_{i_{k-1}}, v_{i_k})$ of length $k$ with $v_{i_0} = v_i$ and $v_{i_k} = v_j$ decomposes uniquely at its penultimate vertex $v_r = v_{i_{k-1}}$ ($1 \le r \le n$) into a walk of length $k - 1$ from $v_i$ to $v_r$ followed by the single edge $(v_r, v_j)$. There are ${(A^{k-1})}_{ir}$ choices for the prefix and $A_{rj} \in \{0, 1\}$ choices for the final step. Summing over all intermediate vertices $r = 1, \dots, n$ gives the total number of length-$k$ walks from $v_i$ to $v_j$ as $\sum_{r=1}^{n} {(A^{k-1})}_{ir} A_{rj} = {(A^k)}_{ij}$.
+
+Finally, setting $A^0 = I_n$ assigns $1$ to the trivial length-$0$ walk from each vertex to itself and $0$ otherwise. Summing disjoint walk lengths $m = 0, 1, \dots, k$ shows that ${\bigl(\sum_{m=0}^{k} A^m\bigr)}_{ij}$ counts all walks of length at most $k$ from $v_i$ to $v_j$.
+\end{proof}
+
+\subsection{Proofs for Section 2.2 (Eigenvalues, Spectral Radius, and Laplacians)}
+
+\subsubsection{Eigenspace Subspace and Characteristic Equation}\label{app:eigenspace}
+\begin{proof}
+By definition, $E_\lambda = \ker(A - \lambda I_n) = \{ \vec{x} \in \mathbb{C}^n : (A - \lambda I_n)\vec{x} = \vec{0} \}$. First, $\vec{0} \in E_\lambda$ because $(A - \lambda I_n)\vec{0} = \vec{0}$. Second, for any $\vec{x}, \vec{y} \in E_\lambda$ and scalars $\alpha, \beta \in \mathbb{C}$, linearity of matrix multiplication gives $(A - \lambda I_n)(\alpha \vec{x} + \beta \vec{y}) = \alpha (A - \lambda I_n)\vec{x} + \beta (A - \lambda I_n)\vec{y} = \vec{0}$, so $E_\lambda$ is a linear subspace. A nonzero vector $\vec{x} \in E_\lambda$ exists if and only if the homogeneous system $(A - \lambda I_n)\vec{x} = \vec{0}$ has a nontrivial solution, which holds if and only if $A - \lambda I_n$ is singular, equivalently $\det(A - \lambda I_n) = 0$.
+\end{proof}
+
+\subsubsection{Spectral Theorem for Real Symmetric Matrices}\label{app:spectral-theorem}
+\begin{proof}
+First, let $\lambda \in \mathbb{C}$ be any eigenvalue of $A = A^\top \in \mathbb{R}^{n \times n}$ with eigenvector $\vec{v} \in \mathbb{C}^n \setminus \{\vec{0}\}$. Taking the conjugate transpose and noting $A^* = A^\top = A$ gives
+\[
+    \lambda \|\vec{v}\|_2^2 = \vec{v}^* (A \vec{v}) = (A^* \vec{v})^* \vec{v} = (A \vec{v})^* \vec{v} = \overline{\lambda} \|\vec{v}\|_2^2.
+\]
+Since $\|\vec{v}\|_2^2 > 0$, we obtain $\lambda = \overline{\lambda} \in \mathbb{R}$. Because $A - \lambda I_n$ is real and singular, it admits a real nonzero eigenvector $\vec{v} \in \mathbb{R}^n$.
+
+Second, if $A\vec{v}_i = \lambda_i \vec{v}_i$ and $A\vec{v}_j = \lambda_j \vec{v}_j$ with $\lambda_i \neq \lambda_j$, then $\lambda_i \vec{v}_i^\top \vec{v}_j = (A\vec{v}_i)^\top \vec{v}_j = \vec{v}_i^\top A \vec{v}_j = \lambda_j \vec{v}_i^\top \vec{v}_j$, so $(\lambda_i - \lambda_j)\vec{v}_i^\top \vec{v}_j = 0$ and $\vec{v}_i^\top \vec{v}_j = 0$.
+
+Third, we prove $A = Q\Lambda Q^\top$ by induction on $n \ge 1$. For $n = 1$, $A = [a_{11}]$ and $Q = [1]$ suffice. Assume the result holds for $(n - 1) \times (n - 1)$ real symmetric matrices ($n \ge 2$). By the Fundamental Theorem of Algebra, $\det(A - \lambda I_n) = 0$ has a root $\lambda_1$, which is real by Step~1, with a real unit eigenvector $\vec{q}_1 \in \mathbb{R}^n$. Extend $\vec{q}_1$ to an orthonormal basis $[\vec{q}_1, U]$ of $\mathbb{R}^n$, where $U \in \mathbb{R}^{n \times (n-1)}$ satisfies $U^\top U = I_{n-1}$ and $U^\top \vec{q}_1 = \vec{0}$. Then $U^\top A \vec{q}_1 = \lambda_1 U^\top \vec{q}_1 = \vec{0}$ and $\vec{q}_1^\top A U = {(U^\top A \vec{q}_1)}^\top = \vec{0}^\top$, so
+\[
+    {[\vec{q}_1, U]}^\top A [\vec{q}_1, U] = \begin{pmatrix} \lambda_1 & \vec{0}^\top \\ \vec{0} & U^\top A U \end{pmatrix}.
+\]
+Because $B = U^\top A U \in \mathbb{R}^{(n-1)\times(n-1)}$ is real symmetric, the inductive hypothesis gives an orthogonal matrix $Q' \in \mathbb{R}^{(n-1)\times(n-1)}$ such that $B = Q' \Lambda' {(Q')}^\top$. Setting $Q = [\vec{q}_1, U Q']$ yields $Q^\top Q = I_n$ and $A = Q \Lambda Q^\top$ with $\Lambda = \operatorname{diag}(\lambda_1, \Lambda')$.
+\end{proof}
+
+\subsubsection{Rayleigh\textendash{}Ritz Variational Bounds}\label{app:rayleigh-ritz}
+\begin{proof}
+By Theorem~\ref{thm:2.2.1}, $A = A^\top$ has real eigenvalues $\lambda_1 \le \lambda_2 \le \dots \le \lambda_n$ and an orthonormal eigenbasis $\{\vec{q}_1, \dots, \vec{q}_n\}$. Any $\vec{x} \in \mathbb{R}^n \setminus \{\vec{0}\}$ expands as $\vec{x} = \sum_{i=1}^n c_i \vec{q}_i$ with $c_i = \vec{q}_i^\top \vec{x}$, so $\vec{x}^\top \vec{x} = \sum_{i=1}^n c_i^2 > 0$ and $\vec{x}^\top A\vec{x} = \sum_{i=1}^n \lambda_i c_i^2$. Since $\lambda_1 \le \lambda_i \le \lambda_n$ and $c_i^2 \ge 0$, we obtain
+\[
+    \lambda_1 \sum_{i=1}^{n} c_i^2 \le \sum_{i=1}^{n} \lambda_i c_i^2 \le \lambda_n \sum_{i=1}^{n} c_i^2 \implies \lambda_1 \le R_A(\vec{x}) \le \lambda_n,
+\]
+with equality $R_A(\vec{q}_1) = \lambda_1$ and $R_A(\vec{q}_n) = \lambda_n$. Furthermore, for $n \ge 2$, if $\vec{x} \perp \vec{q}_1$ and $\vec{x} \neq \vec{0}$, then $c_1 = \vec{q}_1^\top \vec{x} = 0$, so $R_A(\vec{x}) = \frac{\sum_{i=2}^n \lambda_i c_i^2}{\sum_{i=2}^n c_i^2} \ge \lambda_2$, with equality attained at $\vec{x} = \vec{q}_2$.
+\end{proof}
+
+\subsubsection{Laplacian Positive Semidefiniteness and Fiedler Connectivity}\label{app:laplacian-fiedler}
+\begin{proof}
+For any undirected graph $G = (V, E, w)$ with $n \ge 2$ vertices, no self-loops, and positive edge weights $w_{ij} > 0$ on edges $\{i, j\} \in E$ ($A_{ij} = 0$ for non-edges), $D_{ii} = \sum_{j=1}^n w_{ij}$ and $A_{ij} = w_{ij}$. Expanding the edge-difference sum over unordered edges $\{i, j\} \in E$ yields
+\[
+    \sum_{\{i, j\} \in E} w_{ij} {(x_i - x_j)}^2 = \sum_{\{i, j\} \in E} w_{ij} (x_i^2 + x_j^2 - 2x_i x_j) = \sum_{i=1}^{n} D_{ii} x_i^2 - \sum_{i=1}^{n} \sum_{j=1}^{n} A_{ij} x_i x_j = \vec{x}^\top (D - A)\vec{x} = \vec{x}^\top L \vec{x}.
+\]
+Because $w_{ij} > 0$ on every edge, we have $\vec{x}^\top L \vec{x} \ge 0$ for every $\vec{x} \in \mathbb{R}^n$, so $L \succeq 0$. Moreover, ${(L\mathbf{1})}_i = D_{ii} - \sum_{j=1}^n A_{ij} = 0$, proving $\lambda_1 = 0$ with eigenvector $\mathbf{1}$.
+
+By the Spectral Theorem, $L\vec{x} = \vec{0}$ if and only if $\vec{x}^\top L\vec{x} = 0$ (if $L\vec{x}=\vec{0}$ then $\vec{x}^\top L\vec{x}=0$; conversely, expanding $\vec{x} = \sum_k c_k \vec{q}_k$ gives $0 = \sum_k \lambda_k c_k^2$ with $\lambda_k \ge 0$, forcing $c_k = 0$ whenever $\lambda_k > 0$, hence $L\vec{x} = \vec{0}$). By the quadratic form identity, $\vec{x}^\top L \vec{x} = 0$ if and only if $x_i = x_j$ on every edge $\{i, j\} \in E$ with $w_{ij} > 0$, which means $\vec{x}$ is constant on each connected component of $G$. Therefore, $\dim\ker(L)$ equals the number of connected components $c(G)$, so $\lambda_2(L) > 0$ if and only if $c(G) = 1$, i.e., $G$ is connected.
+
+When no vertex is isolated ($D_{ii} > 0$ for all $i$), $D^{-1/2}$ is symmetric and invertible, so $\vec{y}^\top \mathcal{L} \vec{y} = {(D^{-1/2}\vec{y})}^\top L {(D^{-1/2}\vec{y})} \ge 0$ ($\mathcal{L} \succeq 0$) and $\vec{y} \in \ker(\mathcal{L}) \iff D^{-1/2}\vec{y} \in \ker(L)$. Hence $\dim\ker(\mathcal{L}) = c(G)$ as well, and $\lambda_2(\mathcal{L}) > 0$ if and only if $G$ is connected.
+\end{proof}
+
+\subsection{Proof for Section 2.3 (Symmetry and Generational Ranking)}
+
+\subsubsection{Symmetry of \texorpdfstring{$A^*$}{A*} and Generational Expansion}\label{app:sec-star}
+\begin{proof}
+Since ${(I_n)}^\top = I_n$, transposing $A^* = A_{\text{win}} + A_{\text{win}}^\top + I_n$ gives ${(A^*)}^\top = A_{\text{win}}^\top + {(A_{\text{win}}^\top)}^\top + I_n = A_{\text{win}}^\top + A_{\text{win}} + I_n = A^*$. Every entry of $A_{\text{win}}$ is nonnegative, so $A^*_{ij} \ge 0$ for all $i, j$ and $A^*_{ii} = 1 + 2(A_{\text{win}})_{ii} \ge 1$. By Theorem~\ref{thm:2.2.1}, $A^*$ possesses real eigenvalues $\lambda_1, \dots, \lambda_n$ and an orthonormal eigenbasis $\{\vec{q}_1, \dots, \vec{q}_n\}$. By the same induction as Theorem~\ref{thm:2.1.3}, ${(A^*)}^m_{ij}$ aggregates the weights of all $m$-step walks from $i$ to $j$ in the augmented match graph (where the self-loop $I_n$ preserves lower-step influences). Expanding $\vec{S} = \sum_{j=1}^n c_j \vec{q}_j$ yields
+\[
+    \vec{R}_k = \sum_{m=0}^{k} {(A^*)}^m \vec{S} = \sum_{j=1}^{n} c_j \left(\sum_{m=0}^{k} \lambda_j^m\right) \vec{q}_j.
+\]
+Whenever $\rho(A^*) = \max_j |\lambda_j| > 1$ and $\vec{S}$ has a nonzero projection ($c_j \neq 0$) onto the dominant eigenspace, the geometric sum $\sum_{m=0}^k \lambda_j^m$ associated with dominant eigenvalues grows exponentially in $k$, amplifying high-degree teams relative to direct net margins $\vec{S}$ (whereas schedules with $c_j = 0$ on all eigenspaces satisfying $|\lambda_j| \ge 1$ remain bounded).
+\end{proof}
+
+\subsection{Proof for Section 2.4 (Perron\textendash{}Frobenius Theorem)}
+
+\subsubsection{Perron\textendash{}Frobenius Theorem for Primitive Matrices and Damping}\label{app:perron-frobenius}
+\begin{proof}
+Assume $A \ge 0$ is primitive, so $B = A^p > 0$ entrywise for some integer $p \ge 1$. Consider the compact simplex $K = \{ \vec{x} \in \mathbb{R}^n : \vec{x} \ge \vec{0},\; \sum_{i=1}^n x_i = 1 \}$. For every $\vec{x} \in K$, $B\vec{x} > \vec{0}$ strictly because $B > 0$ and $\vec{x} \neq \vec{0}$. Define the continuous function $r(\vec{y}) = \min_{1 \le i \le n} \frac{{(B\vec{y})}_i}{y_i}$ on the compact image $B(K) \subset \{\vec{y} \in \mathbb{R}^n : \vec{y} > \vec{0}\}$. By compactness, $r$ attains its maximum $\mu = r(\vec{v}) > 0$ at some $\vec{v} \in B(K)$ ($\vec{v} > \vec{0}$). By definition of $\mu$, $B\vec{v} - \mu \vec{v} \ge \vec{0}$. If $B\vec{v} - \mu \vec{v} \neq \vec{0}$, multiplying by $B > 0$ yields $B(B\vec{v} - \mu\vec{v}) > \vec{0}$, so $B(B\vec{v}) > \mu (B\vec{v})$; scaling $B\vec{v}$ to lie in $B(K)$ would then give $r(B\vec{v}) > \mu$, contradicting maximality. Thus $B\vec{v} = \mu \vec{v}$ with $\mu > 0$ and $\vec{v} > \vec{0}$. Applying the same argument to $B^\top > 0$ produces $\vec{u} > \vec{0}$ and $\mu' > 0$ with $B^\top \vec{u} = \mu' \vec{u}$; taking $\vec{u}^\top B \vec{v}$ yields $\mu' \vec{u}^\top \vec{v} = \mu \vec{u}^\top \vec{v}$, and since $\vec{u}^\top \vec{v} > 0$, $\mu' = \mu$.
+
+For any eigenpair $(\lambda, \vec{z})$ of $B$ ($\vec{z} \in \mathbb{C}^n \setminus \{\vec{0}\}$), taking componentwise moduli gives $|\lambda| |\vec{z}| = |B\vec{z}| \le B|\vec{z}|$. Multiplying on the left by $\vec{u}^\top > \vec{0}^\top$ yields $|\lambda| (\vec{u}^\top |\vec{z}|) \le \vec{u}^\top B |\vec{z}| = \mu (\vec{u}^\top |\vec{z}|)$, so $|\lambda| \le \mu$ and $\rho(B) = \mu$. If $|\lambda| = \mu$, equality holds throughout, forcing $B|\vec{z}| = |B\vec{z}|$ (because $\vec{u} > \vec{0}$) and $B|\vec{z}| = \mu |\vec{z}|$. Since $B_{ij} > 0$ for all $i, j$, equality in the triangle inequality $\left|\sum_j B_{ij} z_j\right| = \sum_j B_{ij} |z_j|$ forces all $z_j$ to share a common complex phase $e^{i\theta}$, so $\vec{z} = e^{i\theta}|\vec{z}|$. Then $\lambda \vec{z} = B\vec{z} = e^{i\theta} B|\vec{z}| = \mu e^{i\theta}|\vec{z}| = \mu \vec{z}$, forcing $\lambda = \mu$. Thus $|\lambda| < \mu$ for every eigenvalue $\lambda \neq \mu$.
+
+To check geometric multiplicity $1$, suppose $B\vec{w} = \mu\vec{w}$ ($\vec{w}\in\mathbb{R}^n$). Choosing $t = \min_i (w_i / v_i)$ makes $\vec{w} - t\vec{v} \ge \vec{0}$ with at least one zero entry. If $\vec{w} - t\vec{v} \neq \vec{0}$, then $B(\vec{w} - t\vec{v}) > \vec{0}$, contradicting $B(\vec{w} - t\vec{v}) = \mu(\vec{w} - t\vec{v})$ having a zero entry. Hence $\vec{w} = t\vec{v}$. To check algebraic multiplicity $1$, note that the adjugate $\operatorname{adj}(\mu I_n - B)$ satisfies $(\mu I_n - B)\operatorname{adj}(\mu I_n - B) = 0_{n\times n}$ and $\operatorname{adj}(\mu I_n - B)(\mu I_n - B) = 0_{n\times n}$, so every column is a multiple of $\vec{v}$ and every row is a multiple of $\vec{u}^\top$; thus $\operatorname{adj}(\mu I_n - B) = c \vec{v} \vec{u}^\top$. Differentiating $\det(\lambda I_n - B)$ at $\lambda = \mu$ gives $\operatorname{tr}(\operatorname{adj}(\mu I_n - B)) = c (\vec{u}^\top \vec{v})$. If $c = 0$, the rank of $\mu I_n - B$ would be $\le n - 2$ (all $(n-1)\times(n-1)$ cofactors vanish), contradicting geometric multiplicity $1$; since $\vec{u}^\top \vec{v} > 0$, the derivative is nonzero, so $\mu$ is a simple root.
+
+Now transfer back to $A$. Since $B(A\vec{v}) = A(B\vec{v}) = \mu(A\vec{v})$ and the $\mu$-eigenspace of $B$ is $\operatorname{span}(\vec{v})$, we have $A\vec{v} = \lambda_{\text{PF}} \vec{v}$ for some scalar $\lambda_{\text{PF}}$. Because $A \ge 0$ and $\vec{v} > \vec{0}$, $\lambda_{\text{PF}} > 0$ and $\lambda_{\text{PF}}^p = \mu$. Any eigenvalue $\eta$ of $A$ yields an eigenvalue $\eta^p$ of $B$, so $|\eta|^p \le \mu = \lambda_{\text{PF}}^p$, giving $\rho(A) = \lambda_{\text{PF}}$. Moreover, if $|\eta| = \lambda_{\text{PF}}$ with $A\vec{z} = \eta\vec{z}$, then $B\vec{z} = \eta^p \vec{z}$ with $|\eta^p| = \mu$, forcing $\eta^p = \mu$ and $\vec{z} \in \operatorname{span}(\vec{v})$, which in turn forces $\eta = \lambda_{\text{PF}}$ and geometric multiplicity $1$; algebraic simplicity of $\lambda_{\text{PF}}$ follows because $(\lambda - \lambda_{\text{PF}})^2$ dividing $\det(\lambda I_n - A)$ would make $(\lambda - \mu)^2$ divide $\det(\lambda I_n - B)$.
+
+Finally, for $h \in (0, 1]$, $A^{(h)} = h A^{(1)}$, so $A^{(h)}\vec{r} = \lambda\vec{r} \iff A^{(1)}\vec{r} = (\lambda/h)\vec{r}$, scaling $\lambda_{\text{PF}}$ by $h$ without altering $\vec{r}$. Under Laplace smoothing, $A_{ij}^{(h)} > 0$ for all $i \neq j$; hence for $n \ge 3$ and any $i, k$, choosing a third index $m \notin \{i, k\}$ gives ${(A^{(h)})}^2_{ik} \ge A^{(h)}_{im} A^{(h)}_{mk} > 0$, proving primitivity with $p \le 2$.
+\end{proof}
+
+\subsection{Proofs for Section 2.5 (Colley Method)}
+
+\subsubsection{Gershgorin Circle Theorem, Levy\textendash{}Desplanques Corollary, and Colley Well-Posedness}\label{app:colley}
+\begin{proof}
+\emph{Gershgorin Circle Theorem:} Let $\lambda \in \mathbb{C}$ be an eigenvalue of $A \in \mathbb{C}^{n \times n}$ with eigenvector $\vec{x} \neq \vec{0}$. Choose an index $k$ maximizing $|x_k| = \max_{1 \le j \le n} |x_j| > 0$. From the $k$-th row of $A\vec{x} = \lambda \vec{x}$, we have $(\lambda - A_{kk}) x_k = \sum_{j \neq k} A_{kj} x_j$. Taking moduli, applying the triangle inequality, and dividing by $|x_k|$ yields
+\[
+    |\lambda - A_{kk}| \le \sum_{j \neq k} |A_{kj}| \frac{|x_j|}{|x_k|} \le \sum_{j \neq k} |A_{kj}|.
+\]
+Hence $\lambda$ lies in the $k$-th Gershgorin disk.
+
+\emph{Levy\textendash{}Desplanques Corollary:} If $A$ is strictly diagonally dominant, then $|A_{ii}| > \sum_{j \neq i} |A_{ij}|$ for every $i$. Consequently, $z = 0$ fails the inequality $|0 - A_{ii}| \le \sum_{j \neq i} |A_{ij}|$ for every $i$, so $0$ is not an eigenvalue of $A$ and $\det(A) \neq 0$.
+
+\emph{Colley Well-Posedness:} For $C = 2I_n + L$, symmetry $C = C^\top$ holds because $n_{ij} = n_{ji}$. Strict diagonal dominance holds since $|C_{ii}| = 2 + N_i > N_i = \sum_{j \neq i} |-n_{ij}|$. By Theorem~\ref{thm:2.2.2}, $L \succeq 0$, so for every $\vec{x} \neq \vec{0}$,
+\[
+    \vec{x}^\top C \vec{x} = 2\|\vec{x}\|_2^2 + \vec{x}^\top L \vec{x} \ge 2\|\vec{x}\|_2^2 > 0.
+\]
+Thus $C \succ 0$, and Theorem~\ref{thm:2.2.1} (or applying Gershgorin directly to $C$, which forces $|\lambda - (2+N_k)| \le N_k \implies \lambda \ge 2$) guarantees $\lambda_{\min}(C) \ge 2.000 > 0$. Therefore $C$ is invertible and $\vec{r} = C^{-1}\vec{b}$ is unique. Finally, since $L\mathbf{1} = \vec{0}$, we have $C\mathbf{1} = 2\mathbf{1}$. Left-multiplying $C\vec{r} = \vec{b}$ by $\mathbf{1}^\top$ gives
+\[
+    2 \sum_{i=1}^{n} r_i = \mathbf{1}^\top C \vec{r} = \mathbf{1}^\top \vec{b} = \sum_{i=1}^{n} \left(1 + \frac{1}{2}(w_i - l_i)\right) = n + \frac{1}{2}\left(\sum_{i=1}^{n} w_i - \sum_{i=1}^{n} l_i\right) = n,
+\]
+because every decisive match adds $1$ to $\sum w_i$ and $1$ to $\sum l_i$, and every draw adds $0.500$ to both sums. Dividing by $2n$ yields $\frac{1}{n}\sum_{i=1}^{n} r_i = 0.500$.
+\end{proof}
+
+\subsection{Proofs for Section 2.6 (Massey Method)}
+
+\subsubsection{Massey Normal Equations, Rank Condition, and Modified Invertibility}\label{app:massey}
+\begin{proof}
+\emph{Normal Equations and Rank:} Let row $k$ of $X \in \mathbb{R}^{m \times n}$ correspond to match $k$ between team $i$ ($+1$) and team $j$ ($-1$). For any diagonal index $a$, $M_{aa} = {(X^\top X)}_{aa} = \sum_{k=1}^m X_{ka}^2 = N_a$, the number of games played by team $a$. For $a \neq b$, $X_{ka} X_{kb} = -1$ if match $k$ pairs $a$ against $b$ and $0$ otherwise, so $M_{ab} = -n_{ab}$. Hence $M = X^\top X = L$, the unweighted schedule Laplacian. Similarly, ${(X^\top \vec{y})}_a = \sum_{k=1}^m X_{ka} y_k$ sums $+y_k$ when $a$ is listed first and $-y_k$ when $a$ is listed second, yielding $p_a = \sum_j s_{aj}$. Since $M = X^\top X$, $M\vec{z} = \vec{0} \iff \vec{z}^\top M\vec{z} = \|X\vec{z}\|_2^2 = 0 \iff X\vec{z} = \vec{0} \iff z_i = z_j$ on every scheduled match. By Theorem~\ref{thm:2.2.2}, $\dim\ker(M)$ equals the number of connected components of the schedule graph. Thus $\ker(M) = \operatorname{span}(\mathbf{1})$ ($\dim\ker(M) = 1$)—equivalently, by rank--nullity, $\operatorname{rank}(M) = n - 1$—if and only if the schedule graph is connected.
+
+\emph{Invertibility of $\tilde{M}$:} Suppose the schedule is connected, so $\operatorname{rank}(M) = n - 1$. Since $M = M^\top$ and $M\mathbf{1} = \vec{0}$, we have $\mathbf{1}^\top M = \vec{0}^\top$: row $n$ of $M$ is the negative sum of rows $1, \dots, n - 1$. Consequently, the first $n - 1$ rows of $M$ are linearly independent and span $\operatorname{rowspan}(M) = \{\vec{u} \in \mathbb{R}^n : \mathbf{1}^\top \vec{u} = 0\} = \mathbf{1}^\perp$. Because $\mathbf{1}^\top \mathbf{1} = n \neq 0$, the replacement row $\mathbf{1}^\top \notin \mathbf{1}^\perp$ is linearly independent of the first $n - 1$ rows of $M$. Therefore $\operatorname{rank}(\tilde{M}) = n$, $\det(\tilde{M}) \neq 0$, and $\tilde{M}\vec{r} = \tilde{\vec{p}}$ has a unique solution $\vec{r} = \tilde{M}^{-1}\tilde{\vec{p}}$ satisfying $\sum_{i=1}^n r_i = 0$. Finally, rows $1, \dots, n - 1$ give ${(M\vec{r})}_i = p_i$ for $1 \le i \le n - 1$. Since $\sum_{i=1}^n {(M\vec{r})}_i = \mathbf{1}^\top M\vec{r} = 0$ and $\sum_{i=1}^n p_i = \sum_{k=1}^m (y_k - y_k) = 0$, the $n$-th component automatically satisfies ${(M\vec{r})}_n = -\sum_{i=1}^{n-1}{(M\vec{r})}_i = -\sum_{i=1}^{n-1}p_i = p_n$, proving $M\vec{r} = \vec{p}$.
+\end{proof}
+
+\section{Full \texorpdfstring{$10\times 10$}{10x10} Random Matrices and Supporting Tables}\label{app:matrices}
+
+All matrices and vectors below were generated in Python using \texttt{np.random.default\_rng(2026)} (\texttt{python/ch2\_examples.py}), with floating-point entries rounded to three decimal places.
+
+\subsection{Graph and Laplacian \texorpdfstring{$10\times 10$}{10x10} Matrices}\label{app:secB1}
+
+For the seeded $10$-vertex connected graph ($p = 0.350$, $15$ edges) in Example~\ref{ex:2.1}, the full adjacency matrix $A_{10}$, two-step walk matrix $A_{10}^2$, and cumulative matrix $A_{10} + A_{10}^2$ are:
+{\small
+\setlength{\arraycolsep}{3.5pt}
+\[
+A_{10} = \begin{pmatrix}
+  0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 1 \\
+  0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 \\
+  0 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 1 \\
+  0 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \\
+  0 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 0 & 0 \\
+  0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+  0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+  1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 \\
+  0 & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 \\
+  1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 0
+\end{pmatrix}, \quad
+A_{10}^2 = \begin{pmatrix}
+  2 & 2 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 \\
+  2 & 3 & 1 & 1 & 1 & 1 & 1 & 2 & 1 & 1 \\
+  1 & 1 & 3 & 1 & 1 & 0 & 1 & 1 & 0 & 2 \\
+  1 & 1 & 1 & 3 & 0 & 0 & 2 & 2 & 0 & 1 \\
+  1 & 1 & 1 & 0 & 2 & 0 & 0 & 0 & 1 & 2 \\
+  0 & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 \\
+  1 & 1 & 1 & 2 & 0 & 0 & 2 & 1 & 0 & 1 \\
+  1 & 2 & 1 & 2 & 0 & 1 & 1 & 5 & 1 & 2 \\
+  1 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 3 & 2 \\
+  1 & 1 & 2 & 1 & 2 & 0 & 1 & 2 & 2 & 6
+\end{pmatrix},
+\]
+\[
+A_{10} + A_{10}^2 = \begin{pmatrix}
+  2 & 2 & 1 & 1 & 1 & 0 & 1 & 2 & 1 & 2 \\
+  2 & 3 & 1 & 1 & 1 & 1 & 1 & 3 & 2 & 2 \\
+  1 & 1 & 3 & 2 & 1 & 0 & 2 & 1 & 0 & 3 \\
+  1 & 1 & 2 & 3 & 1 & 0 & 2 & 2 & 0 & 2 \\
+  1 & 1 & 1 & 1 & 2 & 0 & 0 & 1 & 1 & 2 \\
+  0 & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 1 & 0 \\
+  1 & 1 & 2 & 2 & 0 & 0 & 2 & 1 & 0 & 2 \\
+  2 & 3 & 1 & 2 & 1 & 1 & 1 & 5 & 2 & 3 \\
+  1 & 2 & 0 & 0 & 1 & 1 & 0 & 2 & 3 & 2 \\
+  2 & 2 & 3 & 2 & 2 & 0 & 2 & 3 & 2 & 6
+\end{pmatrix}.
+\]
+}
+The corresponding Laplacian $L_{10}$ and normalized Laplacian $\mathcal{L}_{10}$ from Example~\ref{ex:2.4} are:
+{\small
+\setlength{\arraycolsep}{3.5pt}
+\[
+L_{10} = \begin{pmatrix}
+  2 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & 0 & -1 \\
+  0 & 3 & 0 & 0 & 0 & 0 & 0 & -1 & -1 & -1 \\
+  0 & 0 & 3 & -1 & 0 & 0 & -1 & 0 & 0 & -1 \\
+  0 & 0 & -1 & 3 & -1 & 0 & 0 & 0 & 0 & -1 \\
+  0 & 0 & 0 & -1 & 2 & 0 & 0 & -1 & 0 & 0 \\
+  0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & -1 & 0 \\
+  0 & 0 & -1 & 0 & 0 & 0 & 2 & 0 & 0 & -1 \\
+  -1 & -1 & 0 & 0 & -1 & 0 & 0 & 5 & -1 & -1 \\
+  0 & -1 & 0 & 0 & 0 & -1 & 0 & -1 & 3 & 0 \\
+  -1 & -1 & -1 & -1 & 0 & 0 & -1 & -1 & 0 & 6
+\end{pmatrix},
+\]
+\[
+\mathcal{L}_{10} = \begin{pmatrix}
+  1.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & -0.316 & 0.000 & -0.289 \\
+  0.000 & 1.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & -0.258 & -0.333 & -0.236 \\
+  0.000 & 0.000 & 1.000 & -0.333 & 0.000 & 0.000 & -0.408 & 0.000 & 0.000 & -0.236 \\
+  0.000 & 0.000 & -0.333 & 1.000 & -0.408 & 0.000 & 0.000 & 0.000 & 0.000 & -0.236 \\
+  0.000 & 0.000 & 0.000 & -0.408 & 1.000 & 0.000 & 0.000 & -0.316 & 0.000 & 0.000 \\
+  0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & -0.577 & 0.000 \\
+  0.000 & 0.000 & -0.408 & 0.000 & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & -0.289 \\
+  -0.316 & -0.258 & 0.000 & 0.000 & -0.316 & 0.000 & 0.000 & 1.000 & -0.258 & -0.183 \\
+  0.000 & -0.333 & 0.000 & 0.000 & 0.000 & -0.577 & 0.000 & -0.258 & 1.000 & 0.000 \\
+  -0.289 & -0.236 & -0.236 & -0.236 & 0.000 & 0.000 & -0.289 & -0.183 & 0.000 & 1.000
+\end{pmatrix}.
+\]
+}
+The spectra of $L_{10}$ and $\mathcal{L}_{10}$ are:
+\begin{itemize}[label=\textendash]
+    \item $\lambda(L_{10}) = (0.000,\allowbreak 0.544,\allowbreak 1.314,\allowbreak 1.552,\allowbreak 2.152,\allowbreak 2.889,\allowbreak 4.057,\allowbreak 4.375,\allowbreak 5.862,\allowbreak 7.255)$, with $\lambda_2(L_{10}) = 0.544 > 0$, $\rho(L_{10}) = 7.255$, and unit Fiedler vector $\vec{v}_2 = (0.098,\allowbreak -0.085,\allowbreak 0.277,\allowbreak 0.238,\allowbreak 0.159,\allowbreak -0.770,\allowbreak 0.293,\allowbreak -0.007,\allowbreak -0.351,\allowbreak 0.149)^\top$.
+    \item $\lambda(\mathcal{L}_{10}) = (0.000,\allowbreak 0.285,\allowbreak 0.604,\allowbreak 0.679,\allowbreak 1.000,\allowbreak 1.147,\allowbreak 1.357,\allowbreak 1.544,\allowbreak 1.641,\allowbreak 1.743)$, with $\lambda_2(\mathcal{L}_{10}) = 0.285 > 0$.
+\end{itemize}
+
+\subsection{Random 10-Team Connected Tournament (26 Matches)}\label{app:secB2}
+
+The $26$ seeded matches among teams $T_1, \dots, T_{10}$ (Examples~\ref{ex:2.6}--\ref{ex:2.9}) are:
+$(T_1\;29\text{--}19\;T_2)$, $(T_1\;38\text{--}32\;T_3)$, $(T_1\;22\text{--}11\;T_4)$, $(T_1\;9\text{--}33\;T_5)$, $(T_1\;22\text{--}36\;T_8)$, $(T_1\;22\text{--}23\;T_9)$, $(T_1\;33\text{--}21\;T_{10})$, $(T_2\;23\text{--}36\;T_7)$, $(T_2\;38\text{--}36\;T_8)$, $(T_2\;7\text{--}37\;T_9)$, $(T_3\;12\text{--}35\;T_5)$, $(T_3\;29\text{--}23\;T_6)$, $(T_4\;21\text{--}28\;T_5)$, $(T_4\;27\text{--}24\;T_6)$, $(T_4\;9\text{--}16\;T_7)$, $(T_4\;12\text{--}38\;T_8)$, $(T_4\;33\text{--}7\;T_9)$, $(T_5\;26\text{--}15\;T_6)$, $(T_5\;23\text{--}36\;T_8)$, $(T_5\;25\text{--}37\;T_9)$, $(T_5\;17\text{--}15\;T_{10})$, $(T_6\;33\text{--}38\;T_8)$, $(T_6\;27\text{--}33\;T_9)$, $(T_7\;19\text{--}31\;T_8)$, $(T_8\;12\text{--}25\;T_9)$, $(T_9\;30\text{--}19\;T_{10})$.
+
+The full $10 \times 10$ win matrix $A_{\text{win},10}$, symmetric augmented matrix $A_{10}^*$, and score-ratio matrix $A_{\text{eig},10}$ are:
+{\small
+\setlength{\arraycolsep}{3.5pt}
+\[
+A_{\text{win},10} = \begin{pmatrix}
+  0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 1 \\
+  0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+  0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+  0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 1 & 0 \\
+  1 & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 0 & 1 \\
+  0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+  0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+  1 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 0 \\
+  1 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 0 & 1 \\
+  0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0
+\end{pmatrix}, \quad
+A_{10}^* = \begin{pmatrix}
+  1 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 1 \\
+  1 & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 0 \\
+  1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 \\
+  1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 \\
+  1 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+  0 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 0 \\
+  0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 0 \\
+  1 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 \\
+  1 & 1 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+  1 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1
+\end{pmatrix},
+\]
+\[
+A_{\text{eig},10} = \begin{pmatrix}
+  0.000 & 0.604 & 0.543 & 0.667 & 0.214 & 0.000 & 0.000 & 0.379 & 0.489 & 0.611 \\
+  0.396 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.390 & 0.514 & 0.159 & 0.000 \\
+  0.457 & 0.000 & 0.000 & 0.000 & 0.255 & 0.558 & 0.000 & 0.000 & 0.000 & 0.000 \\
+  0.333 & 0.000 & 0.000 & 0.000 & 0.429 & 0.529 & 0.360 & 0.240 & 0.825 & 0.000 \\
+  0.786 & 0.000 & 0.745 & 0.571 & 0.000 & 0.634 & 0.000 & 0.390 & 0.403 & 0.531 \\
+  0.000 & 0.000 & 0.442 & 0.471 & 0.366 & 0.000 & 0.000 & 0.465 & 0.450 & 0.000 \\
+  0.000 & 0.610 & 0.000 & 0.640 & 0.000 & 0.000 & 0.000 & 0.380 & 0.000 & 0.000 \\
+  0.621 & 0.486 & 0.000 & 0.760 & 0.610 & 0.535 & 0.620 & 0.000 & 0.324 & 0.000 \\
+  0.511 & 0.841 & 0.000 & 0.175 & 0.597 & 0.550 & 0.000 & 0.676 & 0.000 & 0.612 \\
+  0.389 & 0.000 & 0.000 & 0.000 & 0.469 & 0.000 & 0.000 & 0.000 & 0.388 & 0.000
+\end{pmatrix}.
+\]
+}
+The Colley system $C_{10}\vec{r} = \vec{b}_{10}$ and Massey normal system $M_{10}\vec{r} = \vec{p}_{10}$ (where $\tilde{M}_{10}$ replaces row $10$ of $M_{10}$ with $\mathbf{1}^\top$ and sets $\tilde{p}_{10} = 0.000$) are:
+{\small
+\setlength{\arraycolsep}{3.5pt}
+\[
+C_{10} = \begin{pmatrix}
+  9 & -1 & -1 & -1 & -1 & 0 & 0 & -1 & -1 & -1 \\
+  -1 & 6 & 0 & 0 & 0 & 0 & -1 & -1 & -1 & 0 \\
+  -1 & 0 & 5 & 0 & -1 & -1 & 0 & 0 & 0 & 0 \\
+  -1 & 0 & 0 & 8 & -1 & -1 & -1 & -1 & -1 & 0 \\
+  -1 & 0 & -1 & -1 & 9 & -1 & 0 & -1 & -1 & -1 \\
+  0 & 0 & -1 & -1 & -1 & 7 & 0 & -1 & -1 & 0 \\
+  0 & -1 & 0 & -1 & 0 & 0 & 5 & -1 & 0 & 0 \\
+  -1 & -1 & 0 & -1 & -1 & -1 & -1 & 9 & -1 & 0 \\
+  -1 & -1 & 0 & -1 & -1 & -1 & 0 & -1 & 9 & -1 \\
+  -1 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & -1 & 5
+\end{pmatrix}, \quad
+\vec{b}_{10} = \begin{pmatrix}
+  1.500 \\ 0.000 \\ 0.500 \\ 0.000 \\ 2.500 \\ -1.500 \\ 1.500 \\ 2.500 \\ 3.500 \\ -0.500
+\end{pmatrix},
+\]
+\[
+M_{10} = \begin{pmatrix}
+  7 & -1 & -1 & -1 & -1 & 0 & 0 & -1 & -1 & -1 \\
+  -1 & 4 & 0 & 0 & 0 & 0 & -1 & -1 & -1 & 0 \\
+  -1 & 0 & 3 & 0 & -1 & -1 & 0 & 0 & 0 & 0 \\
+  -1 & 0 & 0 & 6 & -1 & -1 & -1 & -1 & -1 & 0 \\
+  -1 & 0 & -1 & -1 & 7 & -1 & 0 & -1 & -1 & -1 \\
+  0 & 0 & -1 & -1 & -1 & 5 & 0 & -1 & -1 & 0 \\
+  0 & -1 & 0 & -1 & 0 & 0 & 3 & -1 & 0 & 0 \\
+  -1 & -1 & 0 & -1 & -1 & -1 & -1 & 7 & -1 & 0 \\
+  -1 & -1 & 0 & -1 & -1 & -1 & 0 & -1 & 7 & -1 \\
+  -1 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & -1 & 3
+\end{pmatrix}, \quad
+\vec{p}_{10} = \begin{pmatrix}
+  0.000 \\ -51.000 \\ -23.000 \\ -22.000 \\ 42.000 \\ -31.000 \\ 8.000 \\ 55.000 \\ 47.000 \\ -25.000
+\end{pmatrix}.
+\]
+}
+Table~\ref{tab:app_10team} consolidates all six $10$-team rating vectors (ordered $T_1, \dots, T_{10}$, rounded to three decimal places):
+\begin{itemize}[label=\textendash]
+    \item Undamped PF ($p = 3$, $\lambda_{\text{PF}} = 2.812$): $L_2$-unit values in Table~\ref{tab:app_10team}; $L_1$-unit shares are $(0.120,\allowbreak 0.060,\allowbreak 0.051,\allowbreak 0.117,\allowbreak 0.145,\allowbreak 0.094,\allowbreak 0.060,\allowbreak 0.148,\allowbreak 0.145,\allowbreak 0.061)^\top$.
+    \item Damped PF ($h = 0.850$): $\lambda_{\text{PF}} = 3.804$; Colley: $\lambda_{\min}(C_{10}) = 2.000$, mean $0.500$; Massey: $\operatorname{rank}(M_{10}) = 9$, $\det(\tilde{M}_{10}) = 2726010.000$.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.15}
+    \setlength{\tabcolsep}{5pt}
+    \caption{Computed Rating Vectors for the Seeded 10-Team Connected Tournament}\label{tab:app_10team}
+    \small
+    \begin{tabular}{l r r r r r r}
+        \toprule
+        \rowcolor{gray!10}
+        Team & Avg.\ $\vec{S}$ & 3-Gen $\vec{R}_2$ & PF ($L_2$) & PF Damped ($L_2$) & Colley $\vec{r}$ & Massey $\vec{r}$ \\
+        \midrule
+        $T_1$    & $+0.000$  & $-24.369$ & $0.355$ & $0.313$ & $0.569$ & $+0.128$ \\
+        $T_2$    & $-12.750$ & $-31.269$ & $0.179$ & $0.282$ & $0.435$ & $-8.434$ \\
+        $T_3$    & $-7.667$  & $-37.502$ & $0.152$ & $0.301$ & $0.383$ & $-6.794$ \\
+        $T_4$    & $-3.667$  & $-6.676$  & $0.346$ & $0.300$ & $0.432$ & $-0.374$ \\
+        $T_5$    & $+6.000$  & $-13.269$ & $0.429$ & $0.348$ & $0.645$ & $+5.994$ \\
+        $T_6$    & $-6.200$  & $-9.671$  & $0.278$ & $0.297$ & $0.199$ & $-3.503$ \\
+        $T_7$    & $+2.667$  & $+9.362$  & $0.176$ & $0.323$ & $0.610$ & $+2.479$ \\
+        $T_8$    & $+7.857$  & $-3.414$  & $0.437$ & $0.344$ & $0.682$ & $+8.243$ \\
+        $T_9$    & $+6.714$  & $-5.283$  & $0.429$ & $0.345$ & $0.751$ & $+6.414$ \\
+        $T_{10}$ & $-8.333$  & $-27.090$ & $0.180$ & $0.301$ & $0.293$ & $-4.154$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Exact Rational Representations for 2019 SEC-East}\label{app:exact-values}
+
+Table~\ref{tab:app_exact} presents the exact fractional entries underlying the three-decimal approximations in Example~\ref{ex:2.5} and Table~\ref{tab:2.2}.
 
 \begin{table}[H]
     \centering
-    \begin{tabularx}{\textwidth}{l l}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Exact Rational Vectors for the 2019 SEC-East Generational Ranking}\label{tab:app_exact}
+    \begin{tabular}{l l}
         \toprule
         \textbf{Reference} & \textbf{Exact Value} \\
         \midrule
+        Eq.~\eqref{eq:2} ($m = 0$) & $\vec{S} = {\left( \frac{50}{3},\; -\frac{40}{3},\; -6,\; \frac{35}{2},\; -3,\; -6,\; -\frac{17}{2} \right)}^\top$ \\
         \addlinespace
-        Eq.~\eqref{eq:2} & $\vec{S} = {\left[ \frac{50}{3}, -\frac{40}{3}, -6, \frac{35}{2}, -3, -6, -\frac{17}{2} \right]}^\top$ \\
+        $m = 1$ iterate & $A_{\text{SEC}}^* \vec{S} = {\left( -\frac{26}{3},\; \frac{89}{6},\; \frac{115}{6},\; -\frac{49}{3},\; -\frac{47}{2},\; \frac{35}{6},\; 6 \right)}^\top$ \\
         \addlinespace
+        $m = 2$ iterate & ${(A_{\text{SEC}}^*)}^2 \vec{S} = {\left( \frac{187}{6},\; -\frac{13}{3},\; -\frac{47}{2},\; \frac{59}{2},\; \frac{15}{2},\; -\frac{26}{3},\; -\frac{203}{6} \right)}^\top$ \\
+        \addlinespace
+        3-Gen sum ($k = 2$) & $\vec{R}_2 = {\left( \frac{235}{6},\; -\frac{17}{6},\; -\frac{31}{3},\; \frac{92}{3},\; -19,\; -\frac{53}{6},\; -\frac{109}{3} \right)}^\top$ \\
         \bottomrule
-    \end{tabularx}
+    \end{tabular}
 \end{table}
 
-\section{Reproducible Python Source Code}\label{app:python-code}
-The following self-contained Python script (using NumPy) implements the four matrix-based ranking algorithms and prints all numerical scores, ordinal rankings, and $L_1$ sensitivity metrics reported in Chapter~\ref{chap:4} (Sections~\ref{sec:4.2}--\ref{sec:4.4}).
+\subsection{2022 FIFA World Cup AFC Qualifiers (Group B) Match Schedule}\label{app:secB4}
 
-\begin{lstlisting}[style=pythonstyle]
-import numpy as np
+Table~\ref{tab:app_wc2022} records all thirty double round-robin matches of the 2022 FIFA World Cup AFC Third Round Qualifiers (Group~B)~\cite{rsssf2022wcq} used in Section~\ref{sec:4.3} and Table~\ref{tab:4.4}.
 
-def ranks(vals):
-    v = np.round(vals, 9)
-    return np.array([1 + int(np.sum(v > x)) for x in v])
+\begin{table}[htbp]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.12}
+    \setlength{\tabcolsep}{10pt}
+    \caption{2022 FIFA World Cup AFC Qualifiers (Group B) Complete Match Schedule}\label{tab:app_wc2022}
+    \begin{tabular}{l c c c}
+        \toprule
+        \rowcolor{gray!10}
+        \textbf{Matchday} & \textbf{Match 1} & \textbf{Match 2} & \textbf{Match 3} \\
+        \midrule
+        Matchday 1  & JPN~0--1~OMA & AUS~3--0~CHN & KSA~3--1~VIE \\
+        Matchday 2  & VIE~0--1~AUS & CHN~0--1~JPN & OMA~0--1~KSA \\
+        Matchday 3  & KSA~1--0~JPN & AUS~3--1~OMA & CHN~3--2~VIE \\
+        Matchday 4  & JPN~2--1~AUS & OMA~3--1~VIE & KSA~3--2~CHN \\
+        Matchday 5  & AUS~0--0~KSA & VIE~0--1~JPN & CHN~1--1~OMA \\
+        Matchday 6  & VIE~0--1~KSA & CHN~1--1~AUS & OMA~0--1~JPN \\
+        Matchday 7  & AUS~4--0~VIE & JPN~2--0~CHN & KSA~1--0~OMA \\
+        Matchday 8  & JPN~2--0~KSA & VIE~3--1~CHN & OMA~2--2~AUS \\
+        Matchday 9  & AUS~0--2~JPN & VIE~0--1~OMA & CHN~1--1~KSA \\
+        Matchday 10 & JPN~1--1~VIE & OMA~2--0~CHN & KSA~1--0~AUS \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
-def run_models(teams, matches):
-    n = len(teams)
-    idx = {t: i for i, t in enumerate(teams)}
-    A_sec, W, G = (np.zeros((n, n)) for _ in range(3))
+\section{Python Source Code}\label{app:python-code}
 
-    for t1, p1, t2, p2 in matches:
-        i, j = idx[t1], idx[t2]
-        W[i, j] += p1
-        W[j, i] += p2
-        G[i, j] += 1
-        G[j, i] += 1
-        if p1 > p2:
-            A_sec[i, j] += 1
-        elif p2 > p1:
-            A_sec[j, i] += 1
+All computational results, matrix checks, and vector figures in Chapters~\ref{chap:2}, 3, and~\ref{chap:4} are generated reproducibly by the eight verified Python scripts in the \texttt{python/} directory, included verbatim below.
 
-    # 1. Net-Score
-    net = W.sum(axis=1) - W.sum(axis=0)
-    # 2. 3-Generation
-    A_star = A_sec + A_sec.T + np.eye(n)
-    gen3 = sum(np.linalg.matrix_power(A_star, k) @ net for k in range(4))
-    # 3. Eigenvector (score-ratio)
-    denom = W + W.T
-    A_eig = np.divide(W, denom, out=np.zeros_like(W), where=denom > 0)
-    np.fill_diagonal(A_eig, 0.0)
-    vals, vecs = np.linalg.eig(A_eig)
-    v = np.real(vecs[:, np.argmax(np.real(vals))])
-    eig = np.abs(v) / np.linalg.norm(v)
-    # 4. Colley (C = 2I + L; draws cancel in w - l)
-    L = np.diag(G.sum(axis=1)) - G
-    b = 1 + 0.5 * (A_sec.sum(axis=1) - A_sec.sum(axis=0))
-    colley = np.linalg.solve(2 * np.eye(n) + L, b)
+\subsection{Core Computational and Verification Scripts}\label{app:python-core}
 
-    scores = {"net": net, "gen3": gen3, "eig": eig, "colley": colley}
-    return scores, {k: ranks(val) for k, val in scores.items()}
+\lstinputlisting[style=pythonstyle, basicstyle=\ttfamily\scriptsize, caption={Chapter 2 random graph, Laplacian, and tournament examples (\texttt{python/ch2\_examples.py})}, label={lst:ch2-examples}]{python/ch2_examples.py}
 
-def show(title, teams, s, r):
-    print(f"\n[{title}]")
-    print(f"{'Team':<4} {'Net':>9} {'3-Gen':>10} {'Eig':>11} {'Colley':>11}")
-    for i in np.argsort(-s["colley"], kind="stable"):
-        print(f"{teams[i]:<4} {s['net'][i]:+4.0f} (#{r['net'][i]}) "
-              f"{s['gen3'][i]:+5.0f} (#{r['gen3'][i]}) "
-              f"{s['eig'][i]:6.3f} (#{r['eig'][i]}) "
-              f"{s['colley'][i]:6.3f} (#{r['colley'][i]})")
+\lstinputlisting[style=pythonstyle, basicstyle=\ttfamily\scriptsize, caption={Chapter 3 exercise verification script (\texttt{python/ch3\_verify.py})}, label={lst:ch3-verify}]{python/ch3_verify.py}
 
-# 1. 2019 SEC-East
-teams_sec = ["FL", "GA", "KY", "MIZ", "SC", "TN", "VAN"]
-matches_sec = [
-    ("FL", 29, "KY", 21), ("FL", 34, "TN", 3), ("FL", 38, "SC", 27),
-    ("TN", 14, "GA", 43), ("TN", 41, "SC", 21), ("KY", 7, "SC", 24),
-    ("KY", 0, "GA", 21), ("KY", 29, "MIZ", 7), ("GA", 30, "VAN", 6),
-    ("GA", 17, "SC", 21), ("MIZ", 34, "SC", 14), ("MIZ", 14, "VAN", 21),
-]
-s_sec, r_sec = run_models(teams_sec, matches_sec)
-show("SEC-East 2019", teams_sec, s_sec, r_sec)
+\lstinputlisting[style=pythonstyle, basicstyle=\ttfamily\scriptsize, caption={Chapter 4 case studies and sensitivity analysis (\texttt{python/case\_study\_ranking.py})}, label={lst:case-study-ranking}]{python/case_study_ranking.py}
 
-# 2. 2022 World Cup AFC Qualifiers (Group B)
-teams_wc = ["KSA", "JPN", "AUS", "OMA", "CHN", "VIE"]
-matches_wc = [
-    ("JPN", 0, "OMA", 1), ("AUS", 3, "CHN", 0), ("KSA", 3, "VIE", 1),
-    ("VIE", 0, "AUS", 1), ("CHN", 0, "JPN", 1), ("OMA", 0, "KSA", 1),
-    ("KSA", 1, "JPN", 0), ("AUS", 3, "OMA", 1), ("CHN", 3, "VIE", 2),
-    ("JPN", 2, "AUS", 1), ("OMA", 3, "VIE", 1), ("KSA", 3, "CHN", 2),
-    ("AUS", 0, "KSA", 0), ("VIE", 0, "JPN", 1), ("CHN", 1, "OMA", 1),
-    ("VIE", 0, "KSA", 1), ("CHN", 1, "AUS", 1), ("OMA", 0, "JPN", 1),
-    ("AUS", 4, "VIE", 0), ("JPN", 2, "CHN", 0), ("KSA", 1, "OMA", 0),
-    ("JPN", 2, "KSA", 0), ("VIE", 3, "CHN", 1), ("OMA", 2, "AUS", 2),
-    ("AUS", 0, "JPN", 2), ("VIE", 0, "OMA", 1), ("CHN", 1, "KSA", 1),
-    ("JPN", 1, "VIE", 1), ("OMA", 2, "CHN", 0), ("KSA", 1, "AUS", 0),
-]
-s_wc, r_wc = run_models(teams_wc, matches_wc)
-show("WC 2022 AFC Group B", teams_wc, s_wc, r_wc)
+\subsection{Vector Figure-Generation Scripts}\label{app:python-figs}
 
-# 3. Sensitivity test (VAN 30-6 GA)
-matches_mod = [("GA", 6, "VAN", 30) if m == ("GA", 30, "VAN", 6) else m
-               for m in matches_sec]
-s_mod, r_mod = run_models(teams_sec, matches_mod)
-show("Sensitivity (VAN 30-6 GA)", teams_sec, s_mod, r_mod)
+\lstinputlisting[style=pythonstyle, basicstyle=\ttfamily\scriptsize, caption={Figure 2.1 generation script (\texttt{python/fig\_2.1.py})}, label={lst:fig-2-1}]{python/fig_2.1.py}
 
-l1 = {k: int(np.abs(r_sec[k] - r_mod[k]).sum()) for k in r_sec}
-print("\n[L1 Rank Shift]", l1)
-\end{lstlisting}
+\lstinputlisting[style=pythonstyle, basicstyle=\ttfamily\scriptsize, caption={Figure 2.2 generation script (\texttt{python/fig\_2.2.py})}, label={lst:fig-2-2}]{python/fig_2.2.py}
+
+\lstinputlisting[style=pythonstyle, basicstyle=\ttfamily\scriptsize, caption={Figure 2.3 generation script (\texttt{python/fig\_2.3.py})}, label={lst:fig-2-3}]{python/fig_2.3.py}
+
+\lstinputlisting[style=pythonstyle, basicstyle=\ttfamily\scriptsize, caption={Figure 2.4 generation script (\texttt{python/fig\_2.4.py})}, label={lst:fig-2-4}]{python/fig_2.4.py}
+
+\lstinputlisting[style=pythonstyle, basicstyle=\ttfamily\scriptsize, caption={Figure 3.1 generation script (\texttt{python/fig\_3.1.py})}, label={lst:fig-3-1}]{python/fig_3.1.py}

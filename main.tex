@@ -65,7 +65,13 @@
 \captionsetup{font=size105}
 \captionsetup[subfigure]{labelformat=simple, font=size105}
 \renewcommand{\thesubfigure}{(\alph{subfigure})}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}{Example}[chapter]
 
 \fancypagestyle{mainstyle}{
