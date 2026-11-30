@@ -39,6 +39,9 @@
 
 \usetikzlibrary{tikzmark}
 \setstretch{1.15}
+\interfootnotelinepenalty=10000
+\widowpenalty=10000
+\clubpenalty=10000
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \geometry{margin=2.5cm, headheight=28pt, headsep=16pt}
 \definecolor{borderblue}{HTML}{030391}
@@ -124,8 +127,9 @@
     \includegraphics[width=10cm]{figures/BK_logo.png}
 \end{center}
 
-\textbf{\LARGE{Matrix Methods for Ranking}}\\[2pt]
-\textbf{\LARGE{(Sports and Dominance)}}\\
+{\LARGE\bfseries Matrix Methods for Ranking\par}
+\vspace{2pt}
+{\LARGE\bfseries (Sports and Dominance)\par}
 
 \vspace{2cm}
 \textbf{GROUP 16}
@@ -375,7 +379,7 @@ Figures~\ref{fig:2.4a}--\ref{fig:2.4b} confirm that both ${(1, 1)}^\top$ and ${(
 Because binary win\textendash{}loss matrices ignore scoring margins and opponent strength, we combine each team's average net score $\vec{S}$ with indirect matchup chains via the symmetric matrix $A_{\text{SEC}}^*$. Ordering the teams as $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$, let $n_i$ be the games played by team $i$ and $s_{ij}$ be the point differential between teams $i$ and $j$ (negative if $i$ lost). From Figure~\ref{fig:2.3}, the average net-score vector $\vec{S}$, with entries $S_i = \frac{1}{n_i}\sum_{j=1}^{n} s_{ij}$, is (exact rational forms for $\vec{S}$ and all generational iterates appear in Appendix~\ref{app:exact-values}):
 \vspace{-4pt}
 \begin{equation}\label{eq:2}
-    \vec{S} \approx {\left[ 16.667,\ -13.333,\ -6.000,\ 17.500,\ -3.000,\ -6.000,\ -8.500 \right]}^\top.
+    \vec{S} \approx {\left[ 16.667,\ -13.333,\ -6,\ 17.5,\ -3,\ -6,\ -8.5 \right]}^\top.
 \end{equation}
 \vspace{-4pt}%
 \noindent Capturing undirected schedule connectivity with self-links yields $A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I_7$ (Table~\ref{tab:2.1}, shaded diagonal $= I_7$).
@@ -416,17 +420,17 @@ Incorporating up to $k$ steps of indirect matchups gives $R_k = \sum_{n=0}^{k} {
     \renewcommand{\arraystretch}{1.02}
     \captionsetup{skip=2pt}
     \caption{Generational Terms and Ranking Comparison ($n = 0$ vs.\ Cumulative $k = 2$) for 2019 SEC-East}\label{tab:2.2}
-    \begin{tabular}{l rrrrrrr}
+    \begin{tabular}{l ccccccc}
         \toprule
         \rowcolor{gray!10}
-        Metric & \multicolumn{1}{c}{FL} & \multicolumn{1}{c}{TN} & \multicolumn{1}{c}{KY} & \multicolumn{1}{c}{GA} & \multicolumn{1}{c}{MIZ} & \multicolumn{1}{c}{SC} & \multicolumn{1}{c}{VAN} \\
+        \textbf{Metric} & \textbf{FL} & \textbf{TN} & \textbf{KY} & \textbf{GA} & \textbf{MIZ} & \textbf{SC} & \textbf{VAN} \\
         \midrule
-        1st Gen (${(A_{\text{SEC}}^*)}^0\vec{S}$) & $+16.667$ & $-13.333$ & $-6.000$ & $+17.500$ & $-3.000$ & $-6.000$ & $-8.500$ \\
-        2nd Gen ($A_{\text{SEC}}^*\vec{S}$)       & $-8.667$  & $+14.833$ & $+19.167$ & $-16.333$ & $-23.500$ & $+5.833$ & $+6.000$ \\
-        3rd Gen (${(A_{\text{SEC}}^*)}^2\vec{S}$) & $+31.167$ & $-4.333$  & $-23.500$ & $+29.500$ & $+7.500$  & $-8.667$ & $-33.833$ \\
+        1st Gen (${(A_{\text{SEC}}^*)}^0\vec{S}$) & $+16.667$ & $-13.333$ & $-6$ & $+17.5$ & $-3$ & $-6$ & $-8.5$ \\
+        2nd Gen ($A_{\text{SEC}}^*\vec{S}$)       & $-8.667$  & $+14.833$ & $+19.167$ & $-16.333$ & $-23.5$ & $+5.833$ & $+6$ \\
+        3rd Gen (${(A_{\text{SEC}}^*)}^2\vec{S}$) & $+31.167$ & $-4.333$  & $-23.5$ & $+29.5$ & $+7.5$  & $-8.667$ & $-33.833$ \\
         \midrule
         Rank (1st Gen, $n = 0$)                   & \#2       & \#7       & \#4       & \#1       & \#3       & \#4      & \#6 \\
-        Total $R_2$ ($k = 2$)                     & \cellcolor{blue!10}$+39.167$ & \cellcolor{blue!10}$-2.833$ & $-10.333$ & \cellcolor{blue!10}$+30.667$ & $-19.000$ & $-8.833$ & $-36.333$ \\
+        Total $R_2$ ($k = 2$)                     & \cellcolor{blue!10}$+39.167$ & \cellcolor{blue!10}$-2.833$ & $-10.333$ & \cellcolor{blue!10}$+30.667$ & $-19$ & $-8.833$ & $-36.333$ \\
         Rank (Cumulative, $k = 2$)                & \cellcolor{blue!10}\textbf{\#1} & \cellcolor{blue!10}\textbf{\#3} & \#5 & \cellcolor{blue!10}\textbf{\#2} & \#6 & \#4 & \#7 \\
         \bottomrule
     \end{tabular}
@@ -528,7 +532,7 @@ A = \begin{pmatrix}
 
     \item \textbf{Spectral Radius:} The spectral radius is the maximum modulus among all eigenvalues of $A$:
     \[
-    \rho(A) = \max_{1 \le i \le 3} |\lambda_i| = \max\left\{1,\; 1 + \sqrt{2},\; \sqrt{2} - 1\right\} = \mathbf{1 + \sqrt{2} \approx 2.414}.
+    \rho(A) = \max_{1 \le i \le 3} |\lambda_i| = \max\left\{1,\; 1 + \sqrt{2},\; \sqrt{2} - 1\right\} = \boldsymbol{1 + \sqrt{2} \approx 2.414}.
     \]
 \end{enumerate}
 
@@ -642,7 +646,7 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1, & S_{15} &= \fr
     \]
     Ordering from highest score to lowest gives the $1^{\text{st}}$--$2^{\text{nd}}$ generation ranking:
     \[
-    \mathbf{v_{12} > v_{14} > v_{10} > v_{13} > v_{15} > v_{11}}.
+    \boldsymbol{v_{12} > v_{14} > v_{10} > v_{13} > v_{15} > v_{11}}.
     \]
 
     \item \textbf{Part (c) ($1^{\text{st}}$ through $3^{\text{rd}}$ generation dominance, $k = 2$):} Summing up to $n = 2$ gives:
@@ -665,7 +669,7 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1, & S_{15} &= \fr
     \]
     Ordering from highest score to lowest gives the $1^{\text{st}}$--$3^{\text{rd}}$ generation ranking:
     \[
-    \mathbf{v_{10} > v_{12} > v_{11} > v_{14} > v_{13} > v_{15}}.
+    \boldsymbol{v_{10} > v_{12} > v_{11} > v_{14} > v_{13} > v_{15}}.
     \]
 \end{itemize}
 
@@ -677,6 +681,7 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1, & S_{15} &= \fr
 \caption{Summary of Net Scores, Generational Dominance Vectors, and Rankings for Exercise 9}\label{tab:3.1}
 \begin{tabular}{lccccc}
 \toprule
+\rowcolor{gray!10}
 \textbf{Marmot} & \textbf{Net Score $\vec{S}$ (a)} & $\sum_{n=0}^{1}{(A+I)}^n \vec{S}$ \textbf{(b)} & \textbf{Rank (b)} & $\sum_{n=0}^{2}{(A+I)}^n \vec{S}$ \textbf{(c)} & \textbf{Rank (c)} \\
 \midrule
 $v_{10}$ & $-1/3 \approx -0.333$ & $-17/39 \approx -0.436$ & \textbf{3} & $-269/273 \approx -0.985$ & \textbf{1} \\
@@ -732,17 +737,18 @@ A_{\text{SEC}}^* \vec{S} &= \frac{1}{6}{[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]}
 \centering
 \setlength{\tabcolsep}{4pt}
 \caption{Comparison of $1/N$-Weighted Rankings ($R_n$) and Equal-Weight Rankings ($E_n$) for $n = 4$ and $n = 5$}\label{tab:3.2}
-\begin{tabular}{lrcrcrcrc}
+\begin{tabular}{lcccccccc}
 \toprule
-\textbf{Team} & \multicolumn{1}{c}{\textbf{$R_4$ ($1/i$)}} & \textbf{Rank} & \multicolumn{1}{c}{\textbf{$R_5$ ($1/i$)}} & \textbf{Rank} & \multicolumn{1}{c}{\textbf{$E_4$ (Equal)}} & \textbf{Rank} & \multicolumn{1}{c}{\textbf{$E_5$ (Equal)}} & \textbf{Rank} \\
+\rowcolor{gray!10}
+\textbf{Team} & \textbf{$R_4$ ($1/i$)} & \textbf{Rank} & \textbf{$R_5$ ($1/i$)} & \textbf{Rank} & \textbf{$E_4$ (Equal)} & \textbf{Rank} & \textbf{$E_5$ (Equal)} & \textbf{Rank} \\
 \midrule
 \textbf{Florida (FL)} & $49.306$ & \textbf{1} & $72.672$ & \textbf{1} & $143.833$ & \textbf{1} & $260.667$ & \textbf{2} \\
-\textbf{Tennessee (TN)} & $23.514$ & \textbf{2} & $69.814$ & \textbf{2} & $78.000$ & \textbf{2} & $309.500$ & \textbf{1} \\
-\textbf{Georgia (GA)} & $21.722$ & \textbf{3} & $19.389$ & \textbf{5} & $67.500$ & \textbf{3} & $55.833$ & \textbf{5} \\
-\textbf{South Carolina (SC)} & $8.722$ & \textbf{4} & $50.089$ & \textbf{3} & $33.500$ & \textbf{4} & $240.333$ & \textbf{3} \\
-\textbf{Kentucky (KY)} & $4.167$ & \textbf{5} & $38.900$ & \textbf{4} & $-11.333$ & \textbf{5} & $162.333$ & \textbf{4} \\
-\textbf{Missouri (MIZ)} & $-39.167$ & \textbf{6} & $-61.200$ & \textbf{7} & $-65.167$ & \textbf{6} & $-175.333$ & \textbf{7} \\
-\textbf{Vanderbilt (VAN)} & $-42.403$ & \textbf{7} & $-43.636$ & \textbf{6} & $-129.333$ & \textbf{7} & $-135.500$ & \textbf{6} \\
+\textbf{Tennessee (TN)} & $23.514$ & \textbf{2} & $69.814$ & \textbf{2} & $78$ & \textbf{2} & $309.5$ & \textbf{1} \\
+\textbf{Georgia (GA)} & $21.722$ & \textbf{3} & $19.389$ & \textbf{5} & $67.5$ & \textbf{3} & $55.833$ & \textbf{5} \\
+\textbf{South Carolina (SC)} & $8.722$ & \textbf{4} & $50.089$ & \textbf{3} & $33.5$ & \textbf{4} & $240.333$ & \textbf{3} \\
+\textbf{Kentucky (KY)} & $4.167$ & \textbf{5} & $38.9$ & \textbf{4} & $-11.333$ & \textbf{5} & $162.333$ & \textbf{4} \\
+\textbf{Missouri (MIZ)} & $-39.167$ & \textbf{6} & $-61.2$ & \textbf{7} & $-65.167$ & \textbf{6} & $-175.333$ & \textbf{7} \\
+\textbf{Vanderbilt (VAN)} & $-42.403$ & \textbf{7} & $-43.636$ & \textbf{6} & $-129.333$ & \textbf{7} & $-135.5$ & \textbf{6} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -751,7 +757,7 @@ A_{\text{SEC}}^* \vec{S} &= \frac{1}{6}{[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]}
 \begin{itemize}
     \item \textbf{At $n = 4$:} Both weighting systems yield the exact same ranking:
     \[
-    \mathbf{FL > TN > GA > SC > KY > MIZ > VAN.}
+    \boldsymbol{\textbf{FL} > \textbf{TN} > \textbf{GA} > \textbf{SC} > \textbf{KY} > \textbf{MIZ} > \textbf{VAN}}.
     \]
     \item \textbf{At $n = 5$:} Under $1/N$ weights ($R_5$), Florida retains \textbf{\#1} ($72.672$ vs.\ Tennessee's $69.814$) because the $1/5$ factor dampens the $5$-step walk term. Under equal weights ($E_5$), the undamped ${(A_{\text{SEC}}^*)}^5 \vec{S}$ term causes Tennessee ($309.5$) to overtake Florida ($260.667$) for \textbf{\#1}, while South Carolina rises to \textbf{\#3} in both schemes due to its high graph degree.
 \end{itemize}
@@ -798,7 +804,7 @@ A_{\text{SEC}}^* \vec{S} &= \frac{1}{6}{[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]}
 
     \item \textbf{Stable Limiting Ranking:} Because all entries of $\vec{v}_1$ are distinct and strictly positive, for sufficiently large $n$ the ranking permanently locks into the order of the components of $\vec{v}_1$ (eigenvector centrality of the schedule graph, independent of the detailed entries of $\vec{S}$ whenever $c_1 > 0$):
     \[
-    \mathbf{SC > KY > GA > FL > TN > MIZ > VAN.}
+    \boldsymbol{\textbf{SC} > \textbf{KY} > \textbf{GA} > \textbf{FL} > \textbf{TN} > \textbf{MIZ} > \textbf{VAN}}.
     \]
 \end{enumerate}
 % ==================== end chapters/03-sol-to-exc.tex ====================
@@ -1007,6 +1013,7 @@ The other methods have clear weak points. \textbf{Net-Score} ($L_1 = 6$) rewards
     \centering
     \begin{tabularx}{\textwidth}{l L}
         \toprule
+        \rowcolor{gray!10}
         \textbf{Reference} & \textbf{Exact Value} \\
         \midrule
         \addlinespace
