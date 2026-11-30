@@ -1,1 +1,11 @@
-\chapter{CONCLUSION}
+\chapter{CONCLUSION}\label{chap:5}
+
+\noindent\textbf{Main Findings.} There is no single ``strongest'' team until we choose how to measure strength. Across our theory, exercises, and Python tests, the ranking changes clearly from one method to another.
+
+Among the four tested methods, the \textbf{Colley method} is the most steady and fair. Its matrix $C = 2I + L$ always has a unique solution and uses only wins, losses, and opponent strength. It puts undefeated Florida first in 2019 SEC-East ($0.753$), matches the official 2022 FIFA Group~B table 100\%, and moves the least after flipping one match ($L_1 = 4$).
+
+The other methods have clear weak points. \textbf{Net-Score} ($L_1 = 6$) rewards extra games and huge score gaps. \textbf{Eigenvector ranking} ($L_1 = 8$) values beating strong rivals, yet it puts South Carolina ($2\text{--}3$) above undefeated Florida and spreads one upset across unrelated teams. \textbf{3-Generation ranking} fails badly ($L_1 = 20$): higher matrix powers blow up schedule noise, putting last-place Vietnam second in Group~B, and Exercise~11 showed that long-term scores follow graph links instead of real results.
+
+\noindent\textbf{Limitations.} Both datasets are small (6--7 teams, 12--30 matches). Colley also ignores score margins, so a 1--0 win counts the same as a 4--0 win. None of the models includes home advantage, injuries, or match timing, and the Massey method (Section~\ref{sec:2.6}) was only studied in theory.
+
+\noindent\textbf{Future Work.} Future studies could test the Massey method and nonlinear score functions on larger leagues like the Premier League or NBA\@. Adding home advantage, recent form, or capped margins could also improve rankings and help predict future matches.

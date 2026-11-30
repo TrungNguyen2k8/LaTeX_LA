@@ -18,19 +18,19 @@ def draw_directed_graph(output_path: Path) -> None:
         "font.size": 12,
     })
 
-    # Native size 5.0 x 1.75 in -> 1:1 when included at width=0.8\linewidth
+    # Native size ~4.54 x 1.02 in -> 1:1 when included at width=0.72\linewidth
     pos = {
-        "v1": np.array([0.45, 1.50]),
-        "v4": np.array([0.45, 0.25]),
-        "v2": np.array([2.40, 0.875]),
-        "v3": np.array([4.60, 0.875]),
+        "v1": np.array([0.42, 0.94]),
+        "v4": np.array([0.42, 0.14]),
+        "v2": np.array([2.25, 0.54]),
+        "v3": np.array([4.18, 0.54]),
     }
 
     node_labels = {
-        "v1": (r"$v_1$", 0.14, 0.04, "left", "center"),
-        "v2": (r"$v_2$", 0.06, 0.13, "left", "bottom"),
-        "v3": (r"$v_3$", -0.02, -0.14, "right", "top"),
-        "v4": (r"$v_4$", 0.14, 0.12, "left", "bottom"),
+        "v1": (r"$v_1$", -0.12, 0.00, "right", "center"),
+        "v2": (r"$v_2$", 0.05, 0.11, "left", "bottom"),
+        "v3": (r"$v_3$", 0.12, 0.00, "left", "center"),
+        "v4": (r"$v_4$", -0.12, 0.00, "right", "center"),
     }
 
     edges = [
@@ -40,7 +40,7 @@ def draw_directed_graph(output_path: Path) -> None:
         ("v3", "v2"),
     ]
 
-    fig, ax = plt.subplots(figsize=(5.0, 1.75))
+    fig, ax = plt.subplots(figsize=(4.54, 1.00))
     ax.set_aspect("equal")
     ax.axis("off")
 
@@ -64,13 +64,13 @@ def draw_directed_graph(output_path: Path) -> None:
         lbl, dx, dy, ha, va = node_labels[key]
         ax.text(
             x + dx, y + dy, lbl,
-            fontsize=13.0, color="#111827", ha=ha, va=va, zorder=6,
+            fontsize=12.5, color="#111827", ha=ha, va=va, zorder=6,
         )
 
-    ax.set_xlim(0.20, 4.85)
-    ax.set_ylim(0.02, 1.72)
+    ax.set_xlim(0.06, 4.54)
+    ax.set_ylim(0.05, 1.03)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
-    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 

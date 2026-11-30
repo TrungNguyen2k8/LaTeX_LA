@@ -3,7 +3,7 @@
 \textbf{Guiding Question:} \textit{Given an incomplete set of match results, which team is genuinely the strongest, and how heavily does the final ranking depend on the mathematical method chosen?}
 
 \section{Methodology Overview}\label{sec:4.1} %4.1
-To evaluate incomplete sports tournament schedules objectively, we implement and compare four matrix-based ranking algorithms in Python (using NumPy; see Appendix~\ref{app:python-code}), summarized in Table~\ref{tab:4.1}. Each method captures a distinct notion of team strength \textendash{} ranging from raw point differentials to indirect network dominance and regularized win-loss linear systems.
+To evaluate incomplete sports tournament schedules objectively, we implement and compare four matrix-based ranking algorithms in Python (using NumPy; see Appendix~\ref{app:python-code}), summarized in Table~\ref{tab:4.1}. Each method captures a distinct notion of team strength \textendash{} ranging from raw point differentials to indirect network dominance and regularized win\textendash{}loss linear systems.
 
 \begin{table}[htbp]
     \centering
@@ -14,16 +14,18 @@ To evaluate incomplete sports tournament schedules objectively, we implement and
         \rowcolor{gray!10}
         \textbf{Method} & \textbf{Mathematical Formulation} & \textbf{Core Ranking Principle} \\
         \midrule
-        Net-Score Vector ($\vec{S}$) & $S_i = \text{Points Scored}_i - \text{Points Allowed}_i$ & Measures raw point differential; ignores opponent strength and schedule imbalance. \\
+        Net-Score Vector ($\vec{S}_{\text{tot}}$) & $S_{\text{tot},i} = \text{Points Scored}_i - \text{Points Allowed}_i$ & Measures cumulative point differential; ignores opponent strength and schedule imbalance. \\
         \addlinespace
-        3-Generation Ranking & $R = \sum_{n=0}^{3} {(A_{\text{SEC}}^*)}^n \vec{S}$,\newline where $A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I$ & Propagates net-score performance across 0 to 3 indirect steps in the match graph. \\
+        3-Generation Ranking & $R_3 = \sum_{n=0}^{3} {(A^*)}^n \vec{S}_{\text{tot}}$,\newline where $A^* = A + A^\top + I$ & Propagates net-score performance across 0 to 3 indirect steps in the match graph. \\
         \addlinespace
-        Eigenvector Ranking & $A_{ij} = \dfrac{W_{ij}}{W_{ij} + W_{ji}}$,\newline solve $A\vec{v} = \lambda_{\max}\vec{v}$ & Uses Perron\textendash{}Frobenius dominant eigenvector; rewards high score ratios against strong opponents. \\
+        Eigenvector Ranking & $A_{ij} = \dfrac{W_{ij}}{W_{ij} + W_{ji}}$ ($i \neq j$, $W_{ij} + W_{ji} > 0$; else $0$), solve $A\vec{v} = \lambda_{\max}\vec{v}$ & Uses Perron\textendash{}Frobenius dominant eigenvector; rewards high score ratios against strong opponents. \\
         \addlinespace
-        Colley Method & $C\vec{r} = \vec{b}$, where $C = 2I + L$\newline and $b_i = 1 + 0.5(w_i - l_i)$ & Laplace-regularized linear system based solely on win/loss records and strength of schedule. \\
+        Colley Method & $C\vec{r} = \vec{b}$, where $C = 2I + L$\newline and $b_i = 1 + 0.5(w_i - l_i)$ & Laplace-regularized linear system based solely on win\textendash{}loss records and strength of schedule. \\
         \bottomrule
     \end{tabularx}
 \end{table}
+
+\noindent\textit{Note on notation:} Unlike Section~\ref{sec:2.3} (per-game average $\vec{S}$ and three-term $R_2$), here we use cumulative net scores $\vec{S}_{\text{tot}}$ and the four-term sum $R_3 = \sum_{n=0}^{3} {(A^*)}^n \vec{S}_{\text{tot}}$ (Arangala's literal $\sum_{n=0}^{k}$ at $k = 3$) to test how unnormalized powers amplify schedule imbalance.
 
 \section{Reproduction of the 2019 SEC-East Case Study}\label{sec:4.2} %4.2
 We first reproduce the 2019 Southeastern Conference East (SEC-East) college football case study (see Table~\ref{tab:4.2}), which consists of 12 intra-division games played among 7 teams: Florida (FL), Georgia (GA), Kentucky (KY), Missouri (MIZ), South Carolina (SC), Tennessee (TN), and Vanderbilt (VAN). Because each team plays only 2 to 5 games against different subsets of opponents, the schedule graph is incomplete.
@@ -35,10 +37,10 @@ We first reproduce the 2019 Southeastern Conference East (SEC-East) college foot
     \caption{2019 SEC-East Football Scores}\label{tab:4.2}
     \begin{tabular}{c c c}
         \toprule
-        FL~(29)~-~KY~(21) & FL~(34)~-~TN~(3)   & FL~(38)~-~SC~(27)   \\
-        TN~(14)~-~GA~(43) & TN~(41)~-~SC~(21)  & KY~(7)~-~SC~(24)    \\
-        KY~(0)~-~GA~(21)  & KY~(29)~-~MIZ~(7)  & GA~(30)~-~VAN~(6)   \\
-        GA~(17)~-~SC~(21) & MIZ~(34)~-~SC~(14) & MIZ~(14)~-~VAN~(21) \\
+        FL~(29)~--~KY~(21) & FL~(34)~--~TN~(3)   & FL~(38)~--~SC~(27)   \\
+        TN~(14)~--~GA~(43) & TN~(41)~--~SC~(21)  & KY~(7)~--~SC~(24)    \\
+        KY~(0)~--~GA~(21)  & KY~(29)~--~MIZ~(7)  & GA~(30)~--~VAN~(6)   \\
+        GA~(17)~--~SC~(21) & MIZ~(34)~--~SC~(14) & MIZ~(14)~--~VAN~(21) \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -73,11 +75,11 @@ Table~\ref{tab:4.3} presents the computed scores and corresponding ordinal ranks
 \end{figure}
 
 \subsection{Analytical Discussion} %4.2.2
-\textbf{Exact Textbook Verification:} The computational output reproduces the textbook benchmarks accurately. The normalized Eigenvector values $\{0.436, 0.514, 0.148, 0.293, 0.515, 0.307, 0.282\}$ and the Colley rating vector $\vec{r} = \{0.753, 0.627, 0.497, 0.464, 0.438, 0.363, 0.359\}$ match the textbook results to three decimal places (with minor rounding differences of at most $0.002$ due to floating-point precision).
+\textbf{Exact Textbook Verification:} The computational output reproduces the textbook benchmarks accurately. Ordered by Colley rank as $(\text{FL}, \text{GA}, \text{VAN}, \text{TN}, \text{SC}, \text{KY}, \text{MIZ})$, the normalized Eigenvector values $(0.436,\allowbreak 0.514,\allowbreak 0.148,\allowbreak 0.293,\allowbreak 0.515,\allowbreak 0.307,\allowbreak 0.282)$ and Colley rating vector $\vec{r} = (0.753,\allowbreak 0.627,\allowbreak 0.497,\allowbreak 0.464,\allowbreak 0.438,\allowbreak 0.363,\allowbreak 0.359)$\footnote{In Arangala~\cite{arangala2023linear} (Sec.~1.4, p.~29), the Colley matrix $C$ and right-hand side $\vec{b}$ are ordered as $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$, yet the printed vector $r = \{0.753, 0.627, 0.497, 0.464, 0.438, 0.363, 0.359\}$ is inadvertently listed in descending rank order rather than the matrix's row order (so $Cr \neq b$ as written). The true solution corresponding to the rows of $C$ and $\vec{b}$ is $\vec{r} \approx {(0.753, 0.464, 0.363, 0.627, 0.359, 0.438, 0.497)}^\top$.} match the textbook results to three decimal places (with minor rounding differences of at most $0.002$ relative to the textbook's rounded values).
 
-\textbf{Colley vs.\ Eigenvector Divergence:} As illustrated in Figure~\ref{fig:4.1}, the Colley method demonstrates intuitive stability by ranking Florida (FL, 3--0) first at $0.753$ and Georgia (GA, 3--1) second at $0.627$, faithfully reflecting their dominant win/loss records. Conversely, the Eigenvector method places South Carolina (SC, $0.515$) and Georgia (GA, $0.514$) ahead of undefeated Florida ($0.436$). This occurs because the Eigenvector model weights relative score ratios in direct matchups \textendash{} and SC defeated GA (21--17) while scoring competitively against FL (27--38), causing disproportionate credit to flow toward SC\@.
+\textbf{Colley vs.\ Eigenvector Divergence:} As illustrated in Figure~\ref{fig:4.1}, the Colley method demonstrates intuitive stability by ranking Florida (FL, 3--0) first at $0.753$ and Georgia (GA, 3--1) second at $0.627$, faithfully reflecting their dominant win\textendash{}loss records. Conversely, the Eigenvector method places South Carolina (SC, $0.515$) and Georgia (GA, $0.514$) ahead of undefeated Florida ($0.436$). This occurs because the Eigenvector model weights relative score ratios in direct matchups \textendash{} and SC defeated GA (21--17) while scoring competitively against FL (27--38), causing disproportionate credit to flow toward SC\@.
 
-\textbf{Limitations of Net-Score and 3-Generation:} Raw Net-Score places GA (\#1, $+70$) above undefeated FL (\#2, $+50$) simply because GA played one extra game and ran up a large margin against TN (43--14). Meanwhile, 3-Generation ranking produces an unintuitive ordering that puts TN (1--2, Net-Score $-40$) at \#1 ($+140$) and undefeated FL at \#6 ($+16$), demonstrating that unweighted multi-step propagation over an irregular graph amplifies schedule artifacts rather than true team quality.
+\textbf{Limitations of Net-Score and 3-Generation:} Raw Net-Score places GA (\#1, $+70$) well above undefeated FL (\#2, $+50$) because GA played one extra game and posted three lopsided wins (including 43--14 over TN and 30--6 over VAN). Meanwhile, 3-Generation ranking produces an unintuitive ordering that puts TN (1--2, Net-Score $-40$) at \#1 ($+140$) and undefeated FL at \#6 ($+16$), demonstrating that unweighted multi-step propagation over an irregular graph amplifies schedule artifacts rather than true team quality.
 
 \section{Extension: 2022 FIFA World Cup AFC Qualifiers (Group B)}\label{sec:4.3} %4.3
 To test how these matrix methods behave on a real-world international football dataset, we apply all four algorithms to Group~B of the 2022 FIFA World Cup AFC Third Round Qualifiers. The dataset comprises 6 national teams \textendash{} Saudi Arabia (KSA), Japan (JPN), Australia (AUS), Oman (OMA), China (CHN), and Vietnam (VIE) \textendash{} playing a complete double round-robin schedule of 30 matches (10 matches per team). In football, draws are handled in the Colley system by awarding $0.5$ wins and $0.5$ losses to each side.
@@ -112,11 +114,11 @@ To test how these matrix methods behave on a real-world international football d
 \subsection{Discrepancies and Mathematical Explanation} %4.3.2
 \textbf{Colley Aligns Exactly with Official FIFA Standings:} As shown in Table~\ref{tab:4.4} and Figure~\ref{fig:4.2}, the Colley method ranks Saudi Arabia (KSA) first at $0.714$, closely followed by Japan (JPN) at $0.679$, Australia (AUS) at $0.536$, Oman (OMA) at $0.500$, China (CHN) at $0.321$, and Vietnam (VIE) at $0.250$. This matches the official FIFA group table 100\% from 1st to 6th place because every team played the exact same balanced schedule and Colley prioritizes cumulative win/draw/loss outcomes.
 
-\textbf{Why Eigenvector and Net-Score Favor Japan over Saudi Arabia:} Both the Eigenvector method (JPN $0.567$ vs.\ KSA $0.564$) and Net-Score (JPN $+8$ vs.\ KSA $+6$) rank Japan ahead of Saudi Arabia. Japan maintained superior goal-scoring efficiency and tighter defensive control across matches (higher goal-for to goal-against ratios, which directly drive the Eigenvector matrix entries $W_{ij} / (W_{ij} + W_{ji})$), whereas KSA secured narrower 1--0 victories while accumulating fewer defeats overall (the core metric rewarded by Colley and FIFA points).
+\textbf{Why Eigenvector and Net-Score Favor Japan over Saudi Arabia:} Both the Eigenvector method (JPN $0.567$ vs.\ KSA $0.564$) and Net-Score (JPN $+8$ vs.\ KSA $+6$) rank Japan ahead of Saudi Arabia. Both teams scored 12 goals, but Japan conceded fewer (4 vs.\ 6), yielding higher goal-share ratios $W_{ij}/(W_{ij} + W_{ji})$ across matchups. By contrast, Saudi Arabia secured five narrow 1--0 wins and lost only once (compared to Japan's two defeats), which Colley and FIFA points reward more directly.
 
 \textbf{Middle-Table Swap (AUS vs.\ OMA):} Eigenvector slightly favors Oman (\#3, $0.359$) over Australia (\#4, $0.351$) even though Australia had a much better goal difference ($+6$ vs.\ $+1$). This occurs because Oman defeated group powerhouse Japan (1--0) and drew with Australia (2--2), earning high weighted score-ratio credit against top-ranked opponents.
 
-\textbf{Severe Instability of the 3-Generation Method:} The 3-Generation method ranks Vietnam (VIE) second overall ($+38$) despite Vietnam finishing last in official points (4~pts) and having the worst Net-Score ($-11$). Because $A_{\text{SEC}}^*$ sums undirected adjacency matrices across 3 powers without normalizing by degree or sign, indirect paths through strong opponents distort the vector sum and produce mathematically meaningless rankings.
+\textbf{Severe Instability of the 3-Generation Method:} The 3-Generation method ranks Vietnam (VIE) second overall ($+38$) despite Vietnam finishing last in official points (4~pts) and having the worst Net-Score ($-11$). Because $A^* = A + A^\top + I$ counts decisive matches (excluding draws) and the sum $\sum_{n=0}^{3} {(A^*)}^n \vec{S}_{\text{tot}}$ raises $A^*$ to high powers without degree normalization, teams with fewer draws (such as Vietnam, with only one draw) carry larger row weights and absorb distorted positive feedback from stronger opponents.
 
 \section{Sensitivity Analysis: Single-Match Perturbation}\label{sec:4.4} %4.4
 A reliable ranking algorithm should respond proportionally to a single surprising result without causing chaotic rank inversions among unrelated teams. To evaluate robustness, we return to the 2019 SEC-East dataset and perturb exactly one game: we reverse the outcome of Georgia vs.\ Vanderbilt from GA 30--6 VAN to an upset victory of VAN 30--6 GA\@. We then recompute all four rankings and measure the total absolute rank shift ($L_1$ norm: $\sum_{i=1}^{7} \lvert \text{Rank}_{\text{Original},i} - \text{Rank}_{\text{Modified},i} \rvert$ across all 7 teams).
@@ -160,6 +162,6 @@ A reliable ranking algorithm should respond proportionally to a single surprisin
 
 \textbf{Net-Score Method ($L_1$ Shift $= 6$ \textendash{} Moderate Sensitivity):} Reversing a 24-point margin swings VAN by $+48$ points (jumping from \#4 to \#2) and GA by $-48$ points (falling from \#1 to \#3), showing how vulnerable raw point differential is to blowout margins.
 
-\textbf{Colley Method ($L_1$ Shift $= 4$ \textendash{} Best Noise Handling):} Colley exhibits the lowest total rank volatility. VAN logically rises from \#3 to \#2 ($0.719$) and GA drops from \#2 to \#3 ($0.482$), while Florida's \#1 position ($0.734$), Tennessee (\#4), and South Carolina (\#5) remain completely intact. Because Colley's matrix $C = 2I + L$ is strictly diagonally dominant and depends only on binary win/loss outcomes (ignoring margin of victory), it acts as a natural mathematical damper against outlier blowouts.
+\textbf{Colley Method ($L_1$ Shift $= 4$ \textendash{} Best Noise Handling):} Colley exhibits the lowest total rank volatility. VAN logically rises from \#3 to \#2 ($0.719$) and GA drops from \#2 to \#3 ($0.482$), while Florida's \#1 position ($0.734$), Tennessee (\#4), and South Carolina (\#5) remain completely intact. Because Colley's matrix $C = 2I + L$ is strictly diagonally dominant and depends only on binary win\textendash{}loss outcomes (ignoring margin of victory), it acts as a natural mathematical damper against outlier blowouts.
 
 \textbf{Key Conclusion:} Across all three investigations, the Colley method proves to be the most robust, interpretable, and perturbation-resistant ranking algorithm. Its Laplace regularization prevents single-game blowouts from destabilizing unrelated teams, whereas 3-Generation ranking is highly unstable and Eigenvector ranking is sensitive to localized score-ratio anomalies.
