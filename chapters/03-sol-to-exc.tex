@@ -45,7 +45,7 @@ A = \begin{pmatrix}
     \caption{Weighted Directed Dominance Graph for Six Marmots (Exercise 9)}\label{fig:3.1}
 \end{figure}
 
-\subsection{Directed Adjacency Matrix \texorpdfstring{$A$}{A} for \texorpdfstring{Figure~\ref{fig:3.1}}{Figure 3.1}}
+\subsection{Directed Adjacency Matrix \texorpdfstring{$A$}{A}}
 
 \noindent Ordering the six marmots as $(v_{10}, v_{11}, v_{12}, v_{13}, v_{14}, v_{15})$, the nine directed dominance interactions $(v_i \to v_j)$ and their weights $w_{ij}$ in Figure~\ref{fig:3.1} are:
 
@@ -77,7 +77,7 @@ A = \begin{pmatrix}
 \end{pmatrix}.
 \]
 
-\subsection{Part (a): Net Score Vector \texorpdfstring{$\vec{S}$}{S}}
+\subsection{Part (a): Net-Score Vector \texorpdfstring{$\vec{S}$}{S}}
 
 \noindent For each marmot $i$, let $n_i$ denote the total number of interactions involving marmot $i$, and let $s_{ij} = +w_{ij}$ if $i$ dominates $j$ while $s_{ij} = -w_{ji}$ if $j$ dominates $i$. Computing $S_i = \frac{1}{n_i} \sum_j s_{ij}$ for each marmot:
 \begin{align*}
@@ -174,7 +174,7 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1, & S_{15} &= \fr
     \]
 \end{itemize}
 
-\noindent Table~\ref{tab:3.1} consolidates the net scores, generational dominance vectors, and resulting rankings across Parts~(a)--(c), highlighting how $v_{10}$ overtakes $v_{12}$ for first place once 3rd-generation dominance is incorporated.
+\noindent Table~\ref{tab:3.1} consolidates the net scores, generational dominance vectors, and resulting rankings across Parts~(a)~\textendash{}~(c), highlighting how $v_{10}$ overtakes $v_{12}$ for first place once 3rd-generation dominance is incorporated.
 
 \begin{table}[htbp]
 \centering
@@ -196,11 +196,11 @@ $v_{15}$ & $-19/39 \approx -0.487$ & $-77/39 \approx -1.974$ & \textbf{5} & $-58
 
 \section{Exercise 11: Weighted Sports Ranking and Asymptotic Stability}
 
-\subsection{Model Setup and Exact Iterates \texorpdfstring{$A_{SEC*}^i \vec{S}$}{A\_SEC*\textasciicircum{}i S}}
+\subsection{Model Setup and Exact Iterates \texorpdfstring{${(A_{\text{SEC}}^*)}^i \vec{S}$}{(A\_SEC*)\textasciicircum{}i S}}
 
-\noindent Using the SEC East team ordering $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$ from Section 1.4, the symmetric game-played matrix $A_{SEC*} = A_{SEC} + A_{SEC}^T + I$ (cf.\ Table~\ref{tab:2.1}) has entry ${(A_{SEC*})}_{ij} = 1$ if $i = j$ or if teams $i$ and $j$ played each other (and $0$ otherwise):
+\noindent Using the SEC East team ordering $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$ from Section 1.4, the symmetric game-played matrix $A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I$ (cf.\ Table~\ref{tab:2.1}) has entry ${(A_{\text{SEC}}^*)}_{ij} = 1$ if $i = j$ or if teams $i$ and $j$ played each other (and $0$ otherwise):
 \[
-A_{SEC*} = \begin{pmatrix}
+A_{\text{SEC}}^* = \begin{pmatrix}
 1 & 1 & 1 & 0 & 0 & 1 & 0 \\
 1 & 1 & 0 & 1 & 0 & 1 & 0 \\
 1 & 0 & 1 & 1 & 1 & 1 & 0 \\
@@ -219,19 +219,19 @@ A_{SEC*} = \begin{pmatrix}
 \end{pmatrix}.
 \]
 
-\noindent Computing the exact vectors $A_{SEC*}^i \vec{S}$ for $i = 0, 1, 2, 3, 4, 5$ (factored with common denominator $6$):
+\noindent Computing the exact vectors ${(A_{\text{SEC}}^*)}^i \vec{S}$ for $i = 0, 1, 2, 3, 4, 5$ (factored with common denominator $6$):
 \begin{align*}
 \vec{S} &= \frac{1}{6}{[100,\ -80,\ -36,\ 105,\ -18,\ -36,\ -51]}^T, \\
-A_{SEC*} \vec{S} &= \frac{1}{6}{[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]}^T, \\
-A_{SEC*}^2 \vec{S} &= \frac{1}{6}{[187,\ -26,\ -141,\ 177,\ 45,\ -52,\ -203]}^T, \\
-A_{SEC*}^3 \vec{S} &= \frac{1}{6}{[-32,\ 286,\ 216,\ -245,\ -351,\ 190,\ 19]}^T, \\
-A_{SEC*}^4 \vec{S} &= \frac{1}{6}{[660,\ 199,\ -222,\ 466,\ 74,\ 64,\ -577]}^T, \\
-A_{SEC*}^5 \vec{S} &= \frac{1}{6}{[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]}^T.
+A_{\text{SEC}}^* \vec{S} &= \frac{1}{6}{[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]}^T, \\
+{(A_{\text{SEC}}^*)}^2 \vec{S} &= \frac{1}{6}{[187,\ -26,\ -141,\ 177,\ 45,\ -52,\ -203]}^T, \\
+{(A_{\text{SEC}}^*)}^3 \vec{S} &= \frac{1}{6}{[-32,\ 286,\ 216,\ -245,\ -351,\ 190,\ 19]}^T, \\
+{(A_{\text{SEC}}^*)}^4 \vec{S} &= \frac{1}{6}{[660,\ 199,\ -222,\ 466,\ 74,\ 64,\ -577]}^T, \\
+{(A_{\text{SEC}}^*)}^5 \vec{S} &= \frac{1}{6}{[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]}^T.
 \end{align*}
 
-\subsection{Rankings for \texorpdfstring{$n = 4$}{n = 4} and \texorpdfstring{$n = 5$}{n = 5} and Comparison with Equal Weights}
+\subsection{Rankings for \texorpdfstring{$n = 4, 5$}{n = 4, 5} and Comparison with Equal Weights}
 
-\noindent We evaluate the $1/N$-weighted ranking vector $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} A_{SEC*}^i \vec{S}$ and compare it directly against the equal-weight ranking vector $E_n = \sum_{i=0}^{n} A_{SEC*}^i \vec{S}$ for $n = 4$ and $n = 5$, as presented in Table~\ref{tab:3.2}.
+\noindent We evaluate the $1/N$-weighted ranking vector $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} {(A_{\text{SEC}}^*)}^i \vec{S}$ and compare it directly against the equal-weight ranking vector $E_n = \sum_{i=0}^{n} {(A_{\text{SEC}}^*)}^i \vec{S}$ for $n = 4$ and $n = 5$, as presented in Table~\ref{tab:3.2}.
 
 \begin{table}[htbp]
 \centering
@@ -258,18 +258,18 @@ A_{SEC*}^5 \vec{S} &= \frac{1}{6}{[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]}
     \[
     \mathbf{FL > TN > GA > SC > KY > MIZ > VAN.}
     \]
-    \item \textbf{At $n = 5$:} Under $1/N$ weights ($R_5$), Florida retains \textbf{\#1} ($72.672$ vs.\ Tennessee's $69.814$) because the $1/5$ factor dampens the $5$-step walk term. Under equal weights ($E_5$), the undamped $A_{SEC*}^5 \vec{S}$ term causes Tennessee ($309.5$) to overtake Florida ($260.667$) for \textbf{\#1}, while South Carolina rises to \textbf{\#3} in both schemes due to its high graph degree.
+    \item \textbf{At $n = 5$:} Under $1/N$ weights ($R_5$), Florida retains \textbf{\#1} ($72.672$ vs.\ Tennessee's $69.814$) because the $1/5$ factor dampens the $5$-step walk term. Under equal weights ($E_5$), the undamped ${(A_{\text{SEC}}^*)}^5 \vec{S}$ term causes Tennessee ($309.5$) to overtake Florida ($260.667$) for \textbf{\#1}, while South Carolina rises to \textbf{\#3} in both schemes due to its high graph degree.
 \end{itemize}
 
 \subsection{Asymptotic Stability as \texorpdfstring{$n$}{n} Grows (Spectral Radius Analysis)}
 
 \noindent\textbf{Conclusion: Yes, the relative ranking stabilizes as $n \to \infty$}, even though the raw score magnitudes diverge to infinity.
 
-\noindent\textbf{Explanation using $\rho(A_{SEC*})$:}
+\noindent\textbf{Explanation using $\rho(A_{\text{SEC}}^*)$:}
 \begin{enumerate}
-    \item \textbf{Spectral Radius of $A_{SEC*}$:} Because $A_{SEC*}$ is a real, symmetric, irreducible, non-negative matrix (in fact, $A_{SEC*}^3 > 0$ entrywise, so $A_{SEC*}$ is primitive), the Perron\textendash{}Frobenius Theorem guarantees a unique positive dominant eigenvalue (spectral radius) $\lambda_1 = \rho(A_{SEC*})$ that strictly exceeds the modulus of every other eigenvalue:
+    \item \textbf{Spectral Radius of $A_{\text{SEC}}^*$:} Because $A_{\text{SEC}}^*$ is a real, symmetric, irreducible, non-negative matrix (in fact, ${(A_{\text{SEC}}^*)}^3 > 0$ entrywise, so $A_{\text{SEC}}^*$ is primitive), the Perron\textendash{}Frobenius Theorem guarantees a unique positive dominant eigenvalue (spectral radius) $\lambda_1 = \rho(A_{\text{SEC}}^*)$ that strictly exceeds the modulus of every other eigenvalue:
     \[
-    \rho(A_{SEC*}) = \lambda_1 \approx 4.649 > 1, \qquad |\lambda_k| < \lambda_1 \quad (k = 2, \dots, 7).
+    \rho(A_{\text{SEC}}^*) = \lambda_1 \approx 4.649 > 1, \qquad |\lambda_k| < \lambda_1 \quad (k = 2, \dots, 7).
     \]
     Associated with $\lambda_1$ is a unique positive unit Perron eigenvector $\vec{v}_1 > \vec{0}$:
     \[
@@ -292,11 +292,11 @@ A_{SEC*}^5 \vec{S} &= \frac{1}{6}{[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]}
     \end{matrix}.
     \]
 
-    \item \textbf{Eigenbasis Decomposition and Convergence in Direction:} Expanding $\vec{S}$ in an orthonormal eigenbasis $\{\vec{v}_1, \dots, \vec{v}_7\}$ of the symmetric matrix $A_{SEC*}$ gives:
+    \item \textbf{Eigenbasis Decomposition and Convergence in Direction:} Expanding $\vec{S}$ in an orthonormal eigenbasis $\{\vec{v}_1, \dots, \vec{v}_7\}$ of the symmetric matrix $A_{\text{SEC}}^*$ gives:
     \[
-    A_{SEC*}^i \vec{S} = c_1 \lambda_1^i \vec{v}_1 + \sum_{k=2}^{7} c_k \lambda_k^i \vec{v}_k, \qquad c_1 = \vec{v}_1^T \vec{S} > 0.
+    {(A_{\text{SEC}}^*)}^i \vec{S} = c_1 \lambda_1^i \vec{v}_1 + \sum_{k=2}^{7} c_k \lambda_k^i \vec{v}_k, \qquad c_1 = \vec{v}_1^T \vec{S} > 0.
     \]
-    Since $\rho(A_{SEC*}) \approx 4.649 > 1$, the term $\frac{1}{n}\lambda_1^n$ grows exponentially faster than all subdominant terms $\frac{1}{n}|\lambda_k|^n$. Consequently, both $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} A_{SEC*}^i \vec{S}$ and $E_n = \sum_{i=0}^{n} A_{SEC*}^i \vec{S}$ converge in normalized direction to $\vec{v}_1$:
+    Since $\rho(A_{\text{SEC}}^*) \approx 4.649 > 1$, the term $\frac{1}{n}\lambda_1^n$ grows exponentially faster than all subdominant terms $\frac{1}{n}|\lambda_k|^n$. Consequently, both $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} {(A_{\text{SEC}}^*)}^i \vec{S}$ and $E_n = \sum_{i=0}^{n} {(A_{\text{SEC}}^*)}^i \vec{S}$ converge in normalized direction to $\vec{v}_1$:
     \[
     \lim_{n \to \infty} \frac{R_n}{\|R_n\|_2} = \lim_{n \to \infty} \frac{E_n}{\|E_n\|_2} = \vec{v}_1.
     \]

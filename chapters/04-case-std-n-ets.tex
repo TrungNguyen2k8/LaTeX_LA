@@ -3,7 +3,7 @@
 \textbf{Guiding Question:} \textit{Given an incomplete set of match results, which team is genuinely the strongest, and how heavily does the final ranking depend on the mathematical method chosen?}
 
 \section{Methodology Overview}\label{sec:4.1} %4.1
-To evaluate incomplete sports tournament schedules objectively, we implement and compare four matrix-based ranking algorithms in Python (using NumPy and Matplotlib; see Appendix~\ref{app:python-code}), summarized in Table~\ref{tab:4.1}. Each method captures a distinct notion of team strength \textendash{} ranging from raw point differentials to indirect network dominance and regularized win-loss linear systems.
+To evaluate incomplete sports tournament schedules objectively, we implement and compare four matrix-based ranking algorithms in Python (using NumPy; see Appendix~\ref{app:python-code}), summarized in Table~\ref{tab:4.1}. Each method captures a distinct notion of team strength \textendash{} ranging from raw point differentials to indirect network dominance and regularized win-loss linear systems.
 
 \begin{table}[htbp]
     \centering
@@ -25,7 +25,7 @@ To evaluate incomplete sports tournament schedules objectively, we implement and
     \end{tabularx}
 \end{table}
 
-\section{Reproducing the 2019 SEC-East Case Study}\label{sec:4.2} %4.2
+\section{Reproduction of the 2019 SEC-East Case Study}\label{sec:4.2} %4.2
 We first reproduce the 2019 Southeastern Conference East (SEC-East) college football case study (see Table~\ref{tab:4.2}), which consists of 12 intra-division games played among 7 teams: Florida (FL), Georgia (GA), Kentucky (KY), Missouri (MIZ), South Carolina (SC), Tennessee (TN), and Vanderbilt (VAN). Because each team plays only 2 to 5 games against different subsets of opponents, the schedule graph is incomplete.
 
 \begin{table}[H]
@@ -75,12 +75,12 @@ Table~\ref{tab:4.3} presents the computed scores and corresponding ordinal ranks
 \subsection{Analytical Discussion} %4.2.2
 \textbf{Exact Textbook Verification:} The computational output reproduces the textbook benchmarks accurately. The normalized Eigenvector values $\{0.436, 0.514, 0.148, 0.293, 0.515, 0.307, 0.282\}$ and the Colley rating vector $\vec{r} = \{0.753, 0.627, 0.497, 0.464, 0.438, 0.363, 0.359\}$ match the textbook results to three decimal places (with minor rounding differences of at most $0.002$ due to floating-point precision).
 
-\textbf{Colley vs.\ Eigenvector Divergence:} As illustrated in Figure~\ref{fig:4.1}, the Colley method demonstrates intuitive stability by ranking Florida (FL, 3--0) first at $0.753$ and Georgia (GA, 3--1) second at $0.627$, faithfully reflecting their dominant win/loss records. Conversely, the Eigenvector method places South Carolina (SC, $0.515$) and Georgia (GA, $0.514$) ahead of undefeated Florida ($0.436$). This occurs because the Eigenvector model weights relative score ratios in direct matchups---and SC defeated GA (21--17) while scoring competitively against FL (27--38), causing disproportionate credit to flow toward SC\@.
+\textbf{Colley vs.\ Eigenvector Divergence:} As illustrated in Figure~\ref{fig:4.1}, the Colley method demonstrates intuitive stability by ranking Florida (FL, 3--0) first at $0.753$ and Georgia (GA, 3--1) second at $0.627$, faithfully reflecting their dominant win/loss records. Conversely, the Eigenvector method places South Carolina (SC, $0.515$) and Georgia (GA, $0.514$) ahead of undefeated Florida ($0.436$). This occurs because the Eigenvector model weights relative score ratios in direct matchups \textendash{} and SC defeated GA (21--17) while scoring competitively against FL (27--38), causing disproportionate credit to flow toward SC\@.
 
 \textbf{Limitations of Net-Score and 3-Generation:} Raw Net-Score places GA (\#1, $+70$) above undefeated FL (\#2, $+50$) simply because GA played one extra game and ran up a large margin against TN (43--14). Meanwhile, 3-Generation ranking produces an unintuitive ordering that puts TN (1--2, Net-Score $-40$) at \#1 ($+140$) and undefeated FL at \#6 ($+16$), demonstrating that unweighted multi-step propagation over an irregular graph amplifies schedule artifacts rather than true team quality.
 
-\section{Extension \textendash{} 2022 FIFA World Cup AFC Qualifiers (Group B)}\label{sec:4.3} %4.3
-To test how these matrix methods behave on a real-world international football dataset, we apply all four algorithms to Group~B of the 2022 FIFA World Cup AFC Third Round Qualifiers. The dataset comprises 6 national teams---Saudi Arabia (KSA), Japan (JPN), Australia (AUS), Oman (OMA), China (CHN), and Vietnam (VIE)---playing a complete double round-robin schedule of 30 matches (10 matches per team). In football, draws are handled in the Colley system by awarding $0.5$ wins and $0.5$ losses to each side.
+\section{Extension: 2022 FIFA World Cup AFC Qualifiers (Group B)}\label{sec:4.3} %4.3
+To test how these matrix methods behave on a real-world international football dataset, we apply all four algorithms to Group~B of the 2022 FIFA World Cup AFC Third Round Qualifiers. The dataset comprises 6 national teams \textendash{} Saudi Arabia (KSA), Japan (JPN), Australia (AUS), Oman (OMA), China (CHN), and Vietnam (VIE) \textendash{} playing a complete double round-robin schedule of 30 matches (10 matches per team). In football, draws are handled in the Colley system by awarding $0.5$ wins and $0.5$ losses to each side.
 
 \subsection{Side-by-Side Ranking Comparison} %4.3.1
 \begin{table}[htbp]
@@ -118,7 +118,7 @@ To test how these matrix methods behave on a real-world international football d
 
 \textbf{Severe Instability of the 3-Generation Method:} The 3-Generation method ranks Vietnam (VIE) second overall ($+38$) despite Vietnam finishing last in official points (4~pts) and having the worst Net-Score ($-11$). Because $A_{\text{SEC}}^*$ sums undirected adjacency matrices across 3 powers without normalizing by degree or sign, indirect paths through strong opponents distort the vector sum and produce mathematically meaningless rankings.
 
-\section{Sensitivity Analysis (Single-Match Perturbation)}\label{sec:4.4} %4.4
+\section{Sensitivity Analysis: Single-Match Perturbation}\label{sec:4.4} %4.4
 A reliable ranking algorithm should respond proportionally to a single surprising result without causing chaotic rank inversions among unrelated teams. To evaluate robustness, we return to the 2019 SEC-East dataset and perturb exactly one game: we reverse the outcome of Georgia vs.\ Vanderbilt from GA 30--6 VAN to an upset victory of VAN 30--6 GA\@. We then recompute all four rankings and measure the total absolute rank shift ($L_1$ norm: $\sum_{i=1}^{7} \lvert \text{Rank}_{\text{Original},i} - \text{Rank}_{\text{Modified},i} \rvert$ across all 7 teams).
 
 \subsection{Before vs.\ After Perturbation Comparison} %4.4.1
