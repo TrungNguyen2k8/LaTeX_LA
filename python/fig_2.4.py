@@ -16,17 +16,17 @@ def draw_single_vector_action(
     v_dashed: tuple[float, float],
     dashed_start: tuple[float, float],
 ) -> None:
-    """Plot a single vector-scaling diagram at ~1:1 scale for 0.31\\linewidth."""
+    """Plot a single vector-scaling diagram at ~1:1 scale for 0.265\\linewidth."""
     plt.rcParams.update({
-        "font.size": 11.2,
+        "font.size": 10.5,
         "font.family": "serif",
         "font.serif": ["STIXGeneral", "Times New Roman", "DejaVu Serif"],
         "mathtext.fontset": "stix",
         "axes.linewidth": 0.85,
     })
 
-    # Native width ~1.95 in -> ~1:1 when included inside a 0.31\linewidth subfigure
-    fig, ax = plt.subplots(figsize=(1.95, 1.95))
+    # Native width ~1.67 in -> ~1:1 when included inside a 0.265\linewidth subfigure
+    fig, ax = plt.subplots(figsize=(1.66, 1.66))
 
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
@@ -39,27 +39,27 @@ def draw_single_vector_action(
     ax.yaxis.set_minor_locator(MultipleLocator(0.5))
     ax.set_xticks([2, 4, 6, 8, 10])
     ax.set_yticks([2, 4, 6, 8, 10])
-    ax.text(-0.22, -0.22, "0", ha="right", va="top", fontsize=11.2)
-    ax.tick_params(which="major", direction="in", length=4, labelsize=11.2)
-    ax.tick_params(which="minor", direction="in", length=2)
+    ax.text(-0.24, -0.24, "0", ha="right", va="top", fontsize=10.5)
+    ax.tick_params(which="major", direction="in", length=3.5, labelsize=10.5)
+    ax.tick_params(which="minor", direction="in", length=1.8)
 
     ax.annotate(
         "", xy=v_solid, xytext=(0, 0),
         arrowprops=dict(
-            arrowstyle="-|>,head_length=0.55,head_width=0.22",
-            color="black", lw=1.05, shrinkA=0, shrinkB=0,
+            arrowstyle="-|>,head_length=0.52,head_width=0.21",
+            color="black", lw=1.0, shrinkA=0, shrinkB=0,
         ),
     )
     ax.annotate(
         "", xy=v_dashed, xytext=dashed_start,
         arrowprops=dict(
-            arrowstyle="-|>,head_length=0.55,head_width=0.22",
-            color="black", lw=1.05, linestyle=(0, (4, 3)),
+            arrowstyle="-|>,head_length=0.52,head_width=0.21",
+            color="black", lw=1.0, linestyle=(0, (4, 3)),
             shrinkA=0, shrinkB=0,
         ),
     )
 
-    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 

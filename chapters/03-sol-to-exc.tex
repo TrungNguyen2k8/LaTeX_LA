@@ -1,4 +1,4 @@
-\chapter{SOLUTIONS TO EXERCISES}
+\chapter{SOLUTIONS TO EXERCISES}\label{chap:3}
 
 \section{Exercise 2: Spectral Radius of a \texorpdfstring{$3 \times 3$}{3-by-3} Matrix}
 
@@ -41,7 +41,7 @@ A = \begin{pmatrix}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\linewidth]{figures/fig_3.1.pdf}
+    \includegraphics[width=0.83\linewidth]{figures/fig_3.1.pdf}
     \caption{Weighted Directed Dominance Graph for Six Marmots (Exercise 9)}\label{fig:3.1}
 \end{figure}
 
@@ -79,14 +79,14 @@ A = \begin{pmatrix}
 
 \subsection{Part (a): Net-Score Vector \texorpdfstring{$\vec{S}$}{S}}
 
-\noindent For each marmot $i$, let $n_i$ denote the total number of interactions involving marmot $i$, and let $s_{ij} = +w_{ij}$ if $i$ dominates $j$ while $s_{ij} = -w_{ji}$ if $j$ dominates $i$. Computing $S_i = \frac{1}{n_i} \sum_j s_{ij}$ for each marmot:
+\noindent For each marmot $i$, let $n_i$ denote the total number of interactions (sum of incident edge weights) involving marmot $i$, and let $s_{ij} = +w_{ij}$ if $i$ dominates $j$ while $s_{ij} = -w_{ji}$ if $j$ dominates $i$.\footnote{In Arangala~\cite{arangala2023linear} (Exercise~9(a), p.~40), the score vector formula is printed as $\vec{S} = s_{ij}/n_i$, omitting both the component subscript $i$ and the summation $\sum_j$ over interacting marmots. The problem also misreferences ``Section~1.6'' (the Exercises section itself) instead of Section~1.4 \textendash{} a broken cross-reference that recurs on pp.~11, 33, 40, and 41.} Computing $S_i = \frac{1}{n_i} \sum_j s_{ij}$ for each marmot:
 \begin{align*}
 S_{10} &= \frac{3 - 6}{3 + 6} = \frac{-3}{9} = -\frac{1}{3} \approx -0.333, & S_{13} &= \frac{(6 + 11) - (15 + 10)}{6 + 11 + 15 + 10} = \frac{-8}{42} = -\frac{4}{21} \approx -0.190, \\
 S_{11} &= \frac{0 - (11 + 10)}{11 + 10} = \frac{-21}{21} = -1, & S_{14} &= \frac{(10 + 14) - (3 + 12)}{10 + 14 + 3 + 12} = \frac{9}{39} = \frac{3}{13} \approx 0.231, \\
 S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1, & S_{15} &= \frac{10 - (15 + 14)}{10 + 15 + 14} = \frac{-19}{39} \approx -0.487.
 \end{align*}
 
-\noindent Thus, the net score vector is:
+\noindent Thus, the net-score vector is:
 \[
 \vec{S} = \begin{pmatrix}
 -1/3 \\
@@ -107,7 +107,7 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1, & S_{15} &= \fr
 
 \subsection{Parts (b) and (c): Generational Dominance Vectors and Rankings}
 
-\noindent Following the Section 1.4 ranking model $\sum_{n=0}^{k} M^n \vec{S}$ with $M = A + I$, we first compute $(A + I)\vec{S}$ and ${(A + I)}^2\vec{S}$:
+\noindent Following the generational ranking model in Section~1.4 of Arangala~\cite{arangala2023linear} (cf.\ Section~\ref{sec:2.3}), $\sum_{n=0}^{k} M^n \vec{S}$ with $M = A + I$, we first compute $(A + I)\vec{S}$ and ${(A + I)}^2\vec{S}$:
 \[
 (A + I)\vec{S} = \begin{pmatrix}
 -4/39 \\
@@ -174,7 +174,7 @@ S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1, & S_{15} &= \fr
     \]
 \end{itemize}
 
-\noindent Table~\ref{tab:3.1} consolidates the net scores, generational dominance vectors, and resulting rankings across Parts~(a)~\textendash{}~(c), highlighting how $v_{10}$ overtakes $v_{12}$ for first place once 3rd-generation dominance is incorporated.
+\noindent Table~\ref{tab:3.1} consolidates the net scores, generational dominance vectors, and resulting rankings across Parts~(a) through~(c), highlighting how $v_{10}$ overtakes $v_{12}$ for first place once 3rd-generation dominance is incorporated.
 
 \begin{table}[htbp]
 \centering
@@ -198,7 +198,7 @@ $v_{15}$ & $-19/39 \approx -0.487$ & $-77/39 \approx -1.974$ & \textbf{5} & $-58
 
 \subsection{Model Setup and Exact Iterates \texorpdfstring{${(A_{\text{SEC}}^*)}^i \vec{S}$}{(A\_SEC*)\textasciicircum{}i S}}
 
-\noindent Using the SEC East team ordering $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$ from Section 1.4, the symmetric game-played matrix $A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I$ (cf.\ Table~\ref{tab:2.1}) has entry ${(A_{\text{SEC}}^*)}_{ij} = 1$ if $i = j$ or if teams $i$ and $j$ played each other (and $0$ otherwise):
+\noindent Using the SEC East team ordering $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$ from Section~1.4 of Arangala~\cite{arangala2023linear} (cf.\ Section~\ref{sec:2.3}), the symmetric game-played matrix $A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I$ (cf.\ Table~\ref{tab:2.1}) has entry ${(A_{\text{SEC}}^*)}_{ij} = 1$ if $i = j$ or if teams $i$ and $j$ played each other (and $0$ otherwise):
 \[
 A_{\text{SEC}}^* = \begin{pmatrix}
 1 & 1 & 1 & 0 & 0 & 1 & 0 \\
@@ -212,7 +212,7 @@ A_{\text{SEC}}^* = \begin{pmatrix}
 50/3 \\
 -40/3 \\
 -6 \\
-70/4 \\
+35/2 \\
 -3 \\
 -6 \\
 -17/2
@@ -221,33 +221,33 @@ A_{\text{SEC}}^* = \begin{pmatrix}
 
 \noindent Computing the exact vectors ${(A_{\text{SEC}}^*)}^i \vec{S}$ for $i = 0, 1, 2, 3, 4, 5$ (factored with common denominator $6$):
 \begin{align*}
-\vec{S} &= \frac{1}{6}{[100,\ -80,\ -36,\ 105,\ -18,\ -36,\ -51]}^T, \\
-A_{\text{SEC}}^* \vec{S} &= \frac{1}{6}{[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]}^T, \\
-{(A_{\text{SEC}}^*)}^2 \vec{S} &= \frac{1}{6}{[187,\ -26,\ -141,\ 177,\ 45,\ -52,\ -203]}^T, \\
-{(A_{\text{SEC}}^*)}^3 \vec{S} &= \frac{1}{6}{[-32,\ 286,\ 216,\ -245,\ -351,\ 190,\ 19]}^T, \\
-{(A_{\text{SEC}}^*)}^4 \vec{S} &= \frac{1}{6}{[660,\ 199,\ -222,\ 466,\ 74,\ 64,\ -577]}^T, \\
-{(A_{\text{SEC}}^*)}^5 \vec{S} &= \frac{1}{6}{[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]}^T.
+\vec{S} &= \frac{1}{6}{[100,\ -80,\ -36,\ 105,\ -18,\ -36,\ -51]}^\top, \\
+A_{\text{SEC}}^* \vec{S} &= \frac{1}{6}{[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]}^\top, \\
+{(A_{\text{SEC}}^*)}^2 \vec{S} &= \frac{1}{6}{[187,\ -26,\ -141,\ 177,\ 45,\ -52,\ -203]}^\top, \\
+{(A_{\text{SEC}}^*)}^3 \vec{S} &= \frac{1}{6}{[-32,\ 286,\ 216,\ -245,\ -351,\ 190,\ 19]}^\top, \\
+{(A_{\text{SEC}}^*)}^4 \vec{S} &= \frac{1}{6}{[660,\ 199,\ -222,\ 466,\ 74,\ 64,\ -577]}^\top, \\
+{(A_{\text{SEC}}^*)}^5 \vec{S} &= \frac{1}{6}{[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]}^\top.
 \end{align*}
 
 \subsection{Rankings for \texorpdfstring{$n = 4, 5$}{n = 4, 5} and Comparison with Equal Weights}
 
-\noindent We evaluate the $1/N$-weighted ranking vector $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} {(A_{\text{SEC}}^*)}^i \vec{S}$ and compare it directly against the equal-weight ranking vector $E_n = \sum_{i=0}^{n} {(A_{\text{SEC}}^*)}^i \vec{S}$ for $n = 4$ and $n = 5$, as presented in Table~\ref{tab:3.2}.
+\noindent We evaluate the $1/N$-weighted ranking vector $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} {(A_{\text{SEC}}^*)}^i \vec{S}$ and compare it directly against the equal-weight ranking vector $E_n = \sum_{i=0}^{n} {(A_{\text{SEC}}^*)}^i \vec{S}$ for $n = 4$ and $n = 5$, as presented in Table~\ref{tab:3.2}.\footnote{In Arangala~\cite{arangala2023linear} (Exercise~11, p.~41), the prompt states that $N$-step wins carry a weight of $1/N$ relative to direct head-to-head games $\vec{S}$, yet writes $\vec{S} + \sum_{i=1}^{n} \frac{1}{i} {(A_{\text{SEC}}^*)}^i \vec{S}$. At $i = 1$, this assigns weight $1/1 = 1$ to 2nd-generation interactions (equal to direct wins) and shifts every subsequent weight by one index; consistent $1/N$ generational weighting requires $\frac{1}{i+1}$ in the sum. Here we evaluate the textbook's printed formula as stated. The exercise also cites ``Section~1.6'' instead of Section~1.4 and omits the section number in its closing sentence.}
 
 \begin{table}[htbp]
 \centering
 \setlength{\tabcolsep}{4pt}
 \caption{Comparison of $1/N$-Weighted Rankings ($R_n$) and Equal-Weight Rankings ($E_n$) for $n = 4$ and $n = 5$}\label{tab:3.2}
-\begin{tabular}{lcccccccc}
+\begin{tabular}{lrcrcrcrc}
 \toprule
-\textbf{Team} & \textbf{$R_4$ ($1/i$)} & \textbf{Rank} & \textbf{$R_5$ ($1/i$)} & \textbf{Rank} & \textbf{$E_4$ (Equal)} & \textbf{Rank} & \textbf{$E_5$ (Equal)} & \textbf{Rank} \\
+\textbf{Team} & \multicolumn{1}{c}{\textbf{$R_4$ ($1/i$)}} & \textbf{Rank} & \multicolumn{1}{c}{\textbf{$R_5$ ($1/i$)}} & \textbf{Rank} & \multicolumn{1}{c}{\textbf{$E_4$ (Equal)}} & \textbf{Rank} & \multicolumn{1}{c}{\textbf{$E_5$ (Equal)}} & \textbf{Rank} \\
 \midrule
 \textbf{Florida (FL)} & $49.306$ & \textbf{1} & $72.672$ & \textbf{1} & $143.833$ & \textbf{1} & $260.667$ & \textbf{2} \\
-\textbf{Tennessee (TN)} & $23.514$ & \textbf{2} & $69.814$ & \textbf{2} & $78$ & \textbf{2} & $309.5$ & \textbf{1} \\
-\textbf{Georgia (GA)} & $21.722$ & \textbf{3} & $19.389$ & \textbf{5} & $67.5$ & \textbf{3} & $55.833$ & \textbf{5} \\
-\textbf{South Carolina (SC)} & $8.722$ & \textbf{4} & $50.089$ & \textbf{3} & $33.5$ & \textbf{4} & $240.333$ & \textbf{3} \\
-\textbf{Kentucky (KY)} & $4.167$ & \textbf{5} & $38.9$ & \textbf{4} & $-11.333$ & \textbf{5} & $162.333$ & \textbf{4} \\
-\textbf{Missouri (MIZ)} & $-39.167$ & \textbf{6} & $-61.2$ & \textbf{7} & $-65.167$ & \textbf{6} & $-175.333$ & \textbf{7} \\
-\textbf{Vanderbilt (VAN)} & $-42.403$ & \textbf{7} & $-43.636$ & \textbf{6} & $-129.333$ & \textbf{7} & $-135.5$ & \textbf{6} \\
+\textbf{Tennessee (TN)} & $23.514$ & \textbf{2} & $69.814$ & \textbf{2} & $78.000$ & \textbf{2} & $309.500$ & \textbf{1} \\
+\textbf{Georgia (GA)} & $21.722$ & \textbf{3} & $19.389$ & \textbf{5} & $67.500$ & \textbf{3} & $55.833$ & \textbf{5} \\
+\textbf{South Carolina (SC)} & $8.722$ & \textbf{4} & $50.089$ & \textbf{3} & $33.500$ & \textbf{4} & $240.333$ & \textbf{3} \\
+\textbf{Kentucky (KY)} & $4.167$ & \textbf{5} & $38.900$ & \textbf{4} & $-11.333$ & \textbf{5} & $162.333$ & \textbf{4} \\
+\textbf{Missouri (MIZ)} & $-39.167$ & \textbf{6} & $-61.200$ & \textbf{7} & $-65.167$ & \textbf{6} & $-175.333$ & \textbf{7} \\
+\textbf{Vanderbilt (VAN)} & $-42.403$ & \textbf{7} & $-43.636$ & \textbf{6} & $-129.333$ & \textbf{7} & $-135.500$ & \textbf{6} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -294,14 +294,14 @@ A_{\text{SEC}}^* \vec{S} &= \frac{1}{6}{[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]}
 
     \item \textbf{Eigenbasis Decomposition and Convergence in Direction:} Expanding $\vec{S}$ in an orthonormal eigenbasis $\{\vec{v}_1, \dots, \vec{v}_7\}$ of the symmetric matrix $A_{\text{SEC}}^*$ gives:
     \[
-    {(A_{\text{SEC}}^*)}^i \vec{S} = c_1 \lambda_1^i \vec{v}_1 + \sum_{k=2}^{7} c_k \lambda_k^i \vec{v}_k, \qquad c_1 = \vec{v}_1^T \vec{S} > 0.
+    {(A_{\text{SEC}}^*)}^i \vec{S} = c_1 \lambda_1^i \vec{v}_1 + \sum_{k=2}^{7} c_k \lambda_k^i \vec{v}_k, \qquad c_1 = \vec{v}_1^\top \vec{S} > 0.
     \]
     Since $\rho(A_{\text{SEC}}^*) \approx 4.649 > 1$, the term $\frac{1}{n}\lambda_1^n$ grows exponentially faster than all subdominant terms $\frac{1}{n}|\lambda_k|^n$. Consequently, both $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} {(A_{\text{SEC}}^*)}^i \vec{S}$ and $E_n = \sum_{i=0}^{n} {(A_{\text{SEC}}^*)}^i \vec{S}$ converge in normalized direction to $\vec{v}_1$:
     \[
     \lim_{n \to \infty} \frac{R_n}{\|R_n\|_2} = \lim_{n \to \infty} \frac{E_n}{\|E_n\|_2} = \vec{v}_1.
     \]
 
-    \item \textbf{Stable Limiting Ranking:} Because all entries of $\vec{v}_1$ are distinct and strictly positive, for sufficiently large $n$ the ranking permanently locks into the order of the components of $\vec{v}_1$ (eigenvector centrality of the schedule graph, independent of the initial net scores $\vec{S}$):
+    \item \textbf{Stable Limiting Ranking:} Because all entries of $\vec{v}_1$ are distinct and strictly positive, for sufficiently large $n$ the ranking permanently locks into the order of the components of $\vec{v}_1$ (eigenvector centrality of the schedule graph, independent of the detailed entries of $\vec{S}$ whenever $c_1 > 0$):
     \[
     \mathbf{SC > KY > GA > FL > TN > MIZ > VAN.}
     \]

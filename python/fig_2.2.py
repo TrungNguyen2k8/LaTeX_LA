@@ -42,30 +42,30 @@ def draw_weighted_dig_graph(output_path: Path) -> None:
         "font.size": 12,
     })
 
-    # Native size 5.6 x 2.2 in -> 1:1 when included at width=0.9\linewidth
+    # Native size ~5.35 x 1.50 in -> 1:1 when included at width=0.85\linewidth
     pos = {
-        "Dig1": np.array([0.30, 1.15]),
-        "Dig2": np.array([1.95, 1.15]),
-        "Dig3": np.array([3.30, 1.85]),
-        "Dig4": np.array([3.30, 0.45]),
+        "Dig1": np.array([0.32, 0.72]),
+        "Dig2": np.array([1.78, 0.72]),
+        "Dig3": np.array([3.02, 1.20]),
+        "Dig4": np.array([3.02, 0.24]),
     }
 
     node_labels = {
-        "Dig1": ("Dig1", 0.00, 0.14, "center", "bottom"),
-        "Dig2": ("Dig2", -0.04, 0.15, "center", "bottom"),
-        "Dig3": ("Dig3", 0.06, 0.12, "center", "bottom"),
-        "Dig4": ("Dig4", 0.06, -0.14, "center", "top"),
+        "Dig1": ("Dig1", 0.00, 0.11, "center", "bottom"),
+        "Dig2": ("Dig2", -0.04, 0.12, "center", "bottom"),
+        "Dig3": ("Dig3", 0.04, 0.10, "center", "bottom"),
+        "Dig4": ("Dig4", 0.04, -0.11, "center", "top"),
     }
 
     # (u, v, weight, normal_offset)
     edges = [
-        ("Dig1", "Dig2", "5", -0.17),
-        ("Dig2", "Dig3", "1",  0.17),
-        ("Dig2", "Dig4", "6", -0.17),
-        ("Dig3", "Dig4", "3",  0.17),
+        ("Dig1", "Dig2", "5", -0.15),
+        ("Dig2", "Dig3", "1",  0.15),
+        ("Dig2", "Dig4", "6", -0.15),
+        ("Dig3", "Dig4", "3",  0.16),
     ]
 
-    fig, ax = plt.subplots(figsize=(5.6, 2.25))
+    fig, ax = plt.subplots(figsize=(5.35, 1.52))
     ax.set_aspect("equal")
     ax.axis("off")
 
@@ -94,7 +94,7 @@ def draw_weighted_dig_graph(output_path: Path) -> None:
         lbl, dx, dy, ha, va = node_labels[key]
         ax.text(
             x + dx, y + dy, lbl,
-            fontsize=12.0, color="#111827", ha=ha, va=va, zorder=6,
+            fontsize=11.5, color="#111827", ha=ha, va=va, zorder=6,
         )
 
     # Draw the 4x4 weighted adjacency matrix cleanly on the right
@@ -104,29 +104,29 @@ def draw_weighted_dig_graph(output_path: Path) -> None:
         [0, 1, 0, 3],
         [0, 6, 3, 0],
     ]
-    mat_x0, mat_y0 = 4.28, 1.56
-    dx_col, dy_row = 0.32, 0.30
+    mat_x0, mat_y0 = 4.06, 1.125
+    dx_col, dy_row = 0.30, 0.27
     for r, row in enumerate(matrix):
         for c, val in enumerate(row):
             ax.text(
                 mat_x0 + c * dx_col,
                 mat_y0 - r * dy_row,
                 str(val),
-                fontsize=12.0, color="#111827",
+                fontsize=11.5, color="#111827",
                 ha="center", va="center", zorder=4,
             )
 
-    y_top = mat_y0 + 0.20
-    y_bot = mat_y0 - 3 * dy_row - 0.20
-    draw_parenthesis(ax, mat_x0 - 0.26, y_bot, y_top, side="left", bow=0.12)
+    y_top = mat_y0 + 0.17
+    y_bot = mat_y0 - 3 * dy_row - 0.17
+    draw_parenthesis(ax, mat_x0 - 0.24, y_bot, y_top, side="left", bow=0.11)
     draw_parenthesis(
-        ax, mat_x0 + 3 * dx_col + 0.26, y_bot, y_top, side="right", bow=0.12
+        ax, mat_x0 + 3 * dx_col + 0.24, y_bot, y_top, side="right", bow=0.11
     )
 
-    ax.set_xlim(0.02, 5.62)
-    ax.set_ylim(0.02, 2.22)
+    ax.set_xlim(0.04, 5.32)
+    ax.set_ylim(-0.02, 1.48)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
-    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 

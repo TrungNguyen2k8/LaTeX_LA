@@ -182,35 +182,35 @@ def plot_sec_comparison(res_sec, output_path):
     x = np.arange(len(teams))
     width = 0.42
 
-    fig, ax = plt.subplots(figsize=(6.42, 3.65))
+    fig, ax = plt.subplots(figsize=(6.42, 2.50))
     b1 = ax.bar(x - width / 2, res_sec["colley"], width,
                 label="Colley Rating", color="#1B365D", zorder=3)
     b2 = ax.bar(x + width / 2, res_sec["eigenvector"], width,
                 label="Eigenvector Score", color="#2A9D8F", zorder=3)
-    annotate_bars(ax, b1, "{:.3f}", fontsize=11.0)
-    annotate_bars(ax, b2, "{:.3f}", fontsize=11.0)
+    annotate_bars(ax, b1, "{:.3f}", fontsize=10.6)
+    annotate_bars(ax, b2, "{:.3f}", fontsize=10.6)
 
     ax.set_title("2019 SEC-East: Colley Rating vs. Eigenvector Score",
-                 fontsize=12.5, fontweight="bold", pad=10)
-    ax.set_ylabel("Rating / Score Value", fontsize=11.5)
+                 fontsize=12.0, fontweight="bold", pad=6)
+    ax.set_ylabel("Rating / Score Value", fontsize=11.0)
     ax.set_xticks(x)
-    ax.set_xticklabels(teams, fontsize=11.2)
-    ax.tick_params(axis="y", labelsize=11.2)
+    ax.set_xticklabels(teams, fontsize=11.0)
+    ax.tick_params(axis="y", labelsize=11.0)
     ax.set_xlim(-0.55, len(teams) - 0.45)
-    ax.set_ylim(0.0, 0.88)
+    ax.set_ylim(0.0, 0.90)
     ax.yaxis.grid(True, linestyle="--", alpha=0.5, zorder=0)
     ax.set_axisbelow(True)
-    ax.legend(frameon=True, facecolor="white", framealpha=0.9, fontsize=11.2)
+    ax.legend(frameon=True, facecolor="white", framealpha=0.9, fontsize=10.6)
 
-    fig.tight_layout()
-    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.04)
+    fig.tight_layout(pad=0.3)
+    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 
 def plot_wc_rank_trajectories(res_wc, fifa_ranks, output_path):
     """Generate Figure 4.2: 2022 AFC Qualifiers rank trajectory chart."""
     methods = [
-        "Official\nFIFA", "Colley", "Eigenvector", "Net-Score",
+        "Official FIFA", "Colley", "Eigenvector", "Net-Score",
         "3-Generation"
     ]
     x = np.arange(len(methods), dtype=float)
@@ -243,39 +243,39 @@ def plot_wc_rank_trajectories(res_wc, fifa_ranks, output_path):
                 for team, dx in zip(tied_teams, offsets):
                     x_pos[team][col] += dx
 
-    fig, ax = plt.subplots(figsize=(6.22, 3.65))
+    fig, ax = plt.subplots(figsize=(6.42, 2.45))
     for team in teams:
         color, marker = styles[team]
         ax.plot(x_pos[team], rank_grid[team], label=team, color=color,
-                marker=marker, linewidth=2.0, markersize=7.5,
+                marker=marker, linewidth=1.9, markersize=7.0,
                 markeredgecolor="white", markeredgewidth=0.7, zorder=3)
 
-    ax.set_title("2022 World Cup AFC Qualifiers (Group B):\n"
-                 "Rank Trajectory Across Methods",
-                 fontsize=12.2, fontweight="bold", pad=10)
-    ax.set_ylabel("Rank Position (1 = Best)", fontsize=11.5)
+    ax.set_title("2022 World Cup AFC Qualifiers (Group B): Rank Trajectory",
+                 fontsize=12.0, fontweight="bold", pad=6)
+    ax.set_ylabel("Rank Position (1 = Best)", fontsize=11.0)
     ax.set_xticks(x)
-    ax.set_xticklabels(methods, fontsize=11.2)
-    ax.tick_params(axis="y", labelsize=11.2)
+    ax.set_xticklabels(methods, fontsize=10.8)
+    ax.tick_params(axis="y", labelsize=11.0)
     ax.set_xlim(-0.26, len(methods) - 0.74)
     ax.set_yticks([1, 2, 3, 4, 5, 6])
     ax.set_yticklabels(["#1", "#2", "#3", "#4", "#5", "#6"])
-    ax.set_ylim(6.45, 0.55)
+    ax.set_ylim(6.50, 0.50)
     ax.yaxis.grid(True, linestyle="--", alpha=0.5, zorder=0)
     ax.set_axisbelow(True)
-    ax.legend(title="Team", title_fontsize=11.2, fontsize=11.2,
+    ax.legend(title="Team", title_fontsize=10.8, fontsize=10.4,
               bbox_to_anchor=(1.02, 0.5), loc="center left",
-              frameon=True, facecolor="white")
+              frameon=True, facecolor="white", labelspacing=0.32,
+              borderpad=0.38)
 
-    fig.tight_layout()
-    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.05)
+    fig.tight_layout(pad=0.3)
+    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 
 def plot_sensitivity_analysis(res_orig, res_mod, l1_shifts, output_path):
     """Generate Figure 4.3: Volatility (L1) and Colley stability panels."""
     fig, (ax1, ax2) = plt.subplots(
-        2, 1, figsize=(6.42, 6.2), gridspec_kw={"height_ratios": [1.0, 1.15]}
+        2, 1, figsize=(6.42, 3.85), gridspec_kw={"height_ratios": [0.76, 1.05]}
     )
 
     # Top panel: Method volatility (L1 total absolute rank shift)
@@ -285,15 +285,15 @@ def plot_sensitivity_analysis(res_orig, res_mod, l1_shifts, output_path):
     colors = ["#2A9D8F", "#5C768D", "#1B365D", "#A93226"]
     x1 = np.arange(len(labels))
 
-    b_top = ax1.bar(x1, vals, width=0.48, color=colors, zorder=3)
-    annotate_bars(ax1, b_top, "{:.0f}", fontsize=11.5, fontweight="bold")
+    b_top = ax1.bar(x1, vals, width=0.46, color=colors, zorder=3)
+    annotate_bars(ax1, b_top, "{:.0f}", fontsize=11.0, fontweight="bold")
     ax1.set_title("Method Volatility (Lower = More Robust)",
-                  fontsize=12.2, fontweight="bold", pad=9)
-    ax1.set_ylabel("Total Abs. Rank Shift (L1)", fontsize=11.5)
+                  fontsize=11.8, fontweight="bold", pad=5)
+    ax1.set_ylabel("Total Abs. Shift (L1)", fontsize=10.8)
     ax1.set_xticks(x1)
-    ax1.set_xticklabels(labels, fontsize=11.2)
-    ax1.tick_params(axis="y", labelsize=11.2)
-    ax1.set_ylim(0, 24)
+    ax1.set_xticklabels(labels, fontsize=11.0)
+    ax1.tick_params(axis="y", labelsize=10.8)
+    ax1.set_ylim(0, 25.5)
     ax1.yaxis.grid(True, linestyle="--", alpha=0.5, zorder=0)
     ax1.set_axisbelow(True)
 
@@ -310,23 +310,24 @@ def plot_sensitivity_analysis(res_orig, res_mod, l1_shifts, output_path):
     b_mod = ax2.bar(x2 + width / 2, mod_vals, width,
                     label="Modified (VAN 30-6 GA)", color="#E67E22",
                     zorder=3)
-    annotate_bars(ax2, b_orig, "{:.3f}", fontsize=11.0, dx=-1.2)
-    annotate_bars(ax2, b_mod, "{:.3f}", fontsize=11.0, dx=1.2)
+    annotate_bars(ax2, b_orig, "{:.3f}", fontsize=10.4, dx=-1.2)
+    annotate_bars(ax2, b_mod, "{:.3f}", fontsize=10.4, dx=1.2)
 
     ax2.set_title("Colley Rating Stability (Before vs. After Perturbation)",
-                  fontsize=12.2, fontweight="bold", pad=9)
-    ax2.set_ylabel("Colley Rating", fontsize=11.5)
+                  fontsize=11.8, fontweight="bold", pad=5)
+    ax2.set_ylabel("Colley Rating", fontsize=10.8)
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(teams, fontsize=11.2)
-    ax2.tick_params(axis="y", labelsize=11.2)
+    ax2.set_xticklabels(teams, fontsize=11.0)
+    ax2.tick_params(axis="y", labelsize=10.8)
     ax2.set_xlim(-0.55, len(teams) - 0.45)
-    ax2.set_ylim(0.0, 0.94)
+    ax2.set_ylim(0.0, 0.96)
     ax2.yaxis.grid(True, linestyle="--", alpha=0.5, zorder=0)
     ax2.set_axisbelow(True)
-    ax2.legend(frameon=True, facecolor="white", framealpha=0.9, fontsize=11.2)
+    ax2.legend(frameon=True, facecolor="white", framealpha=0.9, fontsize=10.4,
+               loc="upper right")
 
-    fig.tight_layout(h_pad=1.6)
-    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.04)
+    fig.tight_layout(pad=0.3, h_pad=0.8)
+    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 

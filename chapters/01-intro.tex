@@ -1,3 +1,15 @@
-\chapter{INTRODUCTION}
+\chapter{INTRODUCTION}\label{chap:1}
 
-sth~\cite{arangala2023linear}
+Ranking sports teams is easy when everyone plays everyone. In real life, schedules are often incomplete. Teams play different numbers of games against stronger or weaker rivals. A team can win big against easy opponents and look great on paper, while another faces tough matches every week. Simple win counts also get stuck in circles: Team~A beats Team~B, Team~B beats Team~C, and Team~C beats Team~A.
+
+Linear algebra and graph theory give us a better tool~\cite{arangala2023linear}. By turning teams into nodes and matches into edges, we can write a whole season as a matrix. Matrix powers, eigenvectors, and linear systems then help us judge both direct wins and opponent strength. Still, each method defines ``strong'' in its own way.
+
+This leads to our main question: \textit{Given an incomplete set of match results, which team is genuinely the strongest, and how heavily does the final ranking depend on the mathematical method chosen?} We also check how steady each method stays after one surprise upset.
+
+The report is organized as follows:
+\begin{itemize}[nosep, leftmargin=1.6em]
+    \item \textbf{Chapter~\ref{chap:2}} covers the math background: graphs, matrices, eigenvalues, generational ranking, Eigenvector ranking, the Colley method, and the Massey method.
+    \item \textbf{Chapter~\ref{chap:3}} solves three textbook exercises~\cite{arangala2023linear} on spectral radius (Exercise~2), marmot dominance (Exercise~9), and weighted rankings (Exercise~11).
+    \item \textbf{Chapter~\ref{chap:4}} compares four methods in Python on 2019 SEC-East football, 2022 FIFA World Cup AFC Group~B, and a one-match upset test.
+    \item \textbf{Chapter~\ref{chap:5}} sums up our main findings, limits, and ideas for future work. Exact fractions and Python code appear in the Appendices.
+\end{itemize}

@@ -20,26 +20,26 @@ def draw_sec_digraph(output_path: Path) -> None:
         "font.size": 11.5,
     })
 
-    # Native size 5.9 x 2.95 in -> 1:1 when included at width=0.95\linewidth
+    # Native size ~5.54 x 1.88 in -> 1:1 when included at width=0.88\linewidth
     pos = {
-        "Vanderbilt":     np.array([0.55, 1.98]),
-        "Georgia":        np.array([2.35, 2.30]),
-        "Tennessee":      np.array([4.40, 2.62]),
-        "Missouri":       np.array([1.50, 0.50]),
-        "South Carolina": np.array([3.28, 1.40]),
-        "Kentucky":       np.array([3.02, 0.25]),
-        "Florida":        np.array([5.02, 0.90]),
+        "Vanderbilt":     np.array([0.55, 1.32]),
+        "Georgia":        np.array([2.25, 1.53]),
+        "Tennessee":      np.array([4.15, 1.74]),
+        "Missouri":       np.array([1.45, 0.34]),
+        "South Carolina": np.array([3.12, 0.94]),
+        "Kentucky":       np.array([2.88, 0.16]),
+        "Florida":        np.array([4.78, 0.60]),
     }
 
-    # Place every team label clear of all incident edges
+    # Place every team label clear of all incident edges and minimize vertical span
     node_labels = {
-        "Vanderbilt":     ("Vanderbilt",      0.00,  0.14, "center", "bottom"),
-        "Georgia":        ("Georgia",         0.00,  0.14, "center", "bottom"),
-        "Tennessee":      ("Tennessee",       0.12,  0.10, "left",   "bottom"),
-        "Missouri":       ("Missouri",       -0.12, -0.10, "right",  "top"),
-        "South Carolina": ("South\nCarolina", 0.40,  0.00, "left",   "bottom"),
-        "Kentucky":       ("Kentucky",        0.14, -0.10, "left",   "top"),
-        "Florida":        ("Florida",         0.16,  0.00, "left",   "center"),
+        "Vanderbilt":     ("Vanderbilt",      0.00,  0.11, "center", "bottom"),
+        "Georgia":        ("Georgia",         0.00,  0.11, "center", "bottom"),
+        "Tennessee":      ("Tennessee",       0.14,  0.00, "left",   "center"),
+        "Missouri":       ("Missouri",       -0.14, -0.02, "right",  "center"),
+        "South Carolina": ("South\nCarolina", 0.44, -0.02, "left",   "bottom"),
+        "Kentucky":       ("Kentucky",        0.16, -0.05, "left",   "top"),
+        "Florida":        ("Florida",         0.14,  0.00, "left",   "center"),
     }
 
     # 12 directed edges (winner -> loser) matching A_SEC
@@ -58,7 +58,7 @@ def draw_sec_digraph(output_path: Path) -> None:
         ("Kentucky",       "Missouri"),
     ]
 
-    fig, ax = plt.subplots(figsize=(5.9, 2.95))
+    fig, ax = plt.subplots(figsize=(5.54, 1.90))
     ax.set_aspect("equal")
     ax.axis("off")
 
@@ -76,20 +76,20 @@ def draw_sec_digraph(output_path: Path) -> None:
 
     for key, (x, y) in pos.items():
         ax.scatter(
-            [x], [y], s=58, facecolor="#1F2937", edgecolor="white",
+            [x], [y], s=56, facecolor="#1F2937", edgecolor="white",
             linewidth=0.8, zorder=5,
         )
         lbl, dx, dy, ha, va = node_labels[key]
         ax.text(
             x + dx, y + dy, lbl,
-            fontsize=11.5, color="#111827", ha=ha, va=va,
-            linespacing=1.05, zorder=6,
+            fontsize=11.2, color="#111827", ha=ha, va=va,
+            linespacing=1.02, zorder=6,
         )
 
-    ax.set_xlim(0.02, 5.88)
-    ax.set_ylim(-0.08, 2.95)
+    ax.set_xlim(0.05, 5.52)
+    ax.set_ylim(-0.08, 1.82)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
-    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(output_path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 

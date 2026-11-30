@@ -63,7 +63,8 @@
 \renewcommand{\cftdotsep}{4}
 \DeclareCaptionFont{size105}{\fontsize{10.5}{12}\selectfont}
 \captionsetup{font=size105}
-\captionsetup[subfigure]{labelformat=simple, font=size105}
+\captionsetup[figure]{aboveskip=6pt, belowskip=0pt}
+\captionsetup[subfigure]{labelformat=simple, font=size105, aboveskip=4pt}
 \renewcommand{\thesubfigure}{(\alph{subfigure})}
 \theoremstyle{definition}
 \newtheorem{example}{Example}[chapter]
@@ -74,7 +75,7 @@
     \fancyhead[L]{\includegraphics[height=0.8cm]{figures/HCMUT_logo.png}}
     \fancyhead[R]{\small\textit{\leftmark}}
     
-    \fancyfoot[L]{\small EE1025 | 261 | CC03 | Team 1}
+    \fancyfoot[L]{\small EE1025 | 261 | CC03 | Group 16}
     \fancyfoot[R]{\small \thepage}
     
     % Đường kẻ ngang mảnh ngăn cách Header và Footer

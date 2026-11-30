@@ -1,0 +1,1125 @@
+\begin{filecontents*}[overwrite]{references.bib}
+@book{arangala2023linear,
+  author    = {Arangala, C.},
+  title     = {Linear Algebra With Machine Learning and Data},
+  series    = {Textbooks in Mathematics},
+  publisher = {CRC Press},
+  address   = {Boca Raton},
+  year      = {2023},
+  doi       = {10.1201/9781003025672}
+}
+\end{filecontents*}
+\documentclass[11pt,a4paper]{report}
+\usepackage{tocloft}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{csquotes}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage[backend=biber, style=ieee]{biblatex}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{newtxtext, newtxmath}
+\usepackage[raggedright]{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{upquote}
+\usepackage[hidelinks]{hyperref}
+
+\usetikzlibrary{tikzmark}
+\setstretch{1.15}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\geometry{margin=2.5cm, headheight=28pt, headsep=16pt}
+\definecolor{borderblue}{HTML}{030391}
+\definecolor{codebg}{HTML}{F7F8FA}
+\definecolor{codecomment}{HTML}{5C6370}
+\definecolor{codestring}{HTML}{1B7F5C}
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{borderblue}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    xleftmargin=2.2em,
+    framexleftmargin=2.2em,
+    frame=single,
+    rulecolor=\color{gray!40},
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    tabsize=4,
+    columns=flexible,
+    keepspaces=true,
+    upquote=true,
+    captionpos=b
+}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+\renewcommand{\cftsecfont}{\bfseries}
+\setlength{\cftbeforesecskip}{4pt}
+\renewcommand{\cftdotsep}{4}
+\DeclareCaptionFont{size105}{\fontsize{10.5}{12}\selectfont}
+\captionsetup{font=size105}
+\captionsetup[figure]{aboveskip=6pt, belowskip=0pt}
+\captionsetup[subfigure]{labelformat=simple, font=size105, aboveskip=4pt}
+\renewcommand{\thesubfigure}{(\alph{subfigure})}
+\theoremstyle{definition}
+\newtheorem{example}{Example}[chapter]
+
+\fancypagestyle{mainstyle}{
+    \fancyhf{}
+    
+    \fancyhead[L]{\includegraphics[height=0.8cm]{figures/HCMUT_logo.png}}
+    \fancyhead[R]{\small\textit{\leftmark}}
+    
+    \fancyfoot[L]{\small EE1025 | 261 | CC03 | Group 16}
+    \fancyfoot[R]{\small \thepage}
+    
+    % Đường kẻ ngang mảnh ngăn cách Header và Footer
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\addbibresource{references.bib}
+
+\begin{document}
+
+% --- First Page ---
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+% ==================== chapters/00-cover.tex ====================
+\begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=1pt, color=borderblue] 
+        ([xshift=1.5cm, yshift=-1.5cm]current page.north west) 
+        rectangle 
+        ([xshift=-1.5cm, yshift=1.5cm]current page.south east);
+        
+    \draw[line width=3pt, color=borderblue] 
+        ([xshift=1.65cm, yshift=-1.65cm]current page.north west) 
+        rectangle 
+        ([xshift=-1.65cm, yshift=1.65cm]current page.south east);
+\end{tikzpicture}
+
+\centering
+\textbf{VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY}\\[1.15pt]
+\textbf{HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY}\\[1.15pt]
+\textbf{OFFICE OF INTERNATIONAL STUDY PROGRAMS}\\[1.15pt]
+------*------\\
+
+\begin{center}
+    \includegraphics[width=10cm]{figures/BK_logo.png}
+\end{center}
+
+\textbf{\LARGE{Matrix Methods for Ranking}}\\[2pt]
+\textbf{\LARGE{(Sports and Dominance)}}\\
+
+\vspace{2cm}
+\textbf{GROUP 16}
+\vspace{0.4cm}
+\begin{center}
+    \begin{tabular}{c l l}
+        \textbf{No.} & \textbf{Student ID} & \textbf{Full Name} \\
+        1 & 2650036 & Luu Trach Dong \\
+        2 & 2650132 & Vo Ngoc Trung Nguyen \\
+        3 & 2650037 & Dinh Van Duc \\
+        4 & 2652572 & Tran Hop Nam Vinh \\
+        5 & 2652164 & Nguyen Tran Anh Khoi \\
+        6 & 2652494 & Vu Hoang Gia An \\
+    \end{tabular}
+\end{center}
+
+\vfill
+\textbf{Ho Chi Minh City, November 30\textsuperscript{th}, 2026}
+% ==================== end chapters/00-cover.tex ====================
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% --- Task Allocation ---
+% ==================== chapters/00.1-tsk-allc.tex ====================
+\chapter*{TASK ALLOCATION}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{
+        c
+        c
+        X
+        l
+        l
+        c
+    }
+        \toprule
+        \textbf{No.} & \textbf{Student ID} & \textbf{Full Name} & \textbf{Role} & \textbf{Tasks} & \textbf{Contribution} \\
+        \midrule
+        1 & 2650036 & Luu Trach Dong & Leader & A1, A2, A3 & 100\% \\
+        \addlinespace
+        2 & 2650132 & Vo Ngoc Trung Nguyen & Member & \LaTeX{}, Code & 100\% \\
+        \addlinespace
+        3 & 2650037 & Dinh Van Duc & Member & \LaTeX{} & 100\% \\
+        \addlinespace
+        4 & 2652572 & Tran Hop Nam Vinh & Member & A4, A5, A6 & 100\% \\
+        \addlinespace
+        5 & 2652164 & Nguyen Tran Anh Khoi & Member & Exercises 2, 9, 11 & 100\% \\
+        \addlinespace
+        6 & 2652494 & Vu Hoang Gia An & Member & Case Study & 100\% \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+% ==================== end chapters/00.1-tsk-allc.tex ====================
+\newpage
+
+% --- Abstract ---
+% ==================== chapters/00.2-abs.tex ====================
+\chapter*{ABSTRACT}
+
+Ranking sports teams fairly is hard when teams do not all play each other. In an incomplete season, counting wins or total points can easily give the wrong answer. This report uses linear algebra and graph theory to study this problem. We look at four matrix ranking methods \textendash{} Net-Score, 3-Generation, Eigenvector, and Colley \textendash{} plus the Massey method in theory and three textbook exercises. Using Python, we test these four methods on two real datasets: the 2019 SEC-East football season and Group~B of the 2022 FIFA World Cup AFC Qualifiers. We also flip one game result to see how each method reacts to a surprise upset. Our results show that the final ranking changes a lot depending on the method. Overall, the Colley method is the most stable and fair. It puts undefeated Florida first in SEC-East, matches the official FIFA Group~B table 100\%, and has the smallest rank shift ($L_1 = 4$). Net-Score ($L_1 = 6$) and Eigenvector ($L_1 = 8$) change more after big score gaps, while 3-Generation breaks down ($L_1 = 20$).
+% ==================== end chapters/00.2-abs.tex ====================
+\newpage
+
+% --- Table of Contents ---
+\tableofcontents
+\newpage
+
+
+% --- Main part ---
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{mainstyle}
+% ==================== chapters/01-intro.tex ====================
+\chapter{INTRODUCTION}\label{chap:1}
+
+Ranking sports teams is easy when everyone plays everyone. In real life, schedules are often incomplete. Teams play different numbers of games against stronger or weaker rivals. A team can win big against easy opponents and look great on paper, while another faces tough matches every week. Simple win counts also get stuck in circles: Team~A beats Team~B, Team~B beats Team~C, and Team~C beats Team~A.
+
+Linear algebra and graph theory give us a better tool~\cite{arangala2023linear}. By turning teams into nodes and matches into edges, we can write a whole season as a matrix. Matrix powers, eigenvectors, and linear systems then help us judge both direct wins and opponent strength. Still, each method defines ``strong'' in its own way.
+
+This leads to our main question: \textit{Given an incomplete set of match results, which team is genuinely the strongest, and how heavily does the final ranking depend on the mathematical method chosen?} We also check how steady each method stays after one surprise upset.
+
+The report is organized as follows:
+\begin{itemize}[nosep, leftmargin=1.6em]
+    \item \textbf{Chapter~\ref{chap:2}} covers the math background: graphs, matrices, eigenvalues, generational ranking, Eigenvector ranking, the Colley method, and the Massey method.
+    \item \textbf{Chapter~\ref{chap:3}} solves three textbook exercises~\cite{arangala2023linear} on spectral radius (Exercise~2), marmot dominance (Exercise~9), and weighted rankings (Exercise~11).
+    \item \textbf{Chapter~\ref{chap:4}} compares four methods in Python on 2019 SEC-East football, 2022 FIFA World Cup AFC Group~B, and a one-match upset test.
+    \item \textbf{Chapter~\ref{chap:5}} sums up our main findings, limits, and ideas for future work. Exact fractions and Python code appear in the Appendices.
+\end{itemize}
+% ==================== end chapters/01-intro.tex ====================
+% ==================== chapters/02-theory-bg.tex ====================
+\chapter{THEORETICAL BACKGROUND}\label{chap:2}
+
+\section{Graph Theory and Adjacency Matrices}\label{sec:2.1} %2.1
+\subsection{Directed and Weighted Graphs, In-Degree, and Out-Degree} %2.1.1
+In a directed graph, a node's \emph{in-degree} is its number of incoming edges and its \emph{out-degree} is its number of outgoing edges. In Figure~\ref{fig:2.1}, $\text{in-degree}(v_2) = 2$ and $\text{out-degree}(v_2) = 1$; node $v_1$ is adjacent to $v_2$, whereas $v_2$ is not adjacent to $v_1$. Consequently, its adjacency matrix $A$ (shown on the right in Figure~\ref{fig:2.1}) is not symmetric across its main diagonal.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.55\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/fig_2.1.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.41\linewidth}
+        \centering
+        \[
+            A =
+            \begin{pmatrix}
+                \tikzmarknode{dau}{0} & 1 & 0 & 0 \\
+                0 & 0 & 0 & 1 \\
+                0 & 1 & 0 & 0 \\
+                1 & 0 & 0 & \tikzmarknode{cuoi}{0}
+            \end{pmatrix}
+        \]
+        \begin{tikzpicture}[overlay, remember picture]
+            \draw[red, thick, shorten <=-3pt, shorten >=-3pt]
+                (dau.north west) -- (cuoi.south east);
+        \end{tikzpicture}
+    \end{minipage}
+    \caption{Directed graph (left) and its non-symmetric adjacency matrix $A$ (right; main diagonal highlighted).}\label{fig:2.1}
+\end{figure}
+
+Edges can also carry weights: when $w_{ij}$ denotes the weight connecting vertices $i$ and $j$, entry $(i,j)$ of the adjacency matrix equals $w_{ij}$.
+
+\begin{example}
+    In archaeology, graph theory compares artifacts across excavation sites. Modeling four neighboring dig sites as nodes and weighting each undirected edge by the number of shared artifact traits yields the weighted graph and symmetric adjacency matrix in Figure~\ref{fig:2.2}.
+\end{example}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.68\linewidth]{figures/fig_2.2.pdf}
+    \caption{Weighted graph of four archaeology dig sites and its symmetric adjacency matrix.}\label{fig:2.2}
+\end{figure}
+
+\subsection{Representing Win\textendash{}Loss Records (\texorpdfstring{$A_{\text{SEC}}$}{A\_SEC})} %2.1.2
+\begin{example}\label{ex:2.2}
+    Consider Florida's 29--21 victory over Kentucky on September~9, 2019~\cite{arangala2023linear}. To record both who won and the score margin ($8$), each match is drawn as a directed edge from winner to loser weighted by the point margin (Figure~\ref{fig:2.3}).
+\end{example}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.66\linewidth]{figures/fig_2.3.pdf}
+    \caption{Weighted directed graph for the 2019 SEC-East football season (arrow: winner $\to$ loser; weight: point margin).}\label{fig:2.3}
+\end{figure}
+
+Ignoring edge weights yields the non-symmetric binary win\textendash{}loss adjacency matrix $A_{\text{SEC}}$, where ${(A_{\text{SEC}})}_{\text{FL},\text{KY}} = 1$ since Florida defeated Kentucky, while ${(A_{\text{SEC}})}_{\text{KY},\text{FL}} = 0$:
+{\footnotesize
+\begin{equation}\label{eq:1}
+    \setlength{\arraycolsep}{3.5pt}
+    \renewcommand{\arraystretch}{0.95}
+    A_{\text{SEC}} =
+    \begin{pmatrix}
+            & \text{FL} & \text{TN} & \text{KY} & \text{GA} & \text{MIZ} & \text{SC} & \text{VAN} \\
+        \text{FL}  & 0  & 1  & 1  & 0  & 0   & 1  & 0   \\
+        \text{TN}  & 0  & 0  & 0  & 0  & 0   & 1  & 0   \\
+        \text{KY}  & 0  & 0  & 0  & 0  & 1   & 0  & 0   \\
+        \text{GA}  & 0  & 1  & 1  & 0  & 0   & 0  & 1   \\
+        \text{MIZ} & 0  & 0  & 0  & 0  & 0   & 1  & 0   \\
+        \text{SC}  & 0  & 0  & 1  & 1  & 0   & 0  & 0   \\
+        \text{VAN} & 0  & 0  & 0  & 0  & 1   & 0  & 0
+    \end{pmatrix}.
+\end{equation}
+}
+
+\subsection{Powers of the Adjacency Matrix and Two-Step Dominance (\texorpdfstring{$A_{\text{SEC}}^2$ and $A_{\text{SEC}} + A_{\text{SEC}}^2$}{A\_SEC\textasciicircum{}2 and A\_SEC + A\_SEC\textasciicircum{}2})} %2.1.3
+For any positive integer $k$, entry $(i,j)$ of $A^k$ counts the distinct directed walks of length $k$ from node $i$ to node $j$; accordingly, entry $(i,j)$ of $\sum_{k=0}^{n} A^k$ counts all walks of length at most $n$.\footnote{In Arangala~\cite{arangala2023linear} (Sec.~1.2, p.~9), entries of $A^k$ are described as counting ``paths'' between vertices $i$ and $j$. Strictly speaking, ${(A^k)}_{ij}$ counts directed \emph{walks} from $i$ to $j$ (which may revisit vertices and edges), not simple paths. Moreover, although $k$ is introduced as a positive integer, the sum begins at $k = 0$, where $A^0 = I$ adds trivial length-$0$ walks from each vertex to itself.} Applied to Example~\ref{ex:2.2}, $A_{\text{SEC}}^2$ quantifies two-step dominance chains while $A_{\text{SEC}} + A_{\text{SEC}}^2$ combines direct (one-step) and indirect (two-step) dominance:
+{\footnotesize
+\[
+    \setlength{\arraycolsep}{3pt}
+    \renewcommand{\arraystretch}{0.95}
+    A_{\text{SEC}}^2 =
+    \begin{pmatrix}
+        0 & 0 & 1 & 1 & 1 & 1 & 0 \\
+        0 & 0 & 1 & 1 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+        0 & 0 & 0 & 0 & 2 & 1 & 0 \\
+        0 & 0 & 1 & 1 & 0 & 0 & 0 \\
+        0 & 1 & 1 & 0 & 1 & 0 & 1 \\
+        0 & 0 & 0 & 0 & 0 & 1 & 0
+    \end{pmatrix},
+    \qquad
+    A_{\text{SEC}} + A_{\text{SEC}}^2 =
+    \begin{pmatrix}
+        0 & 1 & 2 & 1 & 1 & 2 & 0 \\
+        0 & 0 & 1 & 1 & 0 & 1 & 0 \\
+        0 & 0 & 0 & 0 & 1 & 1 & 0 \\
+        0 & 1 & 1 & 0 & 2 & 1 & 1 \\
+        0 & 0 & 1 & 1 & 0 & 1 & 0 \\
+        0 & 1 & 2 & 1 & 1 & 0 & 1 \\
+        0 & 0 & 0 & 0 & 1 & 1 & 0
+    \end{pmatrix}.
+\]
+}
+For example, entry $(1,4) = 1$ in $A_{\text{SEC}}^2$ records the indirect chain $\text{FL} \to \text{SC} \to \text{GA}$, and entry $(4,5) = 2$ reflects Georgia's two indirect paths over Missouri (via Kentucky and Vanderbilt). Notably, although South Carolina does not lead in $A_{\text{SEC}}$ alone, its row sum in $A_{\text{SEC}} + A_{\text{SEC}}^2$ ($6$) matches Georgia ($6$) and trails Florida ($7$) by only one, highlighting its strong indirect standing.
+
+\section{Eigenvalues, Eigenvectors, and Spectral Radius} %2.2
+For an $n \times n$ matrix $A$, a scalar $\lambda$ and a nonzero vector $\vec{x}$ satisfying $A\vec{x} = \lambda \vec{x}$ are called an \emph{eigenvalue} and corresponding \emph{eigenvector} of $A$.\footnote{Arangala~\cite{arangala2023linear} (Sec.~1.3, p.~12) omits the essential requirement that an eigenvector must be nonzero ($\vec{x} \neq \vec{0}$); without this restriction, every scalar $\lambda$ would trivially satisfy $A\vec{0} = \lambda \vec{0}$.} Eigenvalues solve the characteristic equation $|A - \lambda I| = 0$, and their maximum magnitude defines the \emph{spectral radius} $\rho(A) = \max_{1 \le i \le n} |\lambda_i|$.
+
+\begin{example}
+    Let $A = \bigl(\begin{smallmatrix} 4 & 1 \\ 2 & 3 \end{smallmatrix}\bigr)$.\footnote{This example replaces Example~1.4 of Arangala~\cite{arangala2023linear} (p.~12), which contains two algebraic errors for $A = \bigl(\begin{smallmatrix} 1 & 2 \\ 2 & 4 \end{smallmatrix}\bigr)$: for $\lambda = 5$, the system $x + 2y = 5x$ and $2x + 4y = 5y$ yields $y = 2x$ rather than ``$x = 0$'' as printed; and for $\lambda = 0$, $x + 2y = 0$ yields the basis vector ${(-2, 1)}^\top$ (or ${(2, -1)}^\top$), not ${(-2, -1)}^\top$.} Solving its characteristic equation yields
+    \[
+        |A - \lambda I| = \begin{vmatrix} 4 - \lambda & 1 \\ 2 & 3 - \lambda \end{vmatrix}
+        = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 2)(\lambda - 5) = 0,
+    \]
+    so $\lambda_1 = 5$, $\lambda_2 = 2$, and $\rho(A) = \max\{|2|, |5|\} = 5$. Substituting each eigenvalue into $A\vec{x} = \lambda\vec{x}$ gives:
+    \begin{itemize}[nosep, leftmargin=1.6em]
+        \item For $\lambda_1 = 5$: $4x + y = 5x,\; 2x + 3y = 5y \implies y = x$, giving eigenspace basis $\vec{x}_1 = {(1, 1)}^\top$.
+        \item For $\lambda_2 = 2$: $4x + y = 2x,\; 2x + 3y = 2y \implies y = -2x$, giving eigenspace basis $\vec{x}_2 = {(1, -2)}^\top$.
+    \end{itemize}
+\end{example}
+
+\textbf{Geometric Meaning of $A\vec{x} = \lambda\vec{x}$:} As a linear transformation on $\mathbb{R}^n$, $A$ generally rotates and scales an arbitrary vector (e.g., the non-eigenvector ${(2, 1)}^\top$ rotates to ${(9, 7)}^\top$, Figure~\ref{fig:2.4c}), whereas any eigenvector keeps its direction and scales by $\lambda$: vectors along $y = x$ stretch by $\lambda_1 = 5$ and vectors along $y = -2x$ stretch by $\lambda_2 = 2$:
+{\small
+\[
+    \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}\!\begin{pmatrix} 1 \\ 1 \end{pmatrix} = 5\!\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad
+    \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}\!\begin{pmatrix} 2 \\ 2 \end{pmatrix} = \begin{pmatrix} 10 \\ 10 \end{pmatrix} = 5\!\begin{pmatrix} 2 \\ 2 \end{pmatrix}, \qquad
+    \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}\!\begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 9 \\ 7 \end{pmatrix}.
+\]
+}
+Figures~\ref{fig:2.4a}--\ref{fig:2.4b} confirm that both ${(1, 1)}^\top$ and ${(2, 2)}^\top = 2{(1, 1)}^\top$ remain on $y = x$ and stretch by $5$, showing that an eigenvalue corresponds to a full family of collinear eigenvectors (its eigenspace).\footnote{Arangala~\cite{arangala2023linear} (Sec.~1.3, p.~13) claims in general that ``all eigenvectors associated with a given eigenvalue are scalar multiples of one another''. This holds only when the eigenvalue has geometric multiplicity $1$; eigenvalues with an eigenspace of dimension $2$ or higher admit linearly independent eigenvectors that are not scalar multiples of one another.}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.30\linewidth}
+        \centering
+        \includegraphics[width=0.78\linewidth]{figures/fig_2.4a.pdf}
+        \caption{$\vec{v} = {(1, 1)}^\top \mapsto {(5, 5)}^\top$}\label{fig:2.4a}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.30\linewidth}
+        \centering
+        \includegraphics[width=0.78\linewidth]{figures/fig_2.4b.pdf}
+        \caption{$\vec{v} = {(2, 2)}^\top \mapsto {(10, 10)}^\top$}\label{fig:2.4b}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.30\linewidth}
+        \centering
+        \includegraphics[width=0.78\linewidth]{figures/fig_2.4c.pdf}
+        \caption{$\vec{v} = {(2, 1)}^\top \mapsto {(9, 7)}^\top$}\label{fig:2.4c}
+    \end{subfigure}
+    \caption{Geometric action of $A$ on eigenvectors (a, b) versus a non-eigenvector (c).}\label{fig:2.4}
+\end{figure}
+
+\newpage
+\section{Net-Score and Generational Ranking}\label{sec:2.3} %2.3
+\subsection{Average Net-Score Vector \texorpdfstring{$\vec{S}$}{S} and Symmetric Adjacency Matrix \texorpdfstring{$A_{\text{SEC}}^*$}{A\_SEC*}} %2.3.1
+Because binary win\textendash{}loss matrices ignore scoring margins and opponent strength, we combine each team's average net score $\vec{S}$ with indirect matchup chains via the symmetric matrix $A_{\text{SEC}}^*$. Ordering the teams as $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$, let $n_i$ be the games played by team $i$ and $s_{ij}$ be the point differential between teams $i$ and $j$ (negative if $i$ lost). From Figure~\ref{fig:2.3}, the average net-score vector $\vec{S}$, with entries $S_i = \frac{1}{n_i}\sum_{j=1}^{n} s_{ij}$, is (exact rational forms for $\vec{S}$ and all generational iterates appear in Appendix~\ref{app:exact-values}):
+\vspace{-4pt}
+\begin{equation}\label{eq:2}
+    \vec{S} \approx {\left[ 16.667,\ -13.333,\ -6.000,\ 17.500,\ -3.000,\ -6.000,\ -8.500 \right]}^\top.
+\end{equation}
+\vspace{-4pt}%
+\noindent Capturing undirected schedule connectivity with self-links yields $A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I_7$ (Table~\ref{tab:2.1}, shaded diagonal $= I_7$).
+
+\vspace{-4pt}
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.0}
+    \captionsetup{skip=2pt}
+    \caption{Symmetric Schedule Matrix $A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I_7$}\label{tab:2.1}
+    \begin{tabular}{>{\columncolor{gray!10}}c ccccccc}
+        \toprule
+        \rowcolor{gray!10}
+            & FL & TN & KY & GA & MIZ & SC & VAN \\
+        \midrule
+        FL  & \cellcolor{blue!12}\textbf{1} & 1 & 1 & 0 & 0 & 1 & 0 \\
+        TN  & 1 & \cellcolor{blue!12}\textbf{1} & 0 & 1 & 0 & 1 & 0 \\
+        KY  & 1 & 0 & \cellcolor{blue!12}\textbf{1} & 1 & 1 & 1 & 0 \\
+        GA  & 0 & 1 & 1 & \cellcolor{blue!12}\textbf{1} & 0 & 1 & 1 \\
+        MIZ & 0 & 0 & 1 & 0 & \cellcolor{blue!12}\textbf{1} & 1 & 1 \\
+        SC  & 1 & 1 & 1 & 1 & 1 & \cellcolor{blue!12}\textbf{1} & 0 \\
+        VAN & 0 & 0 & 0 & 1 & 1 & 0 & \cellcolor{blue!12}\textbf{1} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\vspace{-6pt}
+
+\subsection{Generational Ranking and Step-by-Step Results} %2.3.2
+Incorporating up to $k$ steps of indirect matchups gives $R_k = \sum_{n=0}^{k} {(A_{\text{SEC}}^*)}^n \vec{S} = \vec{S} + A_{\text{SEC}}^*\vec{S} + {(A_{\text{SEC}}^*)}^2\vec{S} + \cdots + {(A_{\text{SEC}}^*)}^k\vec{S}$. The $(n+1)$-th generation term ${(A_{\text{SEC}}^*)}^n\vec{S}$ spans $n$ intermediate steps: 1st generation ($n = 0$) covers direct games, 2nd generation ($n = 1$) links teams via one shared opponent (e.g., Georgia and Missouri via Vanderbilt), and 3rd generation ($n = 2$) spans two steps.\footnote{Two inconsistencies appear in Arangala~\cite{arangala2023linear} (Sec.~1.4, pp.~27--28): first, 2nd-generation relationships (such as Georgia\textendash{}Vanderbilt\textendash{}Missouri) are described as teams ``connected by one edge'', whereas sharing one common opponent corresponds to a path of \emph{two} edges; second, although the 1st- through 3rd-generation ranking is computed up to power $n = 2$, the general formula for the ``first $k$ generation games'' is written as $\sum_{n=0}^{k} {(A_{\text{SEC}}^*)}^n \vec{S}$, which sums $k + 1$ generations (the upper limit for $k$ generations should be $k - 1$).} Table~\ref{tab:2.2} summarizes each term and the resulting rankings through $k = 2$.
+
+\vspace{-4pt}
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.02}
+    \captionsetup{skip=2pt}
+    \caption{Generational Terms and Ranking Comparison ($n = 0$ vs.\ Cumulative $k = 2$) for 2019 SEC-East}\label{tab:2.2}
+    \begin{tabular}{l rrrrrrr}
+        \toprule
+        \rowcolor{gray!10}
+        Metric & \multicolumn{1}{c}{FL} & \multicolumn{1}{c}{TN} & \multicolumn{1}{c}{KY} & \multicolumn{1}{c}{GA} & \multicolumn{1}{c}{MIZ} & \multicolumn{1}{c}{SC} & \multicolumn{1}{c}{VAN} \\
+        \midrule
+        1st Gen (${(A_{\text{SEC}}^*)}^0\vec{S}$) & $+16.667$ & $-13.333$ & $-6.000$ & $+17.500$ & $-3.000$ & $-6.000$ & $-8.500$ \\
+        2nd Gen ($A_{\text{SEC}}^*\vec{S}$)       & $-8.667$  & $+14.833$ & $+19.167$ & $-16.333$ & $-23.500$ & $+5.833$ & $+6.000$ \\
+        3rd Gen (${(A_{\text{SEC}}^*)}^2\vec{S}$) & $+31.167$ & $-4.333$  & $-23.500$ & $+29.500$ & $+7.500$  & $-8.667$ & $-33.833$ \\
+        \midrule
+        Rank (1st Gen, $n = 0$)                   & \#2       & \#7       & \#4       & \#1       & \#3       & \#4      & \#6 \\
+        Total $R_2$ ($k = 2$)                     & \cellcolor{blue!10}$+39.167$ & \cellcolor{blue!10}$-2.833$ & $-10.333$ & \cellcolor{blue!10}$+30.667$ & $-19.000$ & $-8.833$ & $-36.333$ \\
+        Rank (Cumulative, $k = 2$)                & \cellcolor{blue!10}\textbf{\#1} & \cellcolor{blue!10}\textbf{\#3} & \#5 & \cellcolor{blue!10}\textbf{\#2} & \#6 & \#4 & \#7 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\vspace{-4pt}
+
+At $n = 0$, Georgia (\#1) edges out Florida (\#2) and Missouri (\#3); adding 2nd- and 3rd-generation games elevates Florida (\#1, $39.167$) above Georgia (\#2, $30.667$) and Tennessee (\#3, $-2.833$) due to Florida's stronger schedule (including South Carolina, which beat Georgia). Since equal weighting overcounts distant chains at large $k$, we turn next to eigenvector, Colley, and Massey rankings.
+
+\section{Eigenvector (Score-Ratio) Ranking and the Perron\textendash{}Frobenius Theorem} %2.4
+Counting wins and losses alone does not reflect how competitive each match was. Scoring 35 points against a top-ranked opponent means much more than beating a weaker team. An ideal model therefore links each team's prestige rating directly to the ratings of its opponents.
+
+\subsection{Score-Ratio Matrix and Eigenvector Formulation} %2.4.1
+\textbf{Score-Ratio Matrix:} For each pair of teams $i$ and $j$, let $W_{ij}$ denote the total points scored by team $i$ against team~$j$.\footnote{In Arangala~\cite{arangala2023linear} (Sec.~1.4, pp.~28--29), the score-ratio formula $A_{ij} = W_{ij}/(W_{ij} + W_{ji})$ omits setting $A_{ij} = 0$ when teams $i$ and $j$ did not play (or $i = j$), leaving those entries undefined ($0/0$). The text also states that game scores are shown in Figure~1.18, whereas Figure~1.18 displays only point differentials and the actual scores appear in Table~1.2. Additionally, p.~29 refers to ``the largest eigenvalue with a norm equal to $1$, in absolute value'', conflating the unit-norm eigenvector ($\|\vec{r}\|_2 = 1$) with the dominant eigenvalue ($\lambda_{\max} \approx 1.716$).} The entries of $A \in \mathbb{R}^{n \times n}$ are defined as:
+\[
+    A_{ij} =
+    \begin{cases}
+        \dfrac{W_{ij}}{W_{ij} + W_{ji}}, & \text{if } i \neq j \text{ and } W_{ij} + W_{ji} > 0, \\[6pt]
+        0, & \text{otherwise.}
+    \end{cases}
+\]
+
+\textbf{Eigenvector Formulation:} The rating $r_i$ of team $i$ is proportional to the weighted sum of its opponents' ratings: $\lambda r_i = \sum_{j=1}^{n} A_{ij} r_j$. In matrix form, this yields the eigenvalue equation:
+\[
+    A\vec{r} = \lambda \vec{r}.
+\]
+
+\subsection{Role of the Perron\textendash{}Frobenius Theorem} %2.4.2
+\textbf{Statement:} For every nonzero, non-negative ($A \ge 0$), and irreducible (strongly connected) matrix $A$:
+\begin{enumerate}
+    \item The spectral radius $\rho(A) = \lambda_{\text{PF}} > 0$ is a real eigenvalue of algebraic multiplicity $1$, satisfying $\lambda_{\text{PF}} \ge |\lambda_i|$ for all other eigenvalues $\lambda_i$.
+    \item There is a unique (up to positive scalar scaling) strictly positive eigenvector ($\vec{r} > \vec{0}$) corresponding to $\lambda_{\text{PF}}$.
+\end{enumerate}
+
+\textbf{Significance:} In general, a matrix can have complex eigenvalues and eigenvectors with negative or complex entries. The Perron\textendash{}Frobenius Theorem guarantees that an irreducible score-ratio matrix always produces a unique (up to scaling), strictly positive, real-valued ranking vector representing global prestige ratings.
+
+\section{The Colley Method and Proof of Solvability} %2.5
+If a team purposefully runs up the score against a weak opponent (blowout wins), score-ratio approaches can be vulnerable to manipulation.\footnote{To curb blowout inflation, Arangala~\cite{arangala2023linear} (Sec.~1.4, p.~29) proposes $A_{ij} = h\frac{W_{ij}+1}{W_{ij}+W_{ji}+2}$ with a scalar $0 < h \le 1$. However, multiplying every entry of $A$ by a positive constant $h$ merely scales all eigenvalues by $h$ and leaves the eigenvectors \textendash{} and hence the rankings \textendash{} completely unchanged. In Keener's original formulation, $h$ is a \emph{nonlinear} skewing function applied to the ratio, $h\!\left(\frac{W_{ij}+1}{W_{ij}+W_{ji}+2}\right)$, rather than a scalar multiplier.} To eliminate score inflation, Wesley Colley developed a method based on Laplace's rule of succession.
+
+\subsection{The Colley System} %2.5.1
+Solve the linear system $C\vec{r} = \vec{b}$, where:
+\begin{itemize}[label=\textendash]
+    \item \textbf{Right-hand side vector:} $b_i = 1 + \frac{1}{2}(w_i - l_i)$ ($w_i =$ total wins, $l_i =$ total losses of team $i$).
+    \item \textbf{Diagonal elements:} $C_{ii} = 2 + N_i$ ($N_i =$ total games played by team $i$).
+    \item \textbf{Off-diagonal elements:} $C_{ij} = -n_{ij}$ for $i \neq j$ ($n_{ij} =$ number of games between teams $i$ and $j$).
+\end{itemize}
+
+\subsection{Mathematical Properties and Proof of Solvability} %2.5.2
+\begin{enumerate}
+    \item \textbf{Laplacian Relation:} The Colley matrix satisfies $C = 2I + L$, where $L$ is the schedule graph Laplacian ($L_{ii} = N_i$, $L_{ij} = -n_{ij}$ for $i \neq j$).
+    \item \textbf{Symmetry:} Because matchup counts are mutual ($n_{ij} = n_{ji}$), we have $C_{ij} = C_{ji}$, making $C = C^\top$.
+    \item \textbf{Strict Diagonal Dominance:} For every row $i$, the diagonal magnitude strictly exceeds the sum of off-diagonal magnitudes:
+    \[
+        |C_{ii}| = 2 + N_i > \sum_{j \neq i} |-n_{ij}| = N_i.
+    \]
+\end{enumerate}
+
+\textbf{Conclusion of Uniqueness:} By the Levy\textendash{}Desplanques Theorem (a corollary of Gershgorin's Circle Theorem), every strictly diagonally dominant matrix is non-singular ($\det(C) \neq 0$). Therefore, $C$ is always invertible, ensuring that the Colley system always yields a unique ranking vector $\vec{r} = C^{-1}\vec{b}$.
+
+\section{Alternative Ranking Method: The Massey Method}\label{sec:2.6} %2.6
+Introduced by Kenneth Massey (1997), this method focuses on actual point differentials rather than win\textendash{}loss records or score ratios. If team $i$ plays team $j$ in game $k$ with score difference $y_k$ (from team $i$'s perspective), we model $r_i - r_j \approx y_k$.
+
+\textbf{Least-Squares Formulation:} Solving the resulting normal equations over all games yields $M\vec{r} = \vec{p}$, where $M$ is the schedule graph Laplacian ($M_{ii} = N_i$, $M_{ij} = -n_{ij}$ for $i \neq j$) and $p_i$ is the cumulative point differential of team $i$.
+
+\textbf{Resolving Singularity:} Because every row sum of the Laplacian matrix $M$ is zero ($\sum_j M_{ij} = 0$), $M$ is singular ($\det(M) = 0$), producing infinitely many solutions differing by an additive constant. Massey fixes this by replacing the final row of $M$ with $[1, 1, \dots, 1]$ and imposing the zero-sum constraint $\sum r_i = 0$ by setting the final entry of $\vec{p}$ to $0$. Provided the schedule graph is connected, the modified matrix is invertible and yields a unique ranking vector.
+% ==================== end chapters/02-theory-bg.tex ====================
+% ==================== chapters/03-sol-to-exc.tex ====================
+\chapter{SOLUTIONS TO EXERCISES}\label{chap:3}
+
+\section{Exercise 2: Spectral Radius of a \texorpdfstring{$3 \times 3$}{3-by-3} Matrix}
+
+\noindent\textbf{Problem Statement.} Find the spectral radius, $\rho(A)$, for the matrix
+\[
+A = \begin{pmatrix}
+1 & 0 & 0 \\
+2 & 0 & 1 \\
+0 & 1 & 2
+\end{pmatrix}.
+\]
+
+\noindent\textbf{Solution.}
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} We compute $\det(A - \lambda I) = 0$ by expanding along the first row:
+    \[
+    \det(A - \lambda I) = \det \begin{pmatrix}
+    1 - \lambda & 0 & 0 \\
+    2 & -\lambda & 1 \\
+    0 & 1 & 2 - \lambda
+    \end{pmatrix} = (1 - \lambda)\left[(-\lambda)(2 - \lambda) - (1)(1)\right] = (1 - \lambda)(\lambda^2 - 2\lambda - 1).
+    \]
+
+    \item \textbf{Eigenvalues:} Setting each factor equal to zero gives:
+    \[
+    1 - \lambda = 0 \implies \lambda_1 = 1,
+    \]
+    \[
+    \lambda^2 - 2\lambda - 1 = 0 \implies \lambda = \frac{2 \pm \sqrt{{(-2)}^2 - 4(1)(-1)}}{2} = \frac{2 \pm \sqrt{8}}{2} = 1 \pm \sqrt{2}.
+    \]
+    Hence, the three eigenvalues are $\lambda_1 = 1$, $\lambda_2 = 1 + \sqrt{2} \approx 2.414$, and $\lambda_3 = 1 - \sqrt{2} \approx -0.414$.
+
+    \item \textbf{Spectral Radius:} The spectral radius is the maximum modulus among all eigenvalues of $A$:
+    \[
+    \rho(A) = \max_{1 \le i \le 3} |\lambda_i| = \max\left\{1,\; 1 + \sqrt{2},\; \sqrt{2} - 1\right\} = \mathbf{1 + \sqrt{2} \approx 2.414}.
+    \]
+\end{enumerate}
+
+\section{Exercise 9: Marmot Dominance Rankings}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.83\linewidth]{figures/fig_3.1.pdf}
+    \caption{Weighted Directed Dominance Graph for Six Marmots (Exercise 9)}\label{fig:3.1}
+\end{figure}
+
+\subsection{Directed Adjacency Matrix \texorpdfstring{$A$}{A}}
+
+\noindent Ordering the six marmots as $(v_{10}, v_{11}, v_{12}, v_{13}, v_{14}, v_{15})$, the nine directed dominance interactions $(v_i \to v_j)$ and their weights $w_{ij}$ in Figure~\ref{fig:3.1} are:
+
+\begin{itemize}
+    \item Outgoing from $v_{10}$: $v_{10} \to v_{14}$ (weight $3$).
+    \item Outgoing from $v_{11}$: none ($v_{11}$ is dominated by $v_{13}$ and $v_{15}$).
+    \item Outgoing from $v_{12}$: $v_{12} \to v_{13}$ (weight $15$), $v_{12} \to v_{14}$ (weight $12$), and $v_{12} \to v_{15}$ (weight $15$).
+    \item Outgoing from $v_{13}$: $v_{13} \to v_{10}$ (weight $6$) and $v_{13} \to v_{11}$ (weight $11$).
+    \item Outgoing from $v_{14}$: $v_{14} \to v_{13}$ (weight $10$) and $v_{14} \to v_{15}$ (weight $14$).
+    \item Outgoing from $v_{15}$: $v_{15} \to v_{11}$ (weight $10$).
+\end{itemize}
+
+\noindent Defining the unweighted directed adjacency matrix $A$ by
+\[
+A_{ij} = \begin{cases} 
+1 & \text{if marmot } i \text{ dominates marmot } j \ (v_i \to v_j), \\
+0 & \text{otherwise},
+\end{cases}
+\]
+we obtain:
+\[
+A = \begin{pmatrix}
+0 & 0 & 0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & 1 & 1 \\
+1 & 1 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & 0 & 1 \\
+0 & 1 & 0 & 0 & 0 & 0
+\end{pmatrix}.
+\]
+
+\subsection{Part (a): Net-Score Vector \texorpdfstring{$\vec{S}$}{S}}
+
+\noindent For each marmot $i$, let $n_i$ denote the total number of interactions (sum of incident edge weights) involving marmot $i$, and let $s_{ij} = +w_{ij}$ if $i$ dominates $j$ while $s_{ij} = -w_{ji}$ if $j$ dominates $i$.\footnote{In Arangala~\cite{arangala2023linear} (Exercise~9(a), p.~40), the score vector formula is printed as $\vec{S} = s_{ij}/n_i$, omitting both the component subscript $i$ and the summation $\sum_j$ over interacting marmots. The problem also misreferences ``Section~1.6'' (the Exercises section itself) instead of Section~1.4 \textendash{} a broken cross-reference that recurs on pp.~11, 33, 40, and 41.} Computing $S_i = \frac{1}{n_i} \sum_j s_{ij}$ for each marmot:
+\begin{align*}
+S_{10} &= \frac{3 - 6}{3 + 6} = \frac{-3}{9} = -\frac{1}{3} \approx -0.333, & S_{13} &= \frac{(6 + 11) - (15 + 10)}{6 + 11 + 15 + 10} = \frac{-8}{42} = -\frac{4}{21} \approx -0.190, \\
+S_{11} &= \frac{0 - (11 + 10)}{11 + 10} = \frac{-21}{21} = -1, & S_{14} &= \frac{(10 + 14) - (3 + 12)}{10 + 14 + 3 + 12} = \frac{9}{39} = \frac{3}{13} \approx 0.231, \\
+S_{12} &= \frac{15 + 12 + 15}{15 + 12 + 15} = \frac{42}{42} = 1, & S_{15} &= \frac{10 - (15 + 14)}{10 + 15 + 14} = \frac{-19}{39} \approx -0.487.
+\end{align*}
+
+\noindent Thus, the net-score vector is:
+\[
+\vec{S} = \begin{pmatrix}
+-1/3 \\
+-1 \\
+1 \\
+-4/21 \\
+3/13 \\
+-19/39
+\end{pmatrix} \approx \begin{pmatrix}
+-0.333 \\
+-1 \\
+1 \\
+-0.190 \\
+0.231 \\
+-0.487
+\end{pmatrix}.
+\]
+
+\subsection{Parts (b) and (c): Generational Dominance Vectors and Rankings}
+
+\noindent Following the generational ranking model in Section~1.4 of Arangala~\cite{arangala2023linear} (cf.\ Section~\ref{sec:2.3}), $\sum_{n=0}^{k} M^n \vec{S}$ with $M = A + I$, we first compute $(A + I)\vec{S}$ and ${(A + I)}^2\vec{S}$:
+\[
+(A + I)\vec{S} = \begin{pmatrix}
+-4/39 \\
+-1 \\
+151/273 \\
+-32/21 \\
+-122/273 \\
+-58/39
+\end{pmatrix}, \qquad {(A + I)}^2\vec{S} = \begin{pmatrix}
+-50/91 \\
+-1 \\
+-61/21 \\
+-239/91 \\
+-944/273 \\
+-97/39
+\end{pmatrix}.
+\]
+
+\begin{itemize}
+    \item \textbf{Part (b) ($1^{\text{st}}$ and $2^{\text{nd}}$ generation dominance, $k = 1$):} Summing up to $n = 1$ gives:
+    \[
+    \vec{R}^{(2)} = \sum_{n=0}^{1} {(A + I)}^n \vec{S} = \vec{S} + (A + I)\vec{S} = \begin{pmatrix}
+    -17/39 \\
+    -2 \\
+    424/273 \\
+    -12/7 \\
+    -59/273 \\
+    -77/39
+    \end{pmatrix} \approx \begin{pmatrix}
+    -0.436 \\
+    -2 \\
+    1.553 \\
+    -1.714 \\
+    -0.216 \\
+    -1.974
+    \end{pmatrix}.
+    \]
+    Ordering from highest score to lowest gives the $1^{\text{st}}$--$2^{\text{nd}}$ generation ranking:
+    \[
+    \mathbf{v_{12} > v_{14} > v_{10} > v_{13} > v_{15} > v_{11}}.
+    \]
+
+    \item \textbf{Part (c) ($1^{\text{st}}$ through $3^{\text{rd}}$ generation dominance, $k = 2$):} Summing up to $n = 2$ gives:
+    \[
+    \vec{R}^{(3)} = \sum_{n=0}^{2} {(A + I)}^n \vec{S} = \vec{S} + (A + I)\vec{S} + {(A + I)}^2\vec{S} = \begin{pmatrix}
+    -269/273 \\
+    -3 \\
+    -123/91 \\
+    -395/91 \\
+    -1003/273 \\
+    -58/13
+    \end{pmatrix} \approx \begin{pmatrix}
+    -0.985 \\
+    -3 \\
+    -1.352 \\
+    -4.341 \\
+    -3.674 \\
+    -4.462
+    \end{pmatrix}.
+    \]
+    Ordering from highest score to lowest gives the $1^{\text{st}}$--$3^{\text{rd}}$ generation ranking:
+    \[
+    \mathbf{v_{10} > v_{12} > v_{11} > v_{14} > v_{13} > v_{15}}.
+    \]
+\end{itemize}
+
+\noindent Table~\ref{tab:3.1} consolidates the net scores, generational dominance vectors, and resulting rankings across Parts~(a) through~(c), highlighting how $v_{10}$ overtakes $v_{12}$ for first place once 3rd-generation dominance is incorporated.
+
+\begin{table}[htbp]
+\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of Net Scores, Generational Dominance Vectors, and Rankings for Exercise 9}\label{tab:3.1}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Marmot} & \textbf{Net Score $\vec{S}$ (a)} & $\sum_{n=0}^{1}{(A+I)}^n \vec{S}$ \textbf{(b)} & \textbf{Rank (b)} & $\sum_{n=0}^{2}{(A+I)}^n \vec{S}$ \textbf{(c)} & \textbf{Rank (c)} \\
+\midrule
+$v_{10}$ & $-1/3 \approx -0.333$ & $-17/39 \approx -0.436$ & \textbf{3} & $-269/273 \approx -0.985$ & \textbf{1} \\
+$v_{11}$ & $-1$ & $-2$ & \textbf{6} & $-3$ & \textbf{3} \\
+$v_{12}$ & $1$ & $424/273 \approx 1.553$ & \textbf{1} & $-123/91 \approx -1.352$ & \textbf{2} \\
+$v_{13}$ & $-4/21 \approx -0.190$ & $-12/7 \approx -1.714$ & \textbf{4} & $-395/91 \approx -4.341$ & \textbf{5} \\
+$v_{14}$ & $3/13 \approx 0.231$ & $-59/273 \approx -0.216$ & \textbf{2} & $-1003/273 \approx -3.674$ & \textbf{4} \\
+$v_{15}$ & $-19/39 \approx -0.487$ & $-77/39 \approx -1.974$ & \textbf{5} & $-58/13 \approx -4.462$ & \textbf{6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exercise 11: Weighted Sports Ranking and Asymptotic Stability}
+
+\subsection{Model Setup and Exact Iterates \texorpdfstring{${(A_{\text{SEC}}^*)}^i \vec{S}$}{(A\_SEC*)\textasciicircum{}i S}}
+
+\noindent Using the SEC East team ordering $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$ from Section~1.4 of Arangala~\cite{arangala2023linear} (cf.\ Section~\ref{sec:2.3}), the symmetric game-played matrix $A_{\text{SEC}}^* = A_{\text{SEC}} + A_{\text{SEC}}^\top + I$ (cf.\ Table~\ref{tab:2.1}) has entry ${(A_{\text{SEC}}^*)}_{ij} = 1$ if $i = j$ or if teams $i$ and $j$ played each other (and $0$ otherwise):
+\[
+A_{\text{SEC}}^* = \begin{pmatrix}
+1 & 1 & 1 & 0 & 0 & 1 & 0 \\
+1 & 1 & 0 & 1 & 0 & 1 & 0 \\
+1 & 0 & 1 & 1 & 1 & 1 & 0 \\
+0 & 1 & 1 & 1 & 0 & 1 & 1 \\
+0 & 0 & 1 & 0 & 1 & 1 & 1 \\
+1 & 1 & 1 & 1 & 1 & 1 & 0 \\
+0 & 0 & 0 & 1 & 1 & 0 & 1
+\end{pmatrix}, \qquad \vec{S} = \begin{pmatrix}
+50/3 \\
+-40/3 \\
+-6 \\
+35/2 \\
+-3 \\
+-6 \\
+-17/2
+\end{pmatrix}.
+\]
+
+\noindent Computing the exact vectors ${(A_{\text{SEC}}^*)}^i \vec{S}$ for $i = 0, 1, 2, 3, 4, 5$ (factored with common denominator $6$):
+\begin{align*}
+\vec{S} &= \frac{1}{6}{[100,\ -80,\ -36,\ 105,\ -18,\ -36,\ -51]}^\top, \\
+A_{\text{SEC}}^* \vec{S} &= \frac{1}{6}{[-52,\ 89,\ 115,\ -98,\ -141,\ 35,\ 36]}^\top, \\
+{(A_{\text{SEC}}^*)}^2 \vec{S} &= \frac{1}{6}{[187,\ -26,\ -141,\ 177,\ 45,\ -52,\ -203]}^\top, \\
+{(A_{\text{SEC}}^*)}^3 \vec{S} &= \frac{1}{6}{[-32,\ 286,\ 216,\ -245,\ -351,\ 190,\ 19]}^\top, \\
+{(A_{\text{SEC}}^*)}^4 \vec{S} &= \frac{1}{6}{[660,\ 199,\ -222,\ 466,\ 74,\ 64,\ -577]}^\top, \\
+{(A_{\text{SEC}}^*)}^5 \vec{S} &= \frac{1}{6}{[701,\ 1389,\ 1042,\ -70,\ -661,\ 1241,\ -37]}^\top.
+\end{align*}
+
+\subsection{Rankings for \texorpdfstring{$n = 4, 5$}{n = 4, 5} and Comparison with Equal Weights}
+
+\noindent We evaluate the $1/N$-weighted ranking vector $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} {(A_{\text{SEC}}^*)}^i \vec{S}$ and compare it directly against the equal-weight ranking vector $E_n = \sum_{i=0}^{n} {(A_{\text{SEC}}^*)}^i \vec{S}$ for $n = 4$ and $n = 5$, as presented in Table~\ref{tab:3.2}.\footnote{In Arangala~\cite{arangala2023linear} (Exercise~11, p.~41), the prompt states that $N$-step wins carry a weight of $1/N$ relative to direct head-to-head games $\vec{S}$, yet writes $\vec{S} + \sum_{i=1}^{n} \frac{1}{i} {(A_{\text{SEC}}^*)}^i \vec{S}$. At $i = 1$, this assigns weight $1/1 = 1$ to 2nd-generation interactions (equal to direct wins) and shifts every subsequent weight by one index; consistent $1/N$ generational weighting requires $\frac{1}{i+1}$ in the sum. Here we evaluate the textbook's printed formula as stated. The exercise also cites ``Section~1.6'' instead of Section~1.4 and omits the section number in its closing sentence.}
+
+\begin{table}[htbp]
+\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Comparison of $1/N$-Weighted Rankings ($R_n$) and Equal-Weight Rankings ($E_n$) for $n = 4$ and $n = 5$}\label{tab:3.2}
+\begin{tabular}{lrcrcrcrc}
+\toprule
+\textbf{Team} & \multicolumn{1}{c}{\textbf{$R_4$ ($1/i$)}} & \textbf{Rank} & \multicolumn{1}{c}{\textbf{$R_5$ ($1/i$)}} & \textbf{Rank} & \multicolumn{1}{c}{\textbf{$E_4$ (Equal)}} & \textbf{Rank} & \multicolumn{1}{c}{\textbf{$E_5$ (Equal)}} & \textbf{Rank} \\
+\midrule
+\textbf{Florida (FL)} & $49.306$ & \textbf{1} & $72.672$ & \textbf{1} & $143.833$ & \textbf{1} & $260.667$ & \textbf{2} \\
+\textbf{Tennessee (TN)} & $23.514$ & \textbf{2} & $69.814$ & \textbf{2} & $78.000$ & \textbf{2} & $309.500$ & \textbf{1} \\
+\textbf{Georgia (GA)} & $21.722$ & \textbf{3} & $19.389$ & \textbf{5} & $67.500$ & \textbf{3} & $55.833$ & \textbf{5} \\
+\textbf{South Carolina (SC)} & $8.722$ & \textbf{4} & $50.089$ & \textbf{3} & $33.500$ & \textbf{4} & $240.333$ & \textbf{3} \\
+\textbf{Kentucky (KY)} & $4.167$ & \textbf{5} & $38.900$ & \textbf{4} & $-11.333$ & \textbf{5} & $162.333$ & \textbf{4} \\
+\textbf{Missouri (MIZ)} & $-39.167$ & \textbf{6} & $-61.200$ & \textbf{7} & $-65.167$ & \textbf{6} & $-175.333$ & \textbf{7} \\
+\textbf{Vanderbilt (VAN)} & $-42.403$ & \textbf{7} & $-43.636$ & \textbf{6} & $-129.333$ & \textbf{7} & $-135.500$ & \textbf{6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Comparison Summary:}
+\begin{itemize}
+    \item \textbf{At $n = 4$:} Both weighting systems yield the exact same ranking:
+    \[
+    \mathbf{FL > TN > GA > SC > KY > MIZ > VAN.}
+    \]
+    \item \textbf{At $n = 5$:} Under $1/N$ weights ($R_5$), Florida retains \textbf{\#1} ($72.672$ vs.\ Tennessee's $69.814$) because the $1/5$ factor dampens the $5$-step walk term. Under equal weights ($E_5$), the undamped ${(A_{\text{SEC}}^*)}^5 \vec{S}$ term causes Tennessee ($309.5$) to overtake Florida ($260.667$) for \textbf{\#1}, while South Carolina rises to \textbf{\#3} in both schemes due to its high graph degree.
+\end{itemize}
+
+\subsection{Asymptotic Stability as \texorpdfstring{$n$}{n} Grows (Spectral Radius Analysis)}
+
+\noindent\textbf{Conclusion: Yes, the relative ranking stabilizes as $n \to \infty$}, even though the raw score magnitudes diverge to infinity.
+
+\noindent\textbf{Explanation using $\rho(A_{\text{SEC}}^*)$:}
+\begin{enumerate}
+    \item \textbf{Spectral Radius of $A_{\text{SEC}}^*$:} Because $A_{\text{SEC}}^*$ is a real, symmetric, irreducible, non-negative matrix (in fact, ${(A_{\text{SEC}}^*)}^3 > 0$ entrywise, so $A_{\text{SEC}}^*$ is primitive), the Perron\textendash{}Frobenius Theorem guarantees a unique positive dominant eigenvalue (spectral radius) $\lambda_1 = \rho(A_{\text{SEC}}^*)$ that strictly exceeds the modulus of every other eigenvalue:
+    \[
+    \rho(A_{\text{SEC}}^*) = \lambda_1 \approx 4.649 > 1, \qquad |\lambda_k| < \lambda_1 \quad (k = 2, \dots, 7).
+    \]
+    Associated with $\lambda_1$ is a unique positive unit Perron eigenvector $\vec{v}_1 > \vec{0}$:
+    \[
+    \vec{v}_1 \approx \begin{pmatrix}
+    0.354 \\
+    0.349 \\
+    0.435 \\
+    0.409 \\
+    0.313 \\
+    0.510 \\
+    0.198
+    \end{pmatrix} \begin{matrix}
+    \text{(FL)} \\
+    \text{(TN)} \\
+    \text{(KY)} \\
+    \text{(GA)} \\
+    \text{(MIZ)} \\
+    \text{(SC)} \\
+    \text{(VAN)}
+    \end{matrix}.
+    \]
+
+    \item \textbf{Eigenbasis Decomposition and Convergence in Direction:} Expanding $\vec{S}$ in an orthonormal eigenbasis $\{\vec{v}_1, \dots, \vec{v}_7\}$ of the symmetric matrix $A_{\text{SEC}}^*$ gives:
+    \[
+    {(A_{\text{SEC}}^*)}^i \vec{S} = c_1 \lambda_1^i \vec{v}_1 + \sum_{k=2}^{7} c_k \lambda_k^i \vec{v}_k, \qquad c_1 = \vec{v}_1^\top \vec{S} > 0.
+    \]
+    Since $\rho(A_{\text{SEC}}^*) \approx 4.649 > 1$, the term $\frac{1}{n}\lambda_1^n$ grows exponentially faster than all subdominant terms $\frac{1}{n}|\lambda_k|^n$. Consequently, both $R_n = \vec{S} + \sum_{i=1}^{n} \frac{1}{i} {(A_{\text{SEC}}^*)}^i \vec{S}$ and $E_n = \sum_{i=0}^{n} {(A_{\text{SEC}}^*)}^i \vec{S}$ converge in normalized direction to $\vec{v}_1$:
+    \[
+    \lim_{n \to \infty} \frac{R_n}{\|R_n\|_2} = \lim_{n \to \infty} \frac{E_n}{\|E_n\|_2} = \vec{v}_1.
+    \]
+
+    \item \textbf{Stable Limiting Ranking:} Because all entries of $\vec{v}_1$ are distinct and strictly positive, for sufficiently large $n$ the ranking permanently locks into the order of the components of $\vec{v}_1$ (eigenvector centrality of the schedule graph, independent of the detailed entries of $\vec{S}$ whenever $c_1 > 0$):
+    \[
+    \mathbf{SC > KY > GA > FL > TN > MIZ > VAN.}
+    \]
+\end{enumerate}
+% ==================== end chapters/03-sol-to-exc.tex ====================
+% ==================== chapters/04-case-std-n-ets.tex ====================
+\chapter{CASE~STUDY AND EXTENSION}\label{chap:4}
+
+\textbf{Guiding Question:} \textit{Given an incomplete set of match results, which team is genuinely the strongest, and how heavily does the final ranking depend on the mathematical method chosen?}
+
+\section{Methodology Overview}\label{sec:4.1} %4.1
+To evaluate incomplete sports tournament schedules objectively, we implement and compare four matrix-based ranking algorithms in Python (using NumPy; see Appendix~\ref{app:python-code}), summarized in Table~\ref{tab:4.1}. Each method captures a distinct notion of team strength \textendash{} ranging from raw point differentials to indirect network dominance and regularized win\textendash{}loss linear systems.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Overview of the Four Matrix-Based Ranking Methods}\label{tab:4.1}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{6.25cm} L}
+        \toprule
+        \rowcolor{gray!10}
+        \textbf{Method} & \textbf{Mathematical Formulation} & \textbf{Core Ranking Principle} \\
+        \midrule
+        Net-Score Vector ($\vec{S}_{\text{tot}}$) & $S_{\text{tot},i} = \text{Points Scored}_i - \text{Points Allowed}_i$ & Measures cumulative point differential; ignores opponent strength and schedule imbalance. \\
+        \addlinespace
+        3-Generation Ranking & $R_3 = \sum_{n=0}^{3} {(A^*)}^n \vec{S}_{\text{tot}}$,\newline where $A^* = A + A^\top + I$ & Propagates net-score performance across 0 to 3 indirect steps in the match graph. \\
+        \addlinespace
+        Eigenvector Ranking & $A_{ij} = \dfrac{W_{ij}}{W_{ij} + W_{ji}}$ ($i \neq j$, $W_{ij} + W_{ji} > 0$; else $0$), solve $A\vec{v} = \lambda_{\max}\vec{v}$ & Uses Perron\textendash{}Frobenius dominant eigenvector; rewards high score ratios against strong opponents. \\
+        \addlinespace
+        Colley Method & $C\vec{r} = \vec{b}$, where $C = 2I + L$\newline and $b_i = 1 + 0.5(w_i - l_i)$ & Laplace-regularized linear system based solely on win\textendash{}loss records and strength of schedule. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\noindent\textit{Note on notation:} Unlike Section~\ref{sec:2.3} (per-game average $\vec{S}$ and three-term $R_2$), here we use cumulative net scores $\vec{S}_{\text{tot}}$ and the four-term sum $R_3 = \sum_{n=0}^{3} {(A^*)}^n \vec{S}_{\text{tot}}$ (Arangala's literal $\sum_{n=0}^{k}$ at $k = 3$) to test how unnormalized powers amplify schedule imbalance.
+
+\section{Reproduction of the 2019 SEC-East Case Study}\label{sec:4.2} %4.2
+We first reproduce the 2019 Southeastern Conference East (SEC-East) college football case study (see Table~\ref{tab:4.2}), which consists of 12 intra-division games played among 7 teams: Florida (FL), Georgia (GA), Kentucky (KY), Missouri (MIZ), South Carolina (SC), Tennessee (TN), and Vanderbilt (VAN). Because each team plays only 2 to 5 games against different subsets of opponents, the schedule graph is incomplete.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{14pt}
+    \caption{2019 SEC-East Football Scores}\label{tab:4.2}
+    \begin{tabular}{c c c}
+        \toprule
+        FL~(29)~--~KY~(21) & FL~(34)~--~TN~(3)   & FL~(38)~--~SC~(27)   \\
+        TN~(14)~--~GA~(43) & TN~(41)~--~SC~(21)  & KY~(7)~--~SC~(24)    \\
+        KY~(0)~--~GA~(21)  & KY~(29)~--~MIZ~(7)  & GA~(30)~--~VAN~(6)   \\
+        GA~(17)~--~SC~(21) & MIZ~(34)~--~SC~(14) & MIZ~(14)~--~VAN~(21) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Computed Results and Textbook Verification} %4.2.1
+Table~\ref{tab:4.3} presents the computed scores and corresponding ordinal ranks (in parentheses) for all four methods, sorted by the Colley rating in descending order.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Computed Scores and Ordinal Ranks for the 2019 SEC-East Dataset}\label{tab:4.3}
+    \begin{tabular}{l c c c c c}
+        \toprule
+        \rowcolor{gray!10}
+        \textbf{Team} & \textbf{W\textendash{}L} & \textbf{Net-Score (Rank)} & \textbf{3-Gen (Rank)} & \textbf{Eigenvector (Rank)} & \textbf{Colley (Rank)} \\
+        \midrule
+        FL  & 3--0 & $+50$ (\#2) & $+16$ (\#6)  & $0.436$ (\#3) & \cellcolor{blue!10}$0.753$ (\#1) \\
+        GA  & 3--1 & \cellcolor{blue!10}$+70$ (\#1) & $+56$ (\#2)  & $0.514$ (\#2) & $0.627$ (\#2) \\
+        VAN & 1--1 & $-17$ (\#4) & $+38$ (\#5)  & $0.148$ (\#7) & $0.497$ (\#3) \\
+        TN  & 1--2 & $-40$ (\#7) & \cellcolor{blue!10}$+140$ (\#1) & $0.293$ (\#5) & $0.464$ (\#4) \\
+        SC  & 2--3 & $-30$ (\#6) & $+41$ (\#4)  & \cellcolor{blue!10}$0.515$ (\#1) & $0.438$ (\#5) \\
+        KY  & 1--3 & $-24$ (\#5) & $+55$ (\#3)  & $0.307$ (\#4) & $0.363$ (\#6) \\
+        MIZ & 1--2 & $-9$ (\#3)  & $-222$ (\#7) & $0.282$ (\#6) & $0.359$ (\#7) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/fig_4.1.pdf}
+    \caption{Comparison of Colley Ratings and Eigenvector Scores for the 2019 SEC-East Dataset}\label{fig:4.1}
+\end{figure}
+
+\subsection{Analytical Discussion} %4.2.2
+\textbf{Exact Textbook Verification:} The computational output reproduces the textbook benchmarks accurately. Ordered by Colley rank as $(\text{FL}, \text{GA}, \text{VAN}, \text{TN}, \text{SC}, \text{KY}, \text{MIZ})$, the normalized Eigenvector values $(0.436,\allowbreak 0.514,\allowbreak 0.148,\allowbreak 0.293,\allowbreak 0.515,\allowbreak 0.307,\allowbreak 0.282)$ and Colley rating vector $\vec{r} = (0.753,\allowbreak 0.627,\allowbreak 0.497,\allowbreak 0.464,\allowbreak 0.438,\allowbreak 0.363,\allowbreak 0.359)$\footnote{In Arangala~\cite{arangala2023linear} (Sec.~1.4, p.~29), the Colley matrix $C$ and right-hand side $\vec{b}$ are ordered as $(\text{FL}, \text{TN}, \text{KY}, \text{GA}, \text{MIZ}, \text{SC}, \text{VAN})$, yet the printed vector $r = \{0.753, 0.627, 0.497, 0.464, 0.438, 0.363, 0.359\}$ is inadvertently listed in descending rank order rather than the matrix's row order (so $Cr \neq b$ as written). The true solution corresponding to the rows of $C$ and $\vec{b}$ is $\vec{r} \approx {(0.753, 0.464, 0.363, 0.627, 0.359, 0.438, 0.497)}^\top$.} match the textbook results to three decimal places (with minor rounding differences of at most $0.002$ relative to the textbook's rounded values).
+
+\textbf{Colley vs.\ Eigenvector Divergence:} As illustrated in Figure~\ref{fig:4.1}, the Colley method demonstrates intuitive stability by ranking Florida (FL, 3--0) first at $0.753$ and Georgia (GA, 3--1) second at $0.627$, faithfully reflecting their dominant win\textendash{}loss records. Conversely, the Eigenvector method places South Carolina (SC, $0.515$) and Georgia (GA, $0.514$) ahead of undefeated Florida ($0.436$). This occurs because the Eigenvector model weights relative score ratios in direct matchups \textendash{} and SC defeated GA (21--17) while scoring competitively against FL (27--38), causing disproportionate credit to flow toward SC\@.
+
+\textbf{Limitations of Net-Score and 3-Generation:} Raw Net-Score places GA (\#1, $+70$) well above undefeated FL (\#2, $+50$) because GA played one extra game and posted three lopsided wins (including 43--14 over TN and 30--6 over VAN). Meanwhile, 3-Generation ranking produces an unintuitive ordering that puts TN (1--2, Net-Score $-40$) at \#1 ($+140$) and undefeated FL at \#6 ($+16$), demonstrating that unweighted multi-step propagation over an irregular graph amplifies schedule artifacts rather than true team quality.
+
+\section{Extension: 2022 FIFA World Cup AFC Qualifiers (Group B)}\label{sec:4.3} %4.3
+To test how these matrix methods behave on a real-world international football dataset, we apply all four algorithms to Group~B of the 2022 FIFA World Cup AFC Third Round Qualifiers. The dataset comprises 6 national teams \textendash{} Saudi Arabia (KSA), Japan (JPN), Australia (AUS), Oman (OMA), China (CHN), and Vietnam (VIE) \textendash{} playing a complete double round-robin schedule of 30 matches (10 matches per team). In football, draws are handled in the Colley system by awarding $0.5$ wins and $0.5$ losses to each side.
+
+\subsection{Side-by-Side Ranking Comparison} %4.3.1
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{4pt}
+    \caption{Side-by-Side Ranking Comparison for the 2022 FIFA World Cup AFC Qualifiers (Group B)}\label{tab:4.4}
+    \begin{tabularx}{\textwidth}{l *{5}{>{\centering\arraybackslash}X}}
+        \toprule
+        \rowcolor{gray!10}
+        \textbf{Team} & \textbf{FIFA Pts}\par\textbf{(Rank)} & \textbf{Net-Score}\par\textbf{(Rank)} & \textbf{3-Gen}\par\textbf{(Rank)} & \textbf{Eigenvector}\par\textbf{(Rank)} & \textbf{Colley}\par\textbf{(Rank)} \\
+        \midrule
+        KSA & \cellcolor{blue!10}23 (\#1) & $+6$ (\#2)  & $+32$ (\#3) & $0.564$ (\#2) & \cellcolor{blue!10}$0.714$ (\#1) \\
+        JPN & 22 (\#2) & \cellcolor{blue!10}$+8$ (\#1)  & \cellcolor{blue!10}$+57$ (\#1) & \cellcolor{blue!10}$0.567$ (\#1) & $0.679$ (\#2) \\
+        AUS & 15 (\#3) & $+6$ (\#2)  & $+23$ (\#5) & $0.351$ (\#4) & $0.536$ (\#3) \\
+        OMA & 14 (\#4) & $+1$ (\#4)  & $+32$ (\#3) & $0.359$ (\#3) & $0.500$ (\#4) \\
+        CHN & 6 (\#5)  & $-10$ (\#5) & $+7$ (\#6)  & $0.234$ (\#5) & $0.321$ (\#5) \\
+        VIE & 4 (\#6)  & $-11$ (\#6) & $+38$ (\#2) & $0.233$ (\#6) & $0.250$ (\#6) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/fig_4.2.pdf}
+    \caption{Rank Trajectories of the Six Group B Teams Across Official FIFA Standings and the Four Matrix Ranking Methods}\label{fig:4.2}
+\end{figure}
+
+\subsection{Discrepancies and Mathematical Explanation} %4.3.2
+\textbf{Colley Aligns Exactly with Official FIFA Standings:} As shown in Table~\ref{tab:4.4} and Figure~\ref{fig:4.2}, the Colley method ranks Saudi Arabia (KSA) first at $0.714$, closely followed by Japan (JPN) at $0.679$, Australia (AUS) at $0.536$, Oman (OMA) at $0.500$, China (CHN) at $0.321$, and Vietnam (VIE) at $0.250$. This matches the official FIFA group table 100\% from 1st to 6th place because every team played the exact same balanced schedule and Colley prioritizes cumulative win/draw/loss outcomes.
+
+\textbf{Why Eigenvector and Net-Score Favor Japan over Saudi Arabia:} Both the Eigenvector method (JPN $0.567$ vs.\ KSA $0.564$) and Net-Score (JPN $+8$ vs.\ KSA $+6$) rank Japan ahead of Saudi Arabia. Both teams scored 12 goals, but Japan conceded fewer (4 vs.\ 6), yielding higher goal-share ratios $W_{ij}/(W_{ij} + W_{ji})$ across matchups. By contrast, Saudi Arabia secured five narrow 1--0 wins and lost only once (compared to Japan's two defeats), which Colley and FIFA points reward more directly.
+
+\textbf{Middle-Table Swap (AUS vs.\ OMA):} Eigenvector slightly favors Oman (\#3, $0.359$) over Australia (\#4, $0.351$) even though Australia had a much better goal difference ($+6$ vs.\ $+1$). This occurs because Oman defeated group powerhouse Japan (1--0) and drew with Australia (2--2), earning high weighted score-ratio credit against top-ranked opponents.
+
+\textbf{Severe Instability of the 3-Generation Method:} The 3-Generation method ranks Vietnam (VIE) second overall ($+38$) despite Vietnam finishing last in official points (4~pts) and having the worst Net-Score ($-11$). Because $A^* = A + A^\top + I$ counts decisive matches (excluding draws) and the sum $\sum_{n=0}^{3} {(A^*)}^n \vec{S}_{\text{tot}}$ raises $A^*$ to high powers without degree normalization, teams with fewer draws (such as Vietnam, with only one draw) carry larger row weights and absorb distorted positive feedback from stronger opponents.
+
+\section{Sensitivity Analysis: Single-Match Perturbation}\label{sec:4.4} %4.4
+A reliable ranking algorithm should respond proportionally to a single surprising result without causing chaotic rank inversions among unrelated teams. To evaluate robustness, we return to the 2019 SEC-East dataset and perturb exactly one game: we reverse the outcome of Georgia vs.\ Vanderbilt from GA 30--6 VAN to an upset victory of VAN 30--6 GA\@. We then recompute all four rankings and measure the total absolute rank shift ($L_1$ norm: $\sum_{i=1}^{7} \lvert \text{Rank}_{\text{Original},i} - \text{Rank}_{\text{Modified},i} \rvert$ across all 7 teams).
+
+\subsection{Before vs.\ After Perturbation Comparison} %4.4.1
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{4pt}
+    \caption{Before vs.\ After Single-Match Perturbation Comparison (2019 SEC-East)}\label{tab:4.5}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.45cm} *{4}{>{\centering\arraybackslash}X} >{\centering\arraybackslash}p{2.55cm}}
+        \toprule
+        \rowcolor{gray!10}
+        \textbf{Team} & \textbf{Net-Score}\par\textbf{(Orig $\to$ Mod)} & \textbf{3-Gen}\par\textbf{(Orig $\to$ Mod)} & \textbf{Eigenvector}\par\textbf{(Orig $\to$ Mod)} & \textbf{Colley}\par\textbf{(Orig $\to$ Mod)} & \textbf{Colley}\par\textbf{Rank Shift} \\
+        \midrule
+        FL  & \#2 $\to$ \#1 & \#6 $\to$ \#5 & \#3 $\to$ \#3 & \#1 $\to$ \#1 & $0$ (Unchanged) \\
+        GA  & \#1 $\to$ \#3 & \#2 $\to$ \#3 & \#2 $\to$ \#2 & \#2 $\to$ \#3 & $-1$ \\
+        VAN & \#4 $\to$ \#2 & \#5 $\to$ \#1 & \#7 $\to$ \#4 & \#3 $\to$ \#2 & $+1$ \\
+        TN  & \#7 $\to$ \#7 & \#1 $\to$ \#4 & \#5 $\to$ \#7 & \#4 $\to$ \#4 & $0$ (Unchanged) \\
+        SC  & \#6 $\to$ \#6 & \#4 $\to$ \#7 & \#1 $\to$ \#1 & \#5 $\to$ \#5 & $0$ (Unchanged) \\
+        KY  & \#5 $\to$ \#5 & \#3 $\to$ \#6 & \#4 $\to$ \#6 & \#6 $\to$ \#7 & $-1$ \\
+        MIZ & \#3 $\to$ \#4 & \#7 $\to$ \#2 & \#6 $\to$ \#5 & \#7 $\to$ \#6 & $+1$ \\
+        \midrule
+        \rowcolor{blue!10}
+        \textbf{Total $L_1$ Shift} & \textbf{6 positions} & \textbf{20 positions} & \textbf{8 positions} & \textbf{4 positions} & \textbf{Most Robust} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/fig_4.3.pdf}
+    \caption{Top \textendash{} Total Absolute Rank Shift ($L_1$ Norm) per Method After Reversing GA vs.\ VAN\@;\\
+    Bottom \textendash{} Colley Ratings Before and After Perturbation}\label{fig:4.3}
+\end{figure}
+
+\subsection{Robustness Assessment} %4.4.2
+\textbf{3-Generation Method ($L_1$ Shift $= 20$ \textendash{} Complete Collapse):} As summarized in Table~\ref{tab:4.5} and Figure~\ref{fig:4.3}, altering one match causes every score to explode into massive negative values (e.g., SC plummets to $-679$ and FL drops to $-512$), reshuffling almost the entire league table. Because the spectral radius of $A_{\text{SEC}}^*$ exceeds $1$, raising it to higher powers exponentially amplifies local perturbations.
+
+\textbf{Eigenvector Method ($L_1$ Shift $= 8$ \textendash{} High Ripple Disruption):} Although South Carolina (SC) was not involved in the altered match, SC retains the \#1 spot ($0.491$) while unrelated teams TN (\#5 $\to$ \#7) and KY (\#4 $\to$ \#6) suffer steep drops. Because score ratios propagate globally through the principal eigenvector, a single blowout upset creates strong secondary ripple effects across the network.
+
+\textbf{Net-Score Method ($L_1$ Shift $= 6$ \textendash{} Moderate Sensitivity):} Reversing a 24-point margin swings VAN by $+48$ points (jumping from \#4 to \#2) and GA by $-48$ points (falling from \#1 to \#3), showing how vulnerable raw point differential is to blowout margins.
+
+\textbf{Colley Method ($L_1$ Shift $= 4$ \textendash{} Best Noise Handling):} Colley exhibits the lowest total rank volatility. VAN logically rises from \#3 to \#2 ($0.719$) and GA drops from \#2 to \#3 ($0.482$), while Florida's \#1 position ($0.734$), Tennessee (\#4), and South Carolina (\#5) remain completely intact. Because Colley's matrix $C = 2I + L$ is strictly diagonally dominant and depends only on binary win\textendash{}loss outcomes (ignoring margin of victory), it acts as a natural mathematical damper against outlier blowouts.
+
+\textbf{Key Conclusion:} Across all three investigations, the Colley method proves to be the most robust, interpretable, and perturbation-resistant ranking algorithm. Its Laplace regularization prevents single-game blowouts from destabilizing unrelated teams, whereas 3-Generation ranking is highly unstable and Eigenvector ranking is sensitive to localized score-ratio anomalies.
+% ==================== end chapters/04-case-std-n-ets.tex ====================
+% ==================== chapters/05-concl.tex ====================
+\chapter{CONCLUSION}\label{chap:5}
+
+\noindent\textbf{Main Findings.} There is no single ``strongest'' team until we choose how to measure strength. Across our theory, exercises, and Python tests, the ranking changes clearly from one method to another.
+
+Among the four tested methods, the \textbf{Colley method} is the most steady and fair. Its matrix $C = 2I + L$ always has a unique solution and uses only wins, losses, and opponent strength. It puts undefeated Florida first in 2019 SEC-East ($0.753$), matches the official 2022 FIFA Group~B table 100\%, and moves the least after flipping one match ($L_1 = 4$).
+
+The other methods have clear weak points. \textbf{Net-Score} ($L_1 = 6$) rewards extra games and huge score gaps. \textbf{Eigenvector ranking} ($L_1 = 8$) values beating strong rivals, yet it puts South Carolina ($2\text{--}3$) above undefeated Florida and spreads one upset across unrelated teams. \textbf{3-Generation ranking} fails badly ($L_1 = 20$): higher matrix powers blow up schedule noise, putting last-place Vietnam second in Group~B, and Exercise~11 showed that long-term scores follow graph links instead of real results.
+
+\noindent\textbf{Limitations.} Both datasets are small (6--7 teams, 12--30 matches). Colley also ignores score margins, so a 1--0 win counts the same as a 4--0 win. None of the models includes home advantage, injuries, or match timing, and the Massey method (Section~\ref{sec:2.6}) was only studied in theory.
+
+\noindent\textbf{Future Work.} Future studies could test the Massey method and nonlinear score functions on larger leagues like the Premier League or NBA\@. Adding home advantage, recent form, or capped margins could also improve rankings and help predict future matches.
+% ==================== end chapters/05-concl.tex ====================
+
+% --- References ---
+\newpage
+\begingroup
+\raggedright\printbibliography[heading=bibintoc, title={REFERENCES}]
+\endgroup
+
+% --- Appendices ---
+\newpage
+% ==================== chapters/00.3-apd.tex ====================
+\chapter*{APPENDICES}
+\addcontentsline{toc}{chapter}{APPENDICES}
+\markboth{APPENDICES}{}
+\setcounter{section}{0}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\theHsection}{appendix.\Alph{section}}
+
+\section{Exact Rational Representations}\label{app:exact-values}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{l L}
+        \toprule
+        \textbf{Reference} & \textbf{Exact Value} \\
+        \midrule
+        \addlinespace
+        Eq.~\eqref{eq:2} (1st Gen) & $\vec{S} = {\left[ \frac{50}{3},\ -\frac{40}{3},\ -6,\ \frac{35}{2},\ -3,\ -6,\ -\frac{17}{2} \right]}^\top$ \\[4pt]
+        Table~\ref{tab:2.2} (2nd Gen) & $A_{\text{SEC}}^*\vec{S} = {\left[ -\frac{26}{3},\ \frac{89}{6},\ \frac{115}{6},\ -\frac{49}{3},\ -\frac{47}{2},\ \frac{35}{6},\ 6 \right]}^\top$ \\[4pt]
+        Table~\ref{tab:2.2} (3rd Gen) & ${(A_{\text{SEC}}^*)}^2\vec{S} = {\left[ \frac{187}{6},\ -\frac{13}{3},\ -\frac{47}{2},\ \frac{59}{2},\ \frac{15}{2},\ -\frac{26}{3},\ -\frac{203}{6} \right]}^\top$ \\[4pt]
+        Table~\ref{tab:2.2} (Total $R_2$) & $R_2 = {\left[ \frac{235}{6},\ -\frac{17}{6},\ -\frac{31}{3},\ \frac{92}{3},\ -19,\ -\frac{53}{6},\ -\frac{109}{3} \right]}^\top$ \\
+        \addlinespace
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Reproducible Python Source Code}\label{app:python-code}
+The following self-contained Python script (using NumPy) implements the four matrix-based ranking algorithms and prints all numerical scores, ordinal rankings, and $L_1$ sensitivity metrics reported in Chapter~\ref{chap:4} (Sections~\ref{sec:4.2}--\ref{sec:4.4}).
+
+\begin{lstlisting}[style=pythonstyle]
+import numpy as np
+
+def ranks(vals):
+    v = np.round(vals, 9)
+    return np.array([1 + int(np.sum(v > x)) for x in v])
+
+def run_models(teams, matches):
+    n = len(teams)
+    idx = {t: i for i, t in enumerate(teams)}
+    A_sec, W, G = (np.zeros((n, n)) for _ in range(3))
+
+    for t1, p1, t2, p2 in matches:
+        i, j = idx[t1], idx[t2]
+        W[i, j] += p1
+        W[j, i] += p2
+        G[i, j] += 1
+        G[j, i] += 1
+        if p1 > p2:
+            A_sec[i, j] += 1
+        elif p2 > p1:
+            A_sec[j, i] += 1
+
+    # 1. Net-Score
+    net = W.sum(axis=1) - W.sum(axis=0)
+    # 2. 3-Generation
+    A_star = A_sec + A_sec.T + np.eye(n)
+    gen3 = sum(np.linalg.matrix_power(A_star, k) @ net for k in range(4))
+    # 3. Eigenvector (score-ratio)
+    denom = W + W.T
+    A_eig = np.divide(W, denom, out=np.zeros_like(W), where=denom > 0)
+    np.fill_diagonal(A_eig, 0.0)
+    vals, vecs = np.linalg.eig(A_eig)
+    v = np.real(vecs[:, np.argmax(np.real(vals))])
+    eig = np.abs(v) / np.linalg.norm(v)
+    # 4. Colley (C = 2I + L; draws cancel in w - l)
+    L = np.diag(G.sum(axis=1)) - G
+    b = 1 + 0.5 * (A_sec.sum(axis=1) - A_sec.sum(axis=0))
+    colley = np.linalg.solve(2 * np.eye(n) + L, b)
+
+    scores = {"net": net, "gen3": gen3, "eig": eig, "colley": colley}
+    return scores, {k: ranks(val) for k, val in scores.items()}
+
+def show(title, teams, s, r):
+    print(f"\n[{title}]")
+    print(f"{'Team':<4} {'Net':>9} {'3-Gen':>10} {'Eig':>11} {'Colley':>11}")
+    for i in np.argsort(-s["colley"], kind="stable"):
+        print(f"{teams[i]:<4} {s['net'][i]:+4.0f} (#{r['net'][i]}) "
+              f"{s['gen3'][i]:+5.0f} (#{r['gen3'][i]}) "
+              f"{s['eig'][i]:6.3f} (#{r['eig'][i]}) "
+              f"{s['colley'][i]:6.3f} (#{r['colley'][i]})")
+
+# 1. 2019 SEC-East
+teams_sec = ["FL", "GA", "KY", "MIZ", "SC", "TN", "VAN"]
+matches_sec = [
+    ("FL", 29, "KY", 21), ("FL", 34, "TN", 3), ("FL", 38, "SC", 27),
+    ("TN", 14, "GA", 43), ("TN", 41, "SC", 21), ("KY", 7, "SC", 24),
+    ("KY", 0, "GA", 21), ("KY", 29, "MIZ", 7), ("GA", 30, "VAN", 6),
+    ("GA", 17, "SC", 21), ("MIZ", 34, "SC", 14), ("MIZ", 14, "VAN", 21),
+]
+s_sec, r_sec = run_models(teams_sec, matches_sec)
+show("SEC-East 2019", teams_sec, s_sec, r_sec)
+
+# 2. 2022 World Cup AFC Qualifiers (Group B)
+teams_wc = ["KSA", "JPN", "AUS", "OMA", "CHN", "VIE"]
+matches_wc = [
+    ("JPN", 0, "OMA", 1), ("AUS", 3, "CHN", 0), ("KSA", 3, "VIE", 1),
+    ("VIE", 0, "AUS", 1), ("CHN", 0, "JPN", 1), ("OMA", 0, "KSA", 1),
+    ("KSA", 1, "JPN", 0), ("AUS", 3, "OMA", 1), ("CHN", 3, "VIE", 2),
+    ("JPN", 2, "AUS", 1), ("OMA", 3, "VIE", 1), ("KSA", 3, "CHN", 2),
+    ("AUS", 0, "KSA", 0), ("VIE", 0, "JPN", 1), ("CHN", 1, "OMA", 1),
+    ("VIE", 0, "KSA", 1), ("CHN", 1, "AUS", 1), ("OMA", 0, "JPN", 1),
+    ("AUS", 4, "VIE", 0), ("JPN", 2, "CHN", 0), ("KSA", 1, "OMA", 0),
+    ("JPN", 2, "KSA", 0), ("VIE", 3, "CHN", 1), ("OMA", 2, "AUS", 2),
+    ("AUS", 0, "JPN", 2), ("VIE", 0, "OMA", 1), ("CHN", 1, "KSA", 1),
+    ("JPN", 1, "VIE", 1), ("OMA", 2, "CHN", 0), ("KSA", 1, "AUS", 0),
+]
+s_wc, r_wc = run_models(teams_wc, matches_wc)
+show("WC 2022 AFC Group B", teams_wc, s_wc, r_wc)
+
+# 3. Sensitivity test (VAN 30-6 GA)
+matches_mod = [("GA", 6, "VAN", 30) if m == ("GA", 30, "VAN", 6) else m
+               for m in matches_sec]
+s_mod, r_mod = run_models(teams_sec, matches_mod)
+show("Sensitivity (VAN 30-6 GA)", teams_sec, s_mod, r_mod)
+
+l1 = {k: int(np.abs(r_sec[k] - r_mod[k]).sum()) for k in r_sec}
+print("\n[L1 Rank Shift]", l1)
+\end{lstlisting}
+% ==================== end chapters/00.3-apd.tex ====================
+
+% --- Declaration of AI Tool Usage ---
+\newpage
+% ==================== chapters/00.4.dcl-ai.tex ====================
+\chapter*{DECLARATION~OF AI~TOOL~USAGE}
+\addcontentsline{toc}{chapter}{DECLARATION OF AI TOOL USAGE}
+\markboth{DECLARATION OF AI TOOL USAGE}{}
+During the preparation of this report, the authors used Gemini solely to cross-check mathematical computations and improve English language clarity. All core analyses, derivations, and interpretations are our own work. All group members have reviewed the entire report, take full responsibility for its accuracy, and are prepared to explain every section.
+% ==================== end chapters/00.4.dcl-ai.tex ====================
+
+\end{document}
